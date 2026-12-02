@@ -14,8 +14,7 @@ const config = {
   favicon: 'img/raw-logo.png',
 
   url: 'https://t-shikuro.github.io',
-  baseUrl: '/',
-
+  baseUrl: '/documentation-site/',
   organizationName: 't-shikuro', // Usually your GitHub org/user name.
   projectName: 't-shikuro.github.io',
   deploymentBranch: 'Deployment', // Branch for deployment
