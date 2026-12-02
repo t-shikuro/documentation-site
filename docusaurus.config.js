@@ -75,7 +75,27 @@ const config = {
   themeConfig: {
     image: 'img/docusaurus-social-card.jpg',
     mermaid: {
-      theme: { light: 'neutral', dark: 'dark' },
+      theme: { light: 'neutral', dark: 'base' },
+      options: {
+        themeVariables: {
+          darkMode: true,
+          background: '#0f172a',
+          primaryColor: '#1e293b',
+          primaryTextColor: '#f8fafc',
+          primaryBorderColor: '#38bdf8',
+          lineColor: '#38bdf8',
+          secondaryColor: '#0f172a',
+          tertiaryColor: '#1e293b',
+          edgeLabelBackground: '#0f172a',
+          clusterBkg: '#0b1120',
+          clusterBorder: '#475569',
+          actorBkg: '#1e293b',
+          actorBorder: '#38bdf8',
+          actorTextColor: '#f8fafc',
+          signalColor: '#38bdf8',
+          signalTextColor: '#f8fafc',
+        },
+      },
     },
     navbar: {
       title: 'ShinCore',
@@ -102,13 +122,8 @@ const config = {
           position: 'left',
         },
         {
-          href: 'https://github.com',
+          href: 'https://github.com/t-shikuro/documentation-site',
           label: 'GitHub',
-          position: 'right',
-        },
-        {
-          href: 'pathname:///resume.pdf',
-          label: 'Resume',
           position: 'right',
         },
       ],
