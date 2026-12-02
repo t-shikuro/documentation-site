@@ -53,15 +53,15 @@ Assign a severity level (`SEV-1` through `SEV-4`) based on business impact, data
 ```mermaid
 flowchart TD
     A[SIEM Alert Triggered] --> B{Validate Alert<br/>True Positive?}
-    B -- No --> C[Document & Close as False Positive]
+    B -- No --> C[Document & Close as Benign Positive]
     B -- Yes --> D{Assess Blast Radius &<br/>Data Exposure}
-    D -- Active Breach / Production Down --> E[SEV-1: Critical<br/>Page On-Call CISO + Quarantine Host]
-    D -- Single Host / Privileged Account --> F[SEV-2: High<br/>Escalate to Tier-2 Lead within 30m]
-    D -- Contained Policy Violation --> G[SEV-3: Medium<br/>Assign Triage Ticket within 4h]
-    D -- Low-Risk Reconnaissance --> H[SEV-4: Low<br/>Log for Weekly Review]
-    E --> I[Capture Volatile Forensics &<br/>Revoke Exposed Tokens]
+    D -- Active Breach / Domain Compromise --> E[SEV-1: Critical<br/>Page Incident Commander + CISO within 15m]
+    D -- Production Malware / Privileged Creds --> F[SEV-2: High<br/>Escalate to Tier 2 Lead within 30m]
+    D -- Contained EDR / Policy Violation --> G[SEV-3: Medium<br/>Route to Tier 2 Queue within 2h]
+    D -- Unsuccessful Scan / Minor Drift --> H[SEV-4: Low<br/>Log to Backlog within 24h]
+    E --> I[Capture Volatile Forensics &<br/>Quarantine Host]
     F --> I
-    I --> J[Execute Handoff Checklist &<br/>Post-Incident Review]
+    I --> J[Execute SITREP Handoff &<br/>Schedule 72h RCA]
 ```
 
 ---
