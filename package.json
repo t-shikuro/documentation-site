@@ -18,6 +18,7 @@
     "@docusaurus/core": "^3.6.3",
     "@docusaurus/preset-classic": "^3.3.2",
     "@docusaurus/theme-classic": "^3.3.2",
+    "@docusaurus/theme-mermaid": "^3.6.3",
     "@formspree/react": "^2.5.1",
     "@mdx-js/react": "^3.0.0",
     "@popperjs/core": "^2.11.8",
