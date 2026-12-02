@@ -4,6 +4,7 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
 import React from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import ShincorePromo from '@site/src/components/ShincorePromo';
 import BadgesBar from '@site/src/components/BadgesBar';
 import styles from './index.module.css';
@@ -37,13 +38,25 @@ function HomepageHeader() {
             </Link>
 
             <a
-              className="button button--outline button--lg"
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View Resume
-            </a>
+  className={styles.secondaryButton || styles.primaryButton}
+  href={useBaseUrl('/resume.pdf')}
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '0.75rem 1.75rem',
+    borderRadius: '9999px',
+    border: '2px solid #ffffff',
+    color: '#ffffff',
+    fontWeight: 600,
+    textDecoration: 'none',
+  }}
+>
+  View Resume
+</a>
+
           </div>
         </div>
 

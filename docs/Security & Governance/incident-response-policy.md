@@ -1,7 +1,7 @@
 ---
 title: Enterprise Incident Response Policy (Sample)
 sidebar_label: Incident Response Policy
-sidebar_position: 2
+sidebar_position: 3
 description: Hypothetical enterprise incident response policy aligned with NIST SP 800-53 Rev. 5 (IR-1 through IR-8) governing security event triage, severity classification, containment, reporting, and post-incident reviews.
 ---
 
