@@ -42,6 +42,28 @@ The cluster demonstrates strong baseline cryptographic controls, including enfor
 * **Telemetry Ingestion Gateway (`tel-gw-01`):** Log aggregation endpoints and API rate-limiting proxies.
 * **Configuration & Secrets Store:** Automated key rotation workflows and IAM service account bindings.
 
+### Cluster Architecture & Trust Boundaries
+
+```mermaid
+flowchart LR
+    subgraph Cluster["Core Identity & Telemetry Cluster (prod-id-cluster-01)"]
+        IDP["Identity Provider Nodes<br/>(id-auth-01..03 / OIDC)"]
+        GW["Telemetry Ingestion Gateway<br/>(tel-gw-01 / Port 8443)"]
+        VAULT["Configuration & Secrets Store<br/>(Key Rotation & IAM)"]
+    end
+
+    AGENTS["Production Workload Agents"]
+    SIEM["Central SIEM & Audit Storage"]
+    BASTION["Bastion Jump Host<br/>(FIDO2 MFA Required)"]
+
+    AGENTS -- "OAuth 2.0 Token Request" --> IDP
+    AGENTS -- "mTLS Log Stream (TLS 1.1–1.3)" --> GW
+    VAULT -. "Dynamic Certs & Signing Keys" .-> IDP
+    VAULT -. "Short-Lived Credentials" .-> GW
+    GW -- "Validated Audit Events" --> SIEM
+    BASTION == "Privileged Admin & Inspection" ==> Cluster
+```
+
 ### Methodology
 The assessment combined automated configuration auditing, authenticated vulnerability scanning, and manual architecture review:
 1. **Configuration Baseline Review:** Evaluated host and container configurations against CIS Linux and Kubernetes Benchmarks.

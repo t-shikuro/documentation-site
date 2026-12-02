@@ -16,11 +16,17 @@ const config = {
   url: 'https://t-shikuro.github.io',
   baseUrl: '/documentation-site/',
   organizationName: 't-shikuro', // Usually your GitHub org/user name.
-  projectName: 't-shikuro.github.io',
+  projectName: 'documentation-site',
   deploymentBranch: 'Deployment', // Branch for deployment
   trailingSlash: false,
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
+
+  markdown: {
+    mermaid: true,
+  },
+
+  themes: ['@docusaurus/theme-mermaid'],
 
   i18n: {
     defaultLocale: 'en',
@@ -46,8 +52,8 @@ const config = {
   ],
 
   plugins: [
-  require.resolve('docusaurus-plugin-image-zoom'),
-  function yamlLoaderPlugin() {
+    require.resolve('docusaurus-plugin-image-zoom'),
+    function yamlLoaderPlugin() {
       return {
         name: 'yaml-loader-plugin',
         configureWebpack() {
@@ -64,10 +70,13 @@ const config = {
         },
       };
     },
-],
+  ],
 
   themeConfig: {
     image: 'img/docusaurus-social-card.jpg',
+    mermaid: {
+      theme: { light: 'neutral', dark: 'dark' },
+    },
     navbar: {
       title: 'ShinCore',
       logo: {
@@ -89,10 +98,10 @@ const config = {
           position: 'right',
         },
         {
-        to: '/release-notes', // Use '/docs/release-notes' if placed in the docs/ folder
-        label: 'Release Notes',
-        position: 'left',
-      },
+          to: '/release-notes',
+          label: 'Release Notes',
+          position: 'left',
+        },
       ],
     },
 
@@ -100,7 +109,7 @@ const config = {
       selector: '.markdown :not(em) > img',
       background: {
         light: 'rgb(255, 255, 255)',
-        dark: 'rgb(50, 50, 50)'
+        dark: 'rgb(50, 50, 50)',
       },
     },
 

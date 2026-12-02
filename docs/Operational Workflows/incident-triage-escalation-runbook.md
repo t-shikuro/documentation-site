@@ -48,6 +48,22 @@ Assign a severity level (`SEV-1` through `SEV-4`) based on business impact, data
 | **SEV-3** | **Medium** | Isolated endpoint malware quarantined by EDR, suspicious phishing click without credential entry, or policy violation. | **2 hours** | Tier 2 Analyst Queue |
 | **SEV-4** | **Low** | Unsuccessful reconnaissance scans, blocked commodity malware, or minor configuration drift. | **24 hours** | Standard Ticket Backlog |
 
+### Escalation Decision Flowchart
+
+```mermaid
+flowchart TD
+    A[SIEM Alert Triggered] --> B{Validate Alert<br/>True Positive?}
+    B -- No --> C[Document & Close as False Positive]
+    B -- Yes --> D{Assess Blast Radius &<br/>Data Exposure}
+    D -- Active Breach / Production Down --> E[SEV-1: Critical<br/>Page On-Call CISO + Quarantine Host]
+    D -- Single Host / Privileged Account --> F[SEV-2: High<br/>Escalate to Tier-2 Lead within 30m]
+    D -- Contained Policy Violation --> G[SEV-3: Medium<br/>Assign Triage Ticket within 4h]
+    D -- Low-Risk Reconnaissance --> H[SEV-4: Low<br/>Log for Weekly Review]
+    E --> I[Capture Volatile Forensics &<br/>Revoke Exposed Tokens]
+    F --> I
+    I --> J[Execute Handoff Checklist &<br/>Post-Incident Review]
+```
+
 ---
 
 ## Step 3: Collect Initial Host & Network Artifacts
