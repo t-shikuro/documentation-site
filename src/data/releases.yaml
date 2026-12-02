@@ -1,0 +1,47 @@
+- version: "1.5.0"
+  date: "2026-12-01"
+  added:
+    - "Added an interactive, searchable Enterprise Glossary powered by structured JSON data (`src/data/glossary.json`) with acronym lookup and category filters."
+    - "Published the ShinCore Documentation Style Guide & Controlled Vocabulary under the Reference & Standards section."
+    - "Added the ShinCore Technologies interactive environment showcase to the landing page."
+    - "Published new flagship samples covering Security Incident Triage, Systems Security Assessment, and Automated YAML Release Notes."
+  fixed:
+    - "Eliminated horizontal scrollbar overflow in the landing page terminal showcase on narrower viewports."
+
+- version: "1.4.0"
+  date: "2026-12-3"
+  added:
+    - "Added a structured YAML-driven Release Notes page to track ongoing site and content updates."
+    - "Added interactive hover states and direct navigation links to the portfolio overview cards."
+    - "Published a new operational workflow guide covering team handoff checklists."
+  fixed:
+    - "Fixed timeout error on large CSV exports"
+    - "Improved color contrast on admonition banners to meet WCAG AA accessibility standards in dark mode."
+    - "Fixed spacing and alignment issues on mobile screens for the documentation card grid."
+
+- version: "1.3.1"
+  date: "2026-11-23"
+  fixed:
+    - "Repaired three broken internal anchor links in the troubleshooting guide."
+    - "Updated outdated screenshots and menu labels in the quick-start walkthrough."
+    - "Corrected minor formatting and typo issues across the security policy samples."
+
+- version: "1.2.7"
+  date: "2026-11-16"
+  added:
+    - "Added a 'Last Updated' timestamp to the footer of all documentation articles."
+    - "Added downloadable templates to the incident response planning sample."
+  breaking:
+    - "Reorganized the top navigation menu and moved archived drafts under a dedicated Archive section."
+
+- version: "1.03"
+  date: "2026-11-13"
+  added:
+    - "Added ShinCore logo(s) for light/dark modes"
+  fixed:
+    - "Resolved an issue where long table headers wrapped awkwardly on tablet viewports."
+
+- version: "1.0"
+  date: "2026-11-11"
+  added:
+    - "Docs Portfolio created; Introduced markdown files and release notes"

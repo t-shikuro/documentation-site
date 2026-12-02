@@ -1,0 +1,54 @@
+---
+title: Release Notes
+---
+
+import releases from '@site/src/data/releases.yaml';
+import styles from './release-notes.module.css';
+
+# Release Notes
+
+:::info Site & Documentation Updates
+This changelog tracks ongoing improvements to this portfolio site, including new documentation samples, navigation updates, and accessibility fixes. All entries are maintained in a single `releases.yaml` file and rendered automatically at build time.
+
+* **New Additions:** Newly published writing samples, guides, and site features.
+* **Fixes & Improvements:** Link repairs, layout adjustments, formatting cleanup, and accessibility updates.
+* **Structural Changes:** Navigation reorganizations or moved content paths.
+:::
+
+<div className={styles.releaseList}>
+  {releases.map((release) => (
+    <article key={release.version} className={styles.releaseCard}>
+      <div className={styles.releaseHeader}>
+        <span className={styles.versionBadge}>v{release.version}</span>
+        <time className={styles.releaseDate}>{release.date}</time>
+      </div>
+
+      {release.added && (
+        <>
+          <h3 className={styles.categoryTitle}>New Additions</h3>
+          <ul className={styles.changeList}>
+            {release.added.map((item, i) => <li key={i}>{item}</li>)}
+          </ul>
+        </>
+      )}
+
+      {release.fixed && (
+        <>
+          <h3 className={styles.categoryTitle}>Fixes & Improvements</h3>
+          <ul className={styles.changeList}>
+            {release.fixed.map((item, i) => <li key={i}>{item}</li>)}
+          </ul>
+        </>
+      )}
+
+      {release.breaking && (
+        <>
+          <h3 className={styles.categoryTitle}>Structural Changes</h3>
+          <ul className={styles.changeList}>
+            {release.breaking.map((item, i) => <li key={i}>{item}</li>)}
+          </ul>
+        </>
+      )}
+    </article>
+  ))}
+</div>

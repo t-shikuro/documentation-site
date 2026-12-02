@@ -1,50 +1,590 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+/* Imports */
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+@import './docs_hub.css';
+@import './guides.css';
+@import './nmap_glossary.css';
 
-/* You can override the default Infima variables here. */
+
+/* =========================================================
+   Global Portfolio Design Tokens
+   ========================================================= */
 
 :root {
-  --ifm-color-primary: #25a7c1; /*navbar and sidebar highlight font*/
-  --ifm-color-primary-dark: #000000;
-  --ifm-color-primary-darker: #000000;
-  --ifm-color-primary-darkest: #000000;
-  --ifm-color-primary-light: #000000;
-  --ifm-color-primary-lighter: #000000;
-  --ifm-color-primary-lightest: #000000;
-  --ifm-code-font-size: 95%; /*impacts codeblock font size*/   
+  /* === Infima Theme Colors === */
+  --ifm-color-primary: #0f6c7d;
+  --ifm-color-primary-dark: #0a5664;
+  --ifm-color-primary-darker: #084b58;
+  --ifm-color-primary-darkest: #063f4a;
+  --ifm-color-primary-light: #1491a9;
+  --ifm-color-primary-lighter: #1ea5a5;
+  --ifm-color-primary-lightest: #4ec5dd;
+
+  /* === Portfolio Colors === */
+  --portfolio-color-primary: #0f6c7d;
+  --portfolio-color-primary-dark: #0a5664;
+  --portfolio-color-primary-light: #1491a9;
+  --portfolio-color-accent: #1ea5a5;
+  --portfolio-color-highlight: #f5a623;
+  --portfolio-color-highlight-light: #f8b83d;
+  --portfolio-color-highlight-dark: #c47a04;
+  --portfolio-color-white: #ffffff;
+
+  /* === Text Colors === */
+  --portfolio-color-text: rgba(0, 0, 0, 0.8);
+  --portfolio-color-text-dark: rgba(0, 0, 0, 0.78);
+  --portfolio-color-text-muted: rgba(82, 90, 90, 0.8);
+  --portfolio-color-text-caption: rgba(0, 0, 0, 0.68);
+
+  /* === Backgrounds: Teal & Accent Variations === */
+  --portfolio-bg-teal-2: rgba(15, 108, 125, 0.02);
+  --portfolio-bg-teal-4: rgba(15, 108, 125, 0.04);
+  --portfolio-bg-teal-5: rgba(15, 108, 125, 0.05);
+  --portfolio-bg-teal-8: rgba(15, 108, 125, 0.08);
+
+  --portfolio-bg-accent-4: rgba(30, 165, 165, 0.04);
+  --portfolio-bg-accent-8: rgba(30, 165, 165, 0.08);
+  --portfolio-bg-accent-12: rgba(30, 165, 165, 0.12);
+
+  /* === Backward-Compatible Portfolio Background Aliases === */
+  --portfolio-bg-primary-2: var(--portfolio-bg-teal-2);
+  --portfolio-bg-primary-4: var(--portfolio-bg-teal-4);
+  --portfolio-bg-primary-8: var(--portfolio-bg-teal-8);
+
+  /* === Gradients === */
+  --portfolio-gradient-primary: linear-gradient(
+    135deg,
+    var(--portfolio-color-primary),
+    var(--portfolio-color-accent)
+  );
+
+  --portfolio-gradient-hero-light: linear-gradient(
+    135deg,
+    var(--portfolio-bg-teal-8),
+    var(--portfolio-bg-accent-12)
+  );
+
+  --portfolio-gradient-card: linear-gradient(
+    180deg,
+    var(--portfolio-color-white),
+    var(--portfolio-bg-teal-2)
+  );
+
+  --portfolio-gradient-highlight: linear-gradient(
+    135deg,
+    var(--portfolio-color-highlight-dark),
+    var(--portfolio-color-highlight-light)
+  );
+
+  --portfolio-gradient-outcome: linear-gradient(
+    180deg,
+    var(--portfolio-bg-accent-8),
+    var(--portfolio-bg-accent-4)
+  );
+
+  /* === Borders & Border Colors === */
+  --portfolio-border-color: rgba(15, 108, 125, 0.14);
+  --portfolio-border-color-12: rgba(15, 108, 125, 0.12);
+  --portfolio-border-color-14: rgba(15, 108, 125, 0.14);
+  --portfolio-border-light: 1px solid var(--portfolio-border-color-12);
+  --portfolio-border-default: 1px solid var(--portfolio-border-color-14);
+
+  /* === Border Radii === */
+  --portfolio-radius-sm: 12px;
+  --portfolio-radius-md: 14px;
+  --portfolio-radius-lg: 16px;
+  --portfolio-radius-xl: 18px;
+  --portfolio-radius-pill: 999px;
+  --portfolio-radius-circle: 50%;
+
+  /* === Shadows === */
+  --portfolio-shadow-btn: 0 6px 16px rgba(0, 0, 0, 0.18);
+  --portfolio-shadow-btn-hover: 0 8px 18px rgba(0, 0, 0, 0.18);
+  --portfolio-shadow-link: 0 2px 8px rgba(0, 0, 0, 0.03);
+  --portfolio-shadow-link-hover: 0 5px 14px rgba(0, 0, 0, 0.06);
+  --portfolio-shadow-card: 0 4px 14px rgba(0, 0, 0, 0.04);
+  --portfolio-shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.04);
+  --portfolio-shadow-icon: 0 2px 6px rgba(0, 0, 0, 0.05);
+  --portfolio-shadow-phase: 0 3px 12px rgba(0, 0, 0, 0.04);
+  --portfolio-shadow-diagram: 0 4px 18px rgba(0, 0, 0, 0.06);
+  --portfolio-shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.04);
+  --portfolio-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.04);
+  --portfolio-shadow-lg: 0 8px 18px rgba(0, 0, 0, 0.08);
+  --portfolio-shadow-xl: 0 18px 28px rgba(0, 0, 0, 0.12);
+  --portfolio-shadow-text-sm: 0 0.05rem 0.05rem #0008;
+  --portfolio-shadow-text-lg: 0 0.1rem 0.1rem #0008;
+
+  /* === Transitions === */
+  --portfolio-transition-default: transform 0.15s ease, box-shadow 0.15s ease;
+  --portfolio-transition-bg: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  --portfolio-transition-icon: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  --portfolio-transition-btn: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  --portfolio-transition-link: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  --portfolio-transition-animate: opacity 0.5s ease-out, transform 0.5s ease-out;
+  --portfolio-transition-slide: opacity 0.3s ease-out, transform 0.3s ease-out;
+
+  /* === Animated Border Spin: Cards === */
+  --portfolio-card-border-spin-width: 4px;
+  --portfolio-card-border-spin-radius: var(--portfolio-radius-lg);
+  --portfolio-card-border-spin-speed: 3.5s;
+  --portfolio-card-border-spin-panel-a: var(--portfolio-color-primary);
+  --portfolio-card-border-spin-panel-b: var(--portfolio-color-accent);
+  --portfolio-card-border-spin-bg: var(--portfolio-color-white);
+
+  --portfolio-card-border-spin-shadow:
+    0 10px 24px rgba(15, 108, 125, 0.14),
+    0 0 20px rgba(15, 108, 125, 0.18);
+
+  /* === Typography === */
+  --ifm-font-family-base: 'Sarabun', sans-serif;
+  --ifm-heading-font-family: 'Sarabun', sans-serif;
+  --ifm-font-family-monospace: 'Courier New', Courier, monospace;
+  --ifm-code-font-size: 95%;
+
+  /* === Typography: Font Sizes === */
+  --portfolio-font-xs: 0.75rem;
+  --portfolio-font-sm: 0.82rem;
+  --portfolio-font-base: 0.9rem;
+  --portfolio-font-md: 0.92rem;
+  --portfolio-font-lg: 1.05rem;
+  --portfolio-font-xl: 1.1rem;
+  --portfolio-font-2xl: 1.3rem;
+  --portfolio-font-3xl: 1.8rem;
+  --portfolio-font-4xl: 2.2rem;
+  --portfolio-font-5xl: 2.5rem;
+
+  /* === Typography: Font Weights === */
+  --portfolio-weight-regular: 400;
+  --portfolio-weight-medium: 500;
+  --portfolio-weight-semibold: 600;
+  --portfolio-weight-bold: 700;
+
+  /* === Typography: Line Heights === */
+  --portfolio-line-height-tight: 1.15;
+  --portfolio-line-height-snug: 1.3;
+  --portfolio-line-height-base: 1.6;
+  --portfolio-line-height-relaxed: 1.7;
+
+  /* === Typography: Letter Spacing === */
+  --portfolio-tracking-tight: -0.01em;
+  --portfolio-tracking-wide: 0.02em;
+  --portfolio-tracking-wider: 0.05em;
+
+  /* === Spacing Scale === */
+  --portfolio-space-1: 0.25rem;
+  --portfolio-space-2: 0.5rem;
+  --portfolio-space-3: 0.75rem;
+  --portfolio-space-4: 1rem;
+  --portfolio-space-5: 1.25rem;
+  --portfolio-space-6: 1.5rem;
+  --portfolio-space-7: 1.75rem;
+  --portfolio-space-8: 2rem;
+  --portfolio-space-9: 2.25rem;
+  --portfolio-space-10: 2.5rem;
+  --portfolio-space-11: 3rem;
+  --portfolio-space-12: 4.5rem;
+
+  /* === Fixed Element Sizing: Icons & Containers === */
+  --portfolio-size-icon-sm: 25px;
+  --portfolio-size-icon-md: 40px;
+  --portfolio-size-icon-lg: 48px;
+  --portfolio-size-icon-xl: 56px;
+  --portfolio-size-icon-xxl: 72px;
+
+  /* === Docs Sidebar === */
+  --doc-sidebar-hidden-width: 5rem;
+
+  /* === Footer === */
+  --ifm-footer-background-color: #333333;
+  --ifm-footer-title-color: #4ec5dd;
+  --ifm-footer-link-color: #4ec5dd;
+  --ifm-footer-link-hover-color: #0ee2f1;
 }
 
-/* dark mode. */
+/* =========================================================
+   Dark Mode Portfolio Design Tokens
+   ========================================================= */
+
 [data-theme='dark'] {
-  --ifm-color-primary: #25a7c1;           /*navbar and sidebar highlight font*/
+  /* === Infima Theme Colors === */
+  --ifm-color-primary: #25a7c1;
   --ifm-color-primary-dark: #2196ae;
   --ifm-color-primary-darker: #1f8ea4;
   --ifm-color-primary-darkest: #1a7587;
   --ifm-color-primary-light: #29b8d4;
   --ifm-color-primary-lighter: #31bcd8;
   --ifm-color-primary-lightest: #4ec5dd;
-}
 
+  /* === Dark Metal Palette === */
+  --portfolio-metal-black: #05090d;
+  --portfolio-metal-charcoal: #0b1117;
+  --portfolio-metal-panel: #111827;
+  --portfolio-metal-panel-light: #1f2937;
+  --portfolio-metal-silver: #94a3b8;
 
-/* Footer colors */
-:root {
+  /* === Portfolio Brand Colors === */
+  --portfolio-color-primary: #14b8a6;
+  --portfolio-color-primary-dark: #0f766e;
+  --portfolio-color-primary-light: #2dd4bf;
+  --portfolio-color-accent: #20d4ff;
+  --portfolio-color-highlight: #5eead4;
+  --portfolio-color-highlight-light: #99f6e4;
+  --portfolio-color-highlight-dark: #0f766e;
+  --portfolio-color-white: #ffffff;
+
+  /* === Text Colors === */
+  --portfolio-color-text: #f8fafc;
+  --portfolio-color-text-dark: #f8fafc;
+  --portfolio-color-text-muted: #cbd5e1;
+  --portfolio-color-text-caption: #94a3b8;
+
+  /* === Background Colors === */
+  --portfolio-bg-page: #05090d;
+  --portfolio-bg-surface: #0b1117;
+  --portfolio-bg-surface-soft: #111827;
+
+  --portfolio-bg-teal-2: rgba(45, 212, 191, 0.02);
+  --portfolio-bg-teal-4: rgba(45, 212, 191, 0.04);
+  --portfolio-bg-teal-5: rgba(45, 212, 191, 0.05);
+  --portfolio-bg-teal-8: rgba(45, 212, 191, 0.08);
+  --portfolio-bg-teal-12: rgba(45, 212, 191, 0.12);
+  --portfolio-bg-teal-18: rgba(45, 212, 191, 0.18);
+
+  --portfolio-bg-accent-4: rgba(32, 212, 255, 0.04);
+  --portfolio-bg-accent-8: rgba(32, 212, 255, 0.08);
+  --portfolio-bg-accent-12: rgba(32, 212, 255, 0.12);
+
+  /* === Backward-Compatible Background Aliases === */
+  --portfolio-bg-primary-2: var(--portfolio-bg-teal-2);
+  --portfolio-bg-primary-4: var(--portfolio-bg-teal-4);
+  --portfolio-bg-primary-8: var(--portfolio-bg-teal-8);
+
+  /* === Border Colors === */
+  --portfolio-border-color: rgba(45, 212, 191, 0.18);
+  --portfolio-border-color-12: rgba(45, 212, 191, 0.12);
+  --portfolio-border-color-14: rgba(45, 212, 191, 0.18);
+  --portfolio-border-light: 1px solid rgba(45, 212, 191, 0.14);
+  --portfolio-border-default: 1px solid rgba(45, 212, 191, 0.22);
+
+  /* === Dark Mode Gradients === */
+  --portfolio-gradient-primary: linear-gradient(
+    135deg,
+    #05090d 0%,
+    #0b1117 45%,
+    #0f766e 100%
+  );
+
+  --portfolio-gradient-primary-highlight: linear-gradient(
+    135deg,
+    #05090d 0%,
+    #0b1117 45%,
+    #f5a623 100%
+  );
+
+  --portfolio-gradient-hero-light: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.02) 22%,
+    rgba(0, 0, 0, 0.18) 45%,
+    rgba(255, 255, 255, 0.04) 68%,
+    rgba(0, 0, 0, 0.22) 100%
+  ),
+  linear-gradient(
+    180deg,
+    #1f2937 0%,
+    #111827 48%,
+    #05090d 100%
+  );
+
+  --portfolio-gradient-card: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 18%,
+    rgba(0, 0, 0, 0.14) 38%,
+    rgba(255, 255, 255, 0.04) 58%,
+    rgba(0, 0, 0, 0.18) 100%
+  ),
+  linear-gradient(
+    180deg,
+    #1f2937 0%,
+    #111827 45%,
+    #05090d 100%
+  );
+
+  --portfolio-gradient-card-2: linear-gradient(
+    180deg,
+    #1f2937 0%,
+    #111827 45%,
+    #05090d 100%
+  );
+
+  --portfolio-gradient-card-3: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 18%,
+    rgba(0, 0, 0, 0.14) 38%,
+    rgba(255, 255, 255, 0.04) 58%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+
+  --portfolio-gradient-highlight: linear-gradient(
+    135deg,
+    var(--portfolio-color-highlight-dark),
+    var(--portfolio-color-highlight-light)
+  );
+
+  --portfolio-gradient-outcome: linear-gradient(
+    180deg,
+    rgba(45, 212, 191, 0.14),
+    rgba(45, 212, 191, 0.06)
+  );
+
+  /* === Dark Mode Shadows === */
+  --portfolio-shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 10px 28px rgba(0, 0, 0, 0.42),
+    0 8px 18px rgba(45, 212, 191, 0.10);
+
+  --portfolio-shadow-card-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 14px 36px rgba(0, 0, 0, 0.52),
+    0 24px 48px rgba(45, 212, 191, 0.22);
+
+  --portfolio-shadow-card-hover-2:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 14px 36px rgba(0, 0, 0, 0.52),
+    0 24px 48px rgba(233, 158, 37, 0.27);
+
+  --portfolio-shadow-card-hover-3:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 14px 36px rgba(0, 0, 0, 0.52),
+    0 24px 48px rgba(255, 222, 0, 0.22);
+
+  --portfolio-shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.35);
+  --portfolio-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.40);
+  --portfolio-shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --portfolio-shadow-xl: 0 18px 36px rgba(0, 0, 0, 0.55);
+
+  --portfolio-shadow-text-sm: 0 0 8px rgba(45, 212, 191, 0.35);
+  --portfolio-shadow-text-lg: 0 0 12px rgba(45, 212, 191, 0.45);
+
+  /* === Animated Border Spin: Dark Mode === */
+  --portfolio-card-border-spin-panel-a: var(--portfolio-color-primary-dark);
+  --portfolio-card-border-spin-panel-b: var(--portfolio-color-accent);
+  --portfolio-card-border-spin-bg: var(--portfolio-bg-surface-soft);
+
+  --portfolio-card-border-spin-shadow:
+    0 10px 24px rgba(15, 108, 125, 0.14),
+    0 0 20px rgba(15, 108, 125, 0.18);
+
+  /* === Footer === */
   --ifm-footer-background-color: #333333;
-  --ifm-footer-title-color:#4ec5dd;
-  --ifm-footer-link-color: #4ec5dd;
-  --ifm-footer-link-hover-color: #0ee2f1;
-  }
-
-/* Dark mode overrides */
-[data-theme='dark'] {
-  --ifm-footer-background-color: #333333; /* Darker background for dark mode */
-  --ifm-footer-title-color: #ffffff; /* White text for titles in dark mode */
-  --ifm-footer-link-color: #ffffff; /* White text for links in dark mode*/
-  --ifm-footer-link-hover-color: #4ec5dd; /* Lighter blue for link hover in dark mode*/
+  --ifm-footer-title-color: #ffffff;
+  --ifm-footer-link-color: #ffffff;
+  --ifm-footer-link-hover-color: #4ec5dd;
 }
 
+/* =========================================================
+   Dark Mode Component Overrides
+   Applies dark portfolio tokens to Docusaurus pages and guide components
+   ========================================================= */
+
+[data-theme='dark'] body,
+[data-theme='dark'] .main-wrapper {
+  background:
+    radial-gradient(
+      circle at top center,
+      rgba(45, 212, 191, 0.12),
+      transparent 34rem
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0,
+      rgba(255, 255, 255, 0.018) 1px,
+      rgba(255, 255, 255, 0.02) 2px,
+      rgba(255, 255, 255, 0.02) 5px
+    ),
+    linear-gradient(
+      180deg,
+      #1f2937 0%,
+      #111827 45%,
+      #05090d 100%
+    ) !important;
+}
+
+/* Header / navbar */
+[data-theme='dark'] .navbar {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 28%,
+      rgba(0, 0, 0, 0.14) 52%,
+      rgba(255, 255, 255, 0.05) 74%,
+      rgba(0, 0, 0, 0.18) 100%
+    ),
+    linear-gradient(
+      180deg,
+      #1f2937 0%,
+      #111827 48%,
+      #05090d 100%
+    ) !important;
+  border-bottom: 1px solid rgba(45, 212, 191, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(0, 0, 0, 0.30);
+}
+
+[data-theme='dark'] .navbar__title,
+[data-theme='dark'] .navbar__link {
+  color: var(--portfolio-color-text-muted) !important;
+}
+
+[data-theme='dark'] .navbar__link:hover,
+[data-theme='dark'] .navbar__link--active {
+  color: var(--portfolio-color-highlight) !important;
+  text-shadow: var(--portfolio-shadow-text-sm);
+}
+
+/* Text and links */
+[data-theme='dark'] h1,
+[data-theme='dark'] h2,
+[data-theme='dark'] h3 {
+  color: var(--portfolio-color-text) !important;
+}
+
+[data-theme='dark'] p,
+[data-theme='dark'] li {
+  color: var(--portfolio-color-text-muted);
+}
+
+[data-theme='dark'] a {
+  color: var(--portfolio-color-highlight);
+}
+
+[data-theme='dark'] a:hover {
+  color: var(--portfolio-color-highlight-light);
+}
+
+/* Guide panels */
+[data-theme='dark'] .guide-page-header,
+[data-theme='dark'] .guide-info-card,
+[data-theme='dark'] .guide-callout,
+[data-theme='dark'] .guide-step,
+[data-theme='dark'] .guide-outcome,
+[data-theme='dark'] .guide-troubleshooting table,
+[data-theme='dark'] .guide-toolkit-card,
+[data-theme='dark'] .docs-card,
+[data-theme='dark'] .portfolio-button {
+  background: var(--portfolio-gradient-card) !important;
+  color: var(--portfolio-color-text) !important;
+  border-color: var(--portfolio-border-color) !important;
+  box-shadow: var(--portfolio-shadow-card) !important;
+}
+
+/* Outcome-style panels */
+[data-theme='dark'] .guide-info-card,
+[data-theme='dark'] .guide-outcome {
+  background: var(--portfolio-gradient-outcome) !important;
+}
+
+/* Guide card text */
+[data-theme='dark'] .guide-page-summary,
+[data-theme='dark'] .guide-info-card p,
+[data-theme='dark'] .guide-callout p,
+[data-theme='dark'] .guide-step p,
+[data-theme='dark'] .guide-step li,
+[data-theme='dark'] .guide-outcome p,
+[data-theme='dark'] .guide-toolkit-card p,
+[data-theme='dark'] .docs-card p {
+  color: var(--portfolio-color-text-muted) !important;
+}
+
+/* Eyebrows */
+[data-theme='dark'] .guide-page-eyebrow,
+[data-theme='dark'] .docs-hub-eyebrow,
+[data-theme='dark'] .docs-card-meta {
+  color: var(--portfolio-color-highlight) !important;
+  text-shadow: var(--portfolio-shadow-text-sm);
+}
+
+/* Hover states */
+[data-theme='dark'] .guide-related-links a:hover,
+[data-theme='dark'] .docs-related-links a:hover,
+[data-theme='dark'] .portfolio-button:hover,
+[data-theme='dark'] .docs-card:hover,
+[data-theme='dark'] .guide-toolkit-card:hover {
+  transform: translateY(-4px) !important;
+  background: var(--portfolio-gradient-primary) !important;
+  box-shadow: var(--portfolio-shadow-card-hover) !important;
+}
+
+/* Related links */
+[data-theme='dark'] .guide-related-links a,
+[data-theme='dark'] .docs-related-links a {
+  background: var(--portfolio-gradient-card-2) !important;
+  color: var(--portfolio-color-text) !important;
+  border-color: var(--portfolio-border-color) !important;
+  box-shadow: var(--portfolio-shadow-card) !important;
+}
+
+/* Tabs */
+[data-theme='dark'] .tabs {
+  border-bottom-color: var(--portfolio-border-color);
+}
+
+[data-theme='dark'] .tabs__item {
+  color: var(--portfolio-color-text-muted);
+}
+
+[data-theme='dark'] .tabs__item:hover {
+  color: var(--portfolio-color-highlight);
+}
+
+[data-theme='dark'] .tabs__item--active {
+  color: var(--portfolio-color-highlight) !important;
+  border-bottom-color: var(--portfolio-color-highlight) !important;
+}
+
+/* Tables */
+[data-theme='dark'] table {
+  background: var(--portfolio-gradient-card) !important;
+  color: var(--portfolio-color-text) !important;
+  border-color: var(--portfolio-border-color) !important;
+}
+
+[data-theme='dark'] th {
+  background: rgba(45, 212, 191, 0.10) !important;
+  color: var(--portfolio-color-text) !important;
+}
+
+[data-theme='dark'] td {
+  color: var(--portfolio-color-text-muted) !important;
+  border-color: rgba(45, 212, 191, 0.12) !important;
+}
+
+/* Sidebar */
+[data-theme='dark'] .theme-doc-sidebar-container {
+  background: var(--portfolio-bg-surface) !important;
+  border-right: 1px solid var(--portfolio-border-color);
+}
+
+[data-theme='dark'] .theme-doc-sidebar-container .menu__link {
+  color: var(--portfolio-color-text-muted) !important;
+}
+
+[data-theme='dark'] .theme-doc-sidebar-container .menu__link:hover,
+[data-theme='dark'] .theme-doc-sidebar-container .menu__link--active {
+  color: var(--portfolio-color-highlight) !important;
+  background: transparent !important;
+  text-shadow: var(--portfolio-shadow-text-sm);
+}
+
+/* Footer */
 .footer {
   background-color: var(--ifm-footer-background-color);
   color: var(--ifm-footer-link-color);
@@ -58,18 +598,22 @@
   color: var(--ifm-footer-link-hover-color);
 }
 
-.footer h1, .footer h2, .footer h3 {
+.footer h1,
+.footer h2,
+.footer h3 {
   color: var(--ifm-footer-title-color);
 }
 
-/* Font Size */
+/* Site typography */
 @media screen and (max-width: 996px) {
   :root {
     --ifm-font-size-base: 20px;
   }
+
   article header h1 {
     font-size: 2rem !important;
   }
+
   .hero .hero__title {
     font-size: 2.5rem;
   }
@@ -79,137 +623,311 @@
   :root {
     --ifm-font-size-base: 18px;
   }
+
   article header h1 {
     font-size: 2rem !important;
   }
 }
 
-/* Responsive text sizes */
-@media (max-width: 768px) {
-  .hero__title {
-    font-size: 1.5rem; /* Smaller font size for mobile */
-  }
-
-  .hero__subtitle {
-    font-size: 1.25rem; /* Smaller font size for mobile */
-  }
-
-  .p {
-    font-size: 0.9rem; /* Smaller paragraph size */
-  }
-}
-
-
-/* Import Custom Fonts from Google */
-@import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
-
-/* Change Site Font Settings */
-:root {
-  --ifm-font-family-base: 'Sarabun';
-  --ifm-font-family-monospace: 'Sarabun';
-}
-
-:root {
-  --ifm-heading-font-family: 'Sarabun';
-  --ifm-font-weight:700
-}
-
-/* code block font */
-:root {
-  --ifm-font-family-monospace: 'Courier New', Courier, monospace;
-}
-
-/* Header Dropdown Menu */
-.dropdown__link {
-  font-size: inherit;
-}
-
-/* Remove shadow on the left */
-:root {
-  --ifm-global-shadow-md: 2.5rem;
-}
-
+/* Global images */
 img {
-  width:auto;
+  max-width: 100%;
   height: auto;
   object-fit: contain;
 }
 
-/* Terminal-like style for code blocks and more specific targeting for code blocks */
-pre[class*="language-"]>code {
-  background-color: #333333 !important; /* Force override */
-  color: #ffffff !important; /* Force override */
+/* Header dropdown menu */
+.dropdown__link {
+  font-size: inherit;
+}
+
+/* Code blocks */
+pre[class*='language-'] > code {
+  background-color: #333333 !important;
+  color: #ffffff !important;
   padding: 1rem;
   border-radius: 5px;
-  /* font-weight: bold; */
 }
 
-/* General Form Styles */
-.form-container { 
-  background-color: aliceblue; /* Light background for the form area */
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  color: #333; /* Default text color */
+/* Reusable portfolio buttons */
+.portfolio-button {
+  display: inline-block;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--portfolio-radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
-/* General label styles, applicable in light mode */
-.form-container label {
+.portfolio-button:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+  box-shadow: var(--portfolio-shadow-lg);
+}
+
+.portfolio-button-primary {
+  background: var(--portfolio-color-white);
+  color: var(--portfolio-color-primary);
+}
+
+.portfolio-button-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: var(--portfolio-color-white);
+}
+
+.quickNavCard {
+  height: 100%;
   display: block;
-  margin-top: 20px;
-  color: #333; /* Default dark color for light mode */
-  font-family: 'Sarabun', sans-serif;
-  font-size: 16px;
+  text-decoration: none !important;
+  color: inherit !important;
+  border: 2px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.quickNavCard:hover,
+.quickNavCard:focus-visible {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 1px var(--ifm-color-primary), 0 8px 28px rgba(45, 212, 191, 0.22);
+  background: radial-gradient(
+      circle at top right,
+      rgba(45, 212, 191, 0.14),
+      transparent 60%
+    ),
+    var(--ifm-card-background-color);
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+.quickNavCard .arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.quickNavCard:hover .arrow,
+.quickNavCard:focus-visible .arrow {
+  transform: translateX(4px);
 }
 
 
-/* Dark Mode Styles for the Form Container */
-[data-theme='dark'] .form-container {
-  background-color: #333; /* Dark background for the form area in dark mode */
-  color: #ffffff; /* Light text color for readability in dark mode */
+/* =========================================================
+   Docs Sidebar Collapsed Width
+   Widens the collapsed sidebar rail so the burger button fits
+   ========================================================= */
+
+:root {
+  --doc-sidebar-hidden-width: 5rem;
 }
 
-/* Input and Text area Styles - Ensure contrast in both modes */
-.form-container input[type="text"],
-.form-container input[type="email"],
-.form-container select,
-.form-container textarea {
-  width: 100%;
-  padding: 10px;
-  margin-top: 5px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+/* Directly widen the collapsed Docusaurus sidebar rail */
+.theme-doc-sidebar-container[class*='docSidebarContainerHidden'],
+aside[class*='docSidebarContainerHidden'],
+div[class*='docSidebarContainerHidden'] {
+  width: 5rem !important;
+  min-width: 5rem !important;
+  max-width: 5rem !important;
+  flex-basis: 5rem !important;
+}
+
+/* =========================================================
+   Docs Sidebar Toggle Button
+   Keeps burger icon in both expanded and collapsed states
+   ========================================================= */
+
+/* Open sidebar button */
+button[class*='collapseSidebarButton'] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 2rem !important;
+  height: 2rem !important;
+
+  border: 1px solid rgba(15, 108, 125, 0.22) !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: var(--portfolio-color-primary, #0f6c7d) !important;
+
+  font-size: 0 !important;
+  line-height: 1 !important;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04) !important;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease !important;
+}
+
+/* Collapsed sidebar expand control */
+div[class*='expandButton'] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 2rem !important;
+  height: 2rem !important;
+
+  border: 1px solid rgba(15, 108, 125, 0.22) !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: var(--portfolio-color-primary, #0f6c7d) !important;
+
+  font-size: 0 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04) !important;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease !important;
+}
+
+/* Hover states */
+button[class*='collapseSidebarButton']:hover,
+div[class*='expandButton']:hover {
+  transform: translateY(-2px);
+  background: var(--portfolio-color-primary, #0f6c7d) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Hide default Docusaurus chevrons */
+button[class*='collapseSidebarButton'] svg,
+button[class*='collapseSidebarButton'] span,
+div[class*='expandButton'] svg,
+div[class*='expandButton'] span {
+  display: none !important;
+}
+
+/* Hide chevron text */
+button[class*='collapseSidebarButton'],
+div[class*='expandButton'] {
+  overflow: hidden !important;
+}
+
+/* Remove Docusaurus pseudo chevrons */
+button[class*='collapseSidebarButton']::after,
+div[class*='expandButton']::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Burger icon */
+button[class*='collapseSidebarButton']::before,
+div[class*='expandButton']::before {
+  content: "☰" !important;
+  display: inline-block !important;
+  color: currentColor !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+/* Dark mode */
+html[data-theme='dark'] button[class*='collapseSidebarButton'],
+html[data-theme='dark'] div[class*='expandButton'] {
+  border-color: rgba(30, 165, 165, 0.35) !important;
+  background: #1c2022 !important;
+  color: #4ec5dd !important;
+}
+
+html[data-theme='dark'] button[class*='collapseSidebarButton']:hover,
+html[data-theme='dark'] div[class*='expandButton']:hover {
+  background: #0f6c7d !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   Docs Sidebar Toggle Placement
+   Pins the built-in sidebar toggle near the top of the sidebar
+   ========================================================= */
+
+/* Open sidebar: place burger near the top-right of the sidebar */
+.theme-doc-sidebar-container button[class*='collapseSidebarButton'] {
+  position: fixed !important;
+  top: calc(var(--ifm-navbar-height, 60px) + 0.55rem) !important;
+  left: calc(var(--doc-sidebar-width, 300px) - 3.75rem) !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 1000 !important;
+  margin: 0 !important;
+}
+
+/* Collapsed sidebar: center burger inside the widened collapsed sidebar rail */
+div[class*='expandButton'] {
+  position: fixed !important;
+  top: calc(var(--ifm-navbar-height, 60px) + 0.75rem) !important;
+  left: calc((5rem - 2rem) / 2) !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 1000 !important;
+  margin: 0 !important;
+}
+
+/* =========================================================
+   Docs Sidebar Interior Spacing
+   Adds right-side whitespace inside the docs sidebar only
+   ========================================================= */
+
+.theme-doc-sidebar-container .menu {
+  padding-right: 2rem !important;
   box-sizing: border-box;
-  background-color: #fff; /* Light background for inputs */
-  color: #000; /* Dark text for inputs */
 }
 
-[data-theme='dark'] .form-container input[type="text"],
-[data-theme='dark'] .form-container input[type="email"],
-[data-theme='dark'] .form-container select,
-[data-theme='dark'] .form-container textarea {
-  background-color: #666; /* Darker background for inputs in dark mode */
-  color: #fff; /* Light text for inputs in dark mode */
-  border: 1px solid #888; /* Slightly lighter border in dark mode for contrast */
+.theme-doc-sidebar-container .menu__link {
+  padding-right: 2% !important;
 }
 
-/* Specific dark mode styles */
-[data-theme='dark'] .form-container label {
-  color: #ffffff; /* Change to white in dark mode */
+/* =========================================================
+   Docs Sidebar Category Chevron Alignment
+   Aligns category chevrons with the top burger menu
+   ========================================================= */
+
+.theme-doc-sidebar-container .menu__link--sublist-caret {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding-right: 2.75rem !important;
+  position: relative !important;
 }
 
-/* Button Styles */
-.form-container button {
-  width: 100%;
-  padding: 12px;
-  background-color: var(--ifm-color-primary); /* Use the primary color */
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+/* Move the category chevrons farther right */
+.theme-doc-sidebar-container .menu__link--sublist-caret::after {
+  position: absolute !important;
+  right: 2.25rem !important;
+  margin-left: 0 !important;
 }
 
-.form-container button:hover {
-  background-color: var(--ifm-color-primary-dark); /* Darker primary color on hover */
+/* =========================================================
+   Docs Sidebar Active Link Styling
+   Text color + left border
+   ========================================================= */
+
+.theme-doc-sidebar-container .menu__link--active {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-left: 3px solid var(--portfolio-color-primary, #0f6c7d);
+  border-radius: 0 !important;
+  color: var(--portfolio-color-primary, #0f6c7d) !important;
 }
 
+.theme-doc-sidebar-container .menu__link--active:hover {
+  background: transparent !important;
+}
+
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .hero__title {
+    font-size: 1.8rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.1rem;
+  }
+}

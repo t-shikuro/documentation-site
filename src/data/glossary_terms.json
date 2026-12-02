@@ -1,0 +1,344 @@
+[
+  {
+    "term": "Accessibility",
+    "acronym": "a11y",
+    "category": "Documentation",
+    "definition": "The practice of designing and writing documentation so that people with disabilities can perceive, understand, navigate, and interact with it effectively."
+  },
+  {
+    "term": "Active Voice",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A grammatical structure in which the subject of a sentence performs the action, making instructions clearer, shorter, and more direct."
+  },
+  {
+    "term": "Admonition",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A styled callout box—such as a note, tip, warning, or caution—used to highlight critical information outside the main flow of text."
+  },
+  {
+    "term": "Agile Documentation",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "An iterative approach to creating and updating documentation in short cycles alongside software development sprints."
+  },
+  {
+    "term": "Alt Text",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A concise written description attached to an image in HTML or Markdown that conveys its meaning to screen readers and displays when the image fails to load."
+  },
+  {
+    "term": "Anchor Link",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A hyperlink that jumps directly to a specific heading, section, or term within the same page or another document."
+  },
+  {
+    "term": "Application Programming Interface",
+    "acronym": "API",
+    "category": "Infrastructure",
+    "definition": "A set of rules, protocols, and tools that allows different software applications to communicate and exchange data with one another."
+  },
+  {
+    "term": "AsciiDoc",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A plain-text markup language designed for writing technical documentation, books, and articles with native support for complex tables, callouts, and includes."
+  },
+  {
+    "term": "Attack Surface",
+    "acronym": "",
+    "category": "Security",
+    "definition": "The sum of all exposed endpoints, network ports, APIs, and user identities through which an unauthorized actor could attempt to enter or extract data from an environment."
+  },
+  {
+    "term": "Audience Analysis",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "The process of identifying the target readers of a document—including their technical background, goals, and context—to tailor tone, depth, and structure."
+  },
+  {
+    "term": "Audit Log",
+    "acronym": "",
+    "category": "Governance",
+    "definition": "A tamper-evident, chronological record of system events, authentication attempts, and configuration changes used for compliance verification and forensic investigation."
+  },
+  {
+    "term": "Authoring Tool",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "Software used by technical writers to create, edit, organize, and publish documentation, ranging from plain-text editors to structured XML platforms."
+  },
+  {
+    "term": "Back Matter",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "Supplementary material placed at the end of a manual or book, such as appendices, glossaries, bibliographies, and indexes."
+  },
+  {
+    "term": "Bastion Host",
+    "acronym": "",
+    "category": "Infrastructure",
+    "definition": "A hardened, heavily monitored gateway server (bastion.shincore.internal) required as an intermediate hop for administrative SSH access into isolated production segments."
+  },
+  {
+    "term": "Benign Positive",
+    "acronym": "",
+    "category": "Security Operations",
+    "definition": "An alert triggered by legitimate, authorized activity—such as a scheduled penetration test or maintenance window—that matches a security detection rule but poses no threat."
+  },
+  {
+    "term": "Boilerplate",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "Standardized blocks of text—such as legal disclaimers, copyright notices, or setup prerequisites—reused across multiple documents without modification."
+  },
+  {
+    "term": "Breadcrumb Navigation",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A secondary navigation trail that displays a user's current location within a documentation site's hierarchy."
+  },
+  {
+    "term": "Build Pipeline",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "An automated sequence of steps that validates, compiles, tests, and deploys documentation source files into a published website or package."
+  },
+  {
+    "term": "Callout",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A visual label, number, or highlighted text box used to draw attention to specific parts of a diagram, screenshot, or page."
+  },
+  {
+    "term": "Cascading Style Sheets",
+    "acronym": "CSS",
+    "category": "Documentation",
+    "definition": "A stylesheet language used to control the visual presentation, layout, typography, and colors of HTML documentation pages."
+  },
+  {
+    "term": "Changelog",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A chronological record of notable changes, new features, bug fixes, and deprecations made across releases of a software project."
+  },
+  {
+    "term": "Chunking",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "The practice of breaking complex information into small, scannable, self-contained units so readers can process and find details quickly."
+  },
+  {
+    "term": "CIS Benchmarks",
+    "acronym": "CIS",
+    "category": "Governance",
+    "definition": "Vendor-agnostic, consensus-driven configuration guidelines published by the Center for Internet Security to harden operating systems, cloud platforms, and network devices."
+  },
+  {
+    "term": "Component Content Management System",
+    "acronym": "CCMS",
+    "category": "Documentation",
+    "definition": "A specialized system that manages documentation at a granular component level—such as topics, paragraphs, or images—rather than whole files."
+  },
+  {
+    "term": "Conceptual Topic",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A documentation topic that explains background ideas, architecture, or how a system works rather than providing step-by-step instructions."
+  },
+  {
+    "term": "Conditional Text",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "Content tagged with metadata attributes so it can be selectively included or excluded when generating different documentation outputs from the same source files."
+  },
+  {
+    "term": "Content Audit",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A systematic inventory and evaluation of existing documentation to identify outdated, redundant, missing, or low-performing pages."
+  },
+  {
+    "term": "Content Governance",
+    "acronym": "",
+    "category": "Governance",
+    "definition": "The policies, roles, workflows, and standards that define how documentation is planned, reviewed, approved, maintained, and retired."
+  },
+  {
+    "term": "Content Management System",
+    "acronym": "CMS",
+    "category": "Documentation",
+    "definition": "A software platform used to create, organize, collaborate on, version, and publish digital content."
+  },
+  {
+    "term": "Content Reuse",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "The practice of embedding shared snippets, variables, or topics across multiple pages to avoid duplication and simplify updates."
+  },
+  {
+    "term": "Content Strategy",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "The high-level planning, creation, delivery, and governance of useful, usable documentation aligned with user needs and business goals."
+  },
+  {
+    "term": "Continuous Integration and Continuous Deployment",
+    "acronym": "CI/CD",
+    "category": "Operations",
+    "definition": "Automated development practices that run checks—such as link validation and spellchecking—and automatically deploy documentation whenever changes are merged."
+  },
+  {
+    "term": "Controlled Vocabulary",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "An approved list of standardized terms and definitions used across an organization to ensure consistent terminology and improve searchability."
+  },
+  {
+    "term": "Cross-Reference",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A directional link or note guiding readers from one section of documentation to related information elsewhere in the corpus."
+  },
+  {
+    "term": "Darwin Information Typing Architecture",
+    "acronym": "DITA",
+    "category": "Documentation",
+    "definition": "An open XML-based standard for authoring, organizing, and publishing modular, topic-based technical documentation."
+  },
+  {
+    "term": "Dead Link",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A hyperlink that points to a moved, deleted, or nonexistent page or anchor, resulting in a 404 error."
+  },
+  {
+    "term": "Deprecation",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A formal notice that a feature, API endpoint, or command is outdated and scheduled for removal in a future release, usually accompanied by a recommended alternative."
+  },
+  {
+    "term": "Developer Experience",
+    "acronym": "DX",
+    "category": "Documentation",
+    "definition": "The overall quality of interactions a developer has with a product, heavily shaped by the clarity, accuracy, and completeness of its documentation and SDKs."
+  },
+  {
+    "term": "Diátaxis",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A documentation framework that organizes content into four distinct modes based on user needs: tutorials, how-to guides, reference, and explanation."
+  },
+  {
+    "term": "Docs-as-Code",
+    "acronym": "",
+  "category": "Documentation",
+  "definition": "A methodology in which documentation is written in plain-text markup, stored in version control, reviewed via pull requests, and built using automated pipelines alongside application code."
+  },
+  {
+  "term": "Document Object Model",
+  "acronym": "DOM",
+  "category": "Documentation",
+  "definition": "A programming interface that represents an HTML or XML document as a tree of nodes so scripts can dynamically read or modify page structure and content."
+  },
+  {
+  "term": "Documentation Debt",
+  "acronym": "",
+  "category": "Documentation",
+  "definition": "The accumulated backlog of missing, incomplete, or outdated documentation caused by shipping features without updating accompanying user guides."
+  },
+  {
+  "term": "Docstring",
+  "acronym": "",
+  "category": "Documentation",
+  "definition": "A string literal embedded directly within source code modules, classes, or functions to document their purpose, parameters, and return values for automated API reference generation."
+  },
+  {
+  "term": "East-West Traffic",
+  "acronym": "",
+  "category": "Infrastructure",
+  "definition": "Network communication moving laterally between internal servers, containers, or microservices within a data center or cloud cluster, as opposed to external user traffic (North-South traffic)."
+  },
+  {
+  "term": "Endpoint Detection and Response",
+  "acronym": "EDR",
+  "category": "Security Operations",
+  "definition": "A security agent deployed on hosts and workstations to continuously monitor process execution, file modifications, and network connections for suspicious behavior."
+  },
+  {
+  "term": "Incident Commander",
+  "acronym": "IC",
+  "category": "Security Operations",
+  "definition": "The designated response lead responsible for coordinating containment, communications, and cross-team decision-making during SEV-1 and SEV-2 security incidents."
+  },
+  {
+  "term": "Indicator of Compromise",
+  "acronym": "IoC",
+  "category": "Security Operations",
+  "definition": "Forensic evidence—such as a malicious IP address, file hash, or anomalous user-agent string—that indicates an asset may have been breached."
+  },
+  {
+  "term": "Least Privilege",
+  "acronym": "",
+  "category": "Governance",
+  "definition": "An access-control standard requiring that users, applications, and service accounts receive only the minimum permissions necessary to perform their authorized functions."
+  },
+  {
+  "term": "Mutual TLS",
+  "acronym": "mTLS",
+  "category": "Security",
+  "definition": "A cryptographic authentication protocol in which both the client and the server verify each other's digital certificates before establishing an encrypted connection."
+  },
+  {
+  "term": "OAuth 2.0 / OpenID Connect",
+  "acronym": "OIDC",
+  "category": "Security",
+  "definition": "Industry-standard authorization (OAuth 2.0) and identity verification (OIDC) protocols used to issue short-lived, scoped access tokens without exposing raw user passwords."
+  },
+  {
+  "term": "Playbook vs. Runbook",
+  "acronym": "",
+  "category": "Operations",
+  "definition": "A playbook is a high-level strategic response framework outlining roles, decision trees, and escalation paths for an incident category; a runbook is a step-by-step tactical procedure with exact commands and verification checks."
+  },
+  {
+  "term": "Role-Based Access Control",
+  "acronym": "RBAC",
+  "category": "Security",
+  "definition": "An authorization model that assigns system permissions to defined organizational roles (such as grp-sec-ops) rather than individual user accounts."
+  },
+  {
+  "term": "Root Cause Analysis",
+  "acronym": "RCA",
+  "category": "Operations",
+  "definition": "A structured, blameless post-incident investigation focused on identifying the underlying systemic gaps that allowed an outage or security event to occur."
+  },
+  {
+  "term": "Security Information and Event Management",
+  "acronym": "SIEM",
+  "category": "Security Operations",
+  "definition": "A centralized platform (siem.shincore.internal) that aggregates, normalizes, and correlates log telemetry across infrastructure to detect security threats in real time."
+  },
+  {
+  "term": "Service Level Agreement",
+  "acronym": "SLA",
+  "category": "Governance",
+  "definition": "A defined operational commitment specifying maximum response or remediation timeframes based on incident or vulnerability severity."
+  },
+  {
+  "term": "Transport Layer Security",
+  "acronym": "TLS",
+  "category": "Security",
+  "definition": "A cryptographic protocol designed to provide communications security over a computer network. ShinCore policy mandates TLS 1.2 or TLS 1.3 for all production traffic."
+  },
+  {
+  "term": "Zero-Trust Architecture",
+  "acronym": "ZTA",
+  "category": "Security",
+  "definition": "A security model based on 'never trust, always verify,' requiring continuous identity validation, device posture checks, and least-privilege access regardless of network location."
+  }
+]

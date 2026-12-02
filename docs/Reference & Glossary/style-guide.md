@@ -1,0 +1,77 @@
+---
+id: style-guide
+title: ShinCore Documentation Style Guide & Controlled Vocabulary
+sidebar_label: Style Guide & Vocabulary
+sidebar_position: 2
+description: Editorial standards, formatting conventions, voice guidelines, and approved terminology for ShinCore Technologies documentation.
+---
+
+# ShinCore Documentation Style Guide & Controlled Vocabulary
+
+This reference defines the editorial standards, formatting rules, and approved terminology used across all **ShinCore Technologies** documentation. Following these conventions ensures consistency across contributors, reduces translation and maintenance overhead, and improves scannability for technical and operational readers.
+
+---
+
+## 1. Voice, Tone, and Grammar
+
+* **Use active voice:** Place the actor before the action so instructions are direct and unambiguous.
+  * *Preferred:* "Run the validation script before deploying."
+  * *Avoid:* "The validation script should be run before deployment occurs."
+* **Write in second person ("you"):** Address the reader directly in procedural guides and runbooks. Reserve first-person plural ("we") only for release announcements or policy statements.
+* **Use imperative verbs for procedural steps:** Start numbered action steps with a strong command verb (*Select*, *Configure*, *Verify*, *Run*).
+* **Keep sentences focused:** Target 15–20 words per sentence. Break complex conditions into bulleted lists or tables rather than multi-clause paragraphs.
+
+---
+
+## 2. Formatting & UI Conventions
+
+Apply consistent inline styling so readers can distinguish interface controls, commands, and file paths at a glance:
+
+| Element Type | Formatting Rule | Example |
+| :--- | :--- | :--- |
+| **UI Labels & Buttons** | **Bold** using exact interface capitalization | Select **Generate Release Notes**, then click **Save**. |
+| **CLI Commands & Flags** | Inline `monospace` code | Run `shincore-sec audit --policy=zero-trust`. |
+| **File Paths & Extensions** | Inline `monospace` code | Edit `src/data/releases.yaml` in the root directory. |
+| **Environment Variables** | `UPPER_SNAKE_CASE` in `monospace` | Set `SESSION_SIGNING_KEY` before starting the container. |
+| **User-Supplied Placeholders** | `<angle-brackets>` in `monospace` | Replace `<hostname>` with your target server FQDN. |
+| **Keyboard Shortcuts** | Title case joined by `+` in `monospace` | Press `Ctrl+K` (or `Cmd+K` on macOS) to open search. |
+
+---
+
+## 3. Admonition Usage Standards
+
+Use Docusaurus admonitions (`:::`) sparingly to prevent alert fatigue. Never stack more than two admonitions consecutively.
+
+| Admonition Type | When to Use | Example Scenario |
+| :--- | :--- | :--- |
+| `:::note` | Supplemental context, scope boundaries, or background clarification. | Explaining that portfolio samples use simulated enterprise data. |
+| `:::tip` | Optional shortcuts, best practices, or productivity improvements. | Sharing a keyboard shortcut or Docker layer-caching tip. |
+| `:::info` | Prerequisites, version compatibility, or verification criteria. | Listing required permissions before starting a runbook. |
+| `:::caution` | Potential misconfigurations, lockfile mismatches, or non-destructive pitfalls. | Warning against running duplicate `npm ci` steps in a `Dockerfile`. |
+| `:::warning` | Irreversible actions, data loss risks, or critical security impacts. | Prohibiting host reboots prior to volatile forensic capture. |
+
+---
+
+## 4. Controlled Vocabulary (Preferred vs. Avoided Terms)
+
+Use the approved term on the left across all ShinCore guides, runbooks, and UI copy to maintain terminology consistency and improve search accuracy.
+
+| Approved Term | Avoid | Usage Rule |
+| :--- | :--- | :--- |
+| **allowlist / blocklist** | whitelist / blacklist | Use inclusive, descriptive security terminology across all policies and code comments. |
+| **Docs-as-Code** | docs as code / Docs As Code | Hyphenate and capitalize `Docs` and `Code` when referring to the methodology. |
+| **Multi-Factor Authentication (MFA)** | 2FA / two-factor | Spell out on first mention; use **MFA** thereafter unless referring specifically to two-step verification. |
+| **Playbook** | response script | Use for high-level strategic incident response workflows and decision trees. |
+| **Runbook** | SOP script / manual steps | Use for tactical, step-by-step operational procedures with executable commands. |
+| **Select** | click on / hit / press (for UI) | Use **Select** for buttons, links, and menu items so instructions remain device-agnostic (mouse, touch, keyboard). |
+| **Sign in / Sign out** | log in / log out (as verbs) | Use **sign in** for user authentication actions; reserve **log** for system audit logs and telemetry. |
+| **Transport Layer Security (TLS)** | SSL | Always refer to **TLS** (specifically TLS 1.2 or TLS 1.3), even when legacy tools name flags `ssl`. |
+
+---
+
+## 5. Heading & File Naming Conventions
+
+* **File Names:** Use lowercase `kebab-case` with no spaces or underscores (e.g., `incident-triage-escalation-runbook.md`).
+* **How-To Guide Titles:** Begin with a gerund (`-ing` verb) describing the user's goal (e.g., *Generating Automated Release Notes from YAML*).
+* **Reference Titles:** Name after the subject being looked up (e.g., *ShinCore Enterprise Glossary*, *Nmap Command & Flag Reference*).
+* **Sentence vs. Title Case:** Use **Title Case** for page titles (`# H1`) and **Sentence case** (or consistent Title Case within a single document) for subheadings (`## H2`, `### H3`).

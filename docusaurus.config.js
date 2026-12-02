@@ -9,15 +9,15 @@ const { themes: prismThemes } = require('prism-react-renderer');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Ted Shin',
-  tagline: 'Technical Writer (Docs as Code)',
-  favicon: 'img/brainbulb.svg',
+  title: 'ShinCore Technologies',
+  tagline: 'Enterprise Information Security & Technical Documentation',
+  favicon: 'img/raw-logo.png',
 
   url: 'https://t-shikuro.github.io',
-  baseUrl: '/t-shikuro.github.io/',
+  baseUrl: '/',
 
   organizationName: 't-shikuro', // Usually your GitHub org/user name.
-  projectName: 'sample-docs-site', // Usually your repo name.
+  projectName: 't-shikuro.github.io',
   deploymentBranch: 'Deployment', // Branch for deployment
   trailingSlash: false,
   onBrokenLinks: 'throw',
@@ -48,15 +48,33 @@ const config = {
 
   plugins: [
   require.resolve('docusaurus-plugin-image-zoom'),
+  function yamlLoaderPlugin() {
+      return {
+        name: 'yaml-loader-plugin',
+        configureWebpack() {
+          return {
+            module: {
+              rules: [
+                {
+                  test: /\.ya?ml$/,
+                  use: 'yaml-loader',
+                },
+              ],
+            },
+          };
+        },
+      };
+    },
 ],
 
   themeConfig: {
     image: 'img/docusaurus-social-card.jpg',
     navbar: {
-      title: 'Home',
+      title: 'ShinCore',
       logo: {
-        alt: 'My Site Logo',
-        src: 'img/brainbulb.svg',
+        alt: 'ShinCore Shield Logo',
+        src: 'img/raw-logo.png',
+        srcDark: 'img/raw-logo-dark.jpg',
       },
       items: [
         {
@@ -71,6 +89,11 @@ const config = {
           label: 'LinkedIn',
           position: 'right',
         },
+        {
+        to: '/release-notes', // Use '/docs/release-notes' if placed in the docs/ folder
+        label: 'Release Notes',
+        position: 'left',
+      },
       ],
     },
 
