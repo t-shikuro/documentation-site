@@ -1,3 +1,14 @@
+- version: "1.6.0"
+  date: "2026-12-02"
+  added:
+    - "Integrated automated Vale prose linting into the GitHub Actions CI/CD deployment pipeline (`errata-ai/vale-action`) with custom ShinCore style rules enforcing active voice and controlled vocabulary."
+    - "Published the Enterprise Password & Cryptographic Key Management Policy (`POL-IAM-004`) aligned with NIST SP 800-63B and SP 800-57."
+    - "Added the Running Authorized Network Discovery Scans with Nmap how-to guide and Nmap Command & Flag Quick Reference."
+    - "Added interactive category filter pills and domain badges to the ShinCore Enterprise Glossary."
+  fixed:
+    - "Standardized sidebar positioning and naming conventions across Security & Governance and Reference documentation."
+    - "Updated homepage portfolio cards and hero resume download routing for GitHub Pages subpath compatibility."
+
 - version: "1.5.0"
   date: "2026-12-01"
   added:

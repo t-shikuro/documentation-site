@@ -56,6 +56,8 @@ Use Docusaurus admonitions (`:::`) sparingly to prevent alert fatigue. Never sta
 
 Use the approved term on the left across all ShinCore guides, runbooks, and UI copy to maintain terminology consistency and improve search accuracy.
 
+<!-- vale off -->
+
 | Approved Term | Avoid | Usage Rule |
 | :--- | :--- | :--- |
 | **allowlist / blocklist** | whitelist / blacklist | Use inclusive, descriptive security terminology across all policies and code comments. |
@@ -68,6 +70,7 @@ Use the approved term on the left across all ShinCore guides, runbooks, and UI c
 | **Transport Layer Security (TLS)** | SSL | Always refer to **TLS** (specifically TLS 1.2 or TLS 1.3), even when legacy tools name flags `ssl`. |
 
 ---
+<!-- vale on -->
 
 ## 5. Heading & File Naming Conventions
 
