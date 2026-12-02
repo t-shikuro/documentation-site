@@ -36,9 +36,14 @@ function HomepageHeader() {
               View Documentation
             </Link>
 
-            <Link className={styles.secondaryButton} to="/resume">
+            <a
+              className="button button--outline button--lg"
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               View Resume
-            </Link>
+            </a>
           </div>
         </div>
 
@@ -187,7 +192,7 @@ function FeaturedWork() {
 
           <Link
             className="docs-card docs-featured-card docs-fade-in"
-            to="/docs/Operational Workflows/incident-triage-escalation-runbook"
+            to="/docs/Operational%20Workflows/incident-triage-escalation-runbook"
           >
             <span className="docs-card-meta">Operational Workflows</span>
             <h3>Incident Triage &amp; Escalation Runbook</h3>
