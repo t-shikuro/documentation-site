@@ -1,0 +1,6 @@
+extends: existence
+message: "Consider rewriting '%s' in active voice for clearer instructions."
+level: warning
+ignorecase: true
+tokens:
+  - '\b(?:is|are|was|were|be|been|being)\s+\w+ed\b'

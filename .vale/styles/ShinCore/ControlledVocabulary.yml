@@ -1,0 +1,13 @@
+extends: substitution
+message: "Use '%s' instead of '%s' per the ShinCore Controlled Vocabulary."
+level: error
+ignorecase: true
+swap:
+  whitelist: allowlist
+  blacklist: blocklist
+  2FA: MFA
+  two-factor authentication: Multi-Factor Authentication (MFA)
+  docs as code: Docs-as-Code
+  click on: select
+  log in to: sign in to
+  log out of: sign out of
