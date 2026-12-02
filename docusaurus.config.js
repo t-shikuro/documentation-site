@@ -127,7 +127,7 @@ const config = {
         {
           title: 'Documentation',
           items: [
-            { label: 'Introduction', to: '/docs/intro' },
+            { label: 'Introduction', to: '/docs/' },
             { label: 'Enterprise Glossary', to: '/docs/Reference/glossary' },
             { label: 'REST API Reference', to: '/docs/Reference/shincore-rest-api-reference' },
             { label: 'Release Notes', to: '/release-notes' },
