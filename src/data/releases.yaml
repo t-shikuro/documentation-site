@@ -1,10 +1,15 @@
 - version: "1.6.0"
   date: "2026-12-02"
   added:
-    - "Integrated automated Vale prose linting into the GitHub Actions CI/CD deployment pipeline (`errata-ai/vale-action`) with custom ShinCore style rules enforcing active voice and controlled vocabulary."
+    - "Integrated automated Vale prose linting into the GitHub Actions CI/CD deployment pipeline (`errata-ai/vale-action`) with custom ShinCore style rules and vocabulary accept lists."
+    - "Published the Before & After Content Refactoring Case Study demonstrating editorial auditing, active voice, and cognitive-load reduction."
+    - "Published the Documentation Content Strategy & Success Metrics brief outlining user-intent taxonomy, MTTR/search KPIs, and quarterly audit workflows."
     - "Published the Enterprise Password & Cryptographic Key Management Policy (`POL-IAM-004`) aligned with NIST SP 800-63B and SP 800-57."
     - "Added the Running Authorized Network Discovery Scans with Nmap how-to guide and Nmap Command & Flag Quick Reference."
     - "Added interactive category filter pills and domain badges to the ShinCore Enterprise Glossary."
+  changed:
+    - "Replaced the top hero badge strip with a frosted-glass Core Tech Stack & Information Architecture pill bar."
+    - "Added a Security & Governance Quick Navigation card and streamlined the portfolio scope callout on the documentation introduction page."
   fixed:
     - "Standardized sidebar positioning and naming conventions across Security & Governance and Reference documentation."
     - "Updated homepage portfolio cards and hero resume download routing for GitHub Pages subpath compatibility."

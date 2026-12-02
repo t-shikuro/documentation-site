@@ -1,58 +1,48 @@
 import React from 'react';
-import styles from './BadgesBar.module.css'; // optional for styling
+
+const PILLARS = [
+  'Docs-as-Code',
+  'Docusaurus v3',
+  'React & MDX',
+  'YAML & JSON Pipelines',
+  'Vale Style Linting',
+  'Technical Editing',
+  'Docker & GitHub Actions',
+  'Information Architecture',
+];
 
 export default function BadgesBar() {
   return (
-    <div className={styles.badgesContainer}>
-    <a href="https://www.credly.com/badges/99372977-2552-49fb-97f4-084d95320935/public_url" target="_blank" rel="noopener noreferrer">
-      <img
-        src={require('@site/static/img/PMI_Member_Badge_2024.png').default}
-        alt="PMI Member 2024"
-        className={styles.badge}
-      />
-  </a>
-  <a href="https://www.credly.com/badges/886da58b-af82-4fb9-a9b2-c499986ea4ce/public_url" target="_blank" rel="noopener noreferrer">
-      <img
-        src={require('@site/static/img/CSIS.jpg').default}
-        alt="Secure Infrastructure Specialist"
-        className={styles.badge}
-      />
-  </a>
-  <a href="https://www.credly.com/badges/4f068e7d-4b11-4f45-91c8-6bba72de556f/public_url" target="_blank" rel="noopener noreferrer">
-      <img
-        src={require('@site/static/img/SecurityPlus.png').default}
-        alt="CompTIA Security+"
-        className={styles.badge}
-      />
-  </a>
-  <a href="https://www.credly.com/badges/7be44ebf-7fba-4cfc-b9e0-4582cfead551/public_url" target="_blank" rel="noopener noreferrer">   
-      <img
-        src={require('@site/static/img/NetworkPlus.png').default}
-        alt="CompTIA Network+"
-        className={styles.badge}
-      />
-  </a>
-  <a href="https://www.credly.com/badges/47c9515a-fdd8-41af-8604-258bd9f3f021/public_url" target="_blank" rel="noopener noreferrer">  
-      <img
-        src={require('@site/static/img/APlus.png').default}
-        alt="CompTIA A+"
-        className={styles.badge}
-      />
-  </a>
-    <a href="https://badges.peoplecert.org/Badges/Assertion/en/e312aaf0-fb64-4a55-8f09-ca756366ffd1" target="_blank" rel="noopener noreferrer"> 
-      <img
-        src={require('@site/static/img/ITIL4.png').default}
-        alt="ITIL 4 Foundation"
-        className={styles.badge}
-      />
-    </a>
-    <a href="https://www.credly.com/badges/25b6a68b-95f8-499b-bb68-980ac41d5883/public_url" target="_blank" rel="noopener noreferrer"> 
-      <img
-        src={require('@site/static/img/linux-essentials-certificate.png').default}
-        alt="LPI Certification"
-        className={styles.badge}
-      />
-    </a>
+    <div
+      style={{
+        display: 'flex',
+        justifyContent: 'center',
+        flexWrap: 'wrap',
+        gap: '0.6rem',
+        padding: '0.85rem 1rem',
+        backgroundColor: 'rgba(15, 23, 42, 0.85)',
+        borderBottom: '1px solid rgba(56, 189, 248, 0.2)',
+      }}
+      aria-label="Core technologies and documentation standards"
+    >
+      {PILLARS.map((item) => (
+        <span
+          key={item}
+          style={{
+            fontSize: '0.78rem',
+            fontWeight: 600,
+            letterSpacing: '0.03em',
+            padding: '0.3rem 0.85rem',
+            borderRadius: '9999px',
+            backgroundColor: 'rgba(56, 189, 248, 0.1)',
+            color: '#e2e8f0',
+            border: '1px solid rgba(56, 189, 248, 0.35)',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {item}
+        </span>
+      ))}
     </div>
   );
 }
