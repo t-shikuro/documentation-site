@@ -157,6 +157,25 @@ POST /v1/hosts/{host_id}/quarantine
 
 Applies an immediate software-defined network policy that blocks all east-west and outbound traffic on the target host except encrypted forensic SSH access from `bastion.shincore.internal`.
 
+### Quarantine Execution Sequence
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant SOAR as SOAR Playbook / Analyst
+    participant Vault as ShinCore Vault
+    participant API as Security Ops API v1
+    participant Host as Target Host (tel-gw-01)
+
+    SOAR->>Vault: Request scoped OAuth token (hosts:isolate)
+    Vault-->>SOAR: Return 24-hour Bearer token
+    SOAR->>API: POST /v1/hosts/tel-gw-01/quarantine
+    API->>API: Validate token scope & incident_id
+    API->>Host: Apply SDN isolation policy (block east-west/egress)
+    Host-->>API: Confirm port 22 restricted to bastion allowlist
+    API-->>SOAR: 202 Accepted (quarantine_id: QRN-99204)
+```
+
 ### Path & Body Parameters
 
 | Field | Location | Type | Required | Description |

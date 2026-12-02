@@ -65,6 +65,19 @@ To prevent documentation debt as infrastructure evolves, ShinCore integrates doc
 3. **Subject Matter Expert (SME) Review:** Security engineers verify technical accuracy and command outputs, while the technical writer approves structure, clarity, and taxonomy placement.
 4. **Quarterly Content Audits:** At the close of each quarter, the documentation lead conducts a structured content audit to archive deprecated procedures, consolidate overlapping pages, and prioritize high-traffic search gaps.
 
+### Automated Governance & Publishing Pipeline
+
+```mermaid
+flowchart LR
+    PR["Author Opens Pull Request<br/>(Markdown / YAML / JSON)"] --> VALE["Vale Prose Linter<br/>(Controlled Vocab & Active Voice)"]
+    VALE -- "0 Errors" --> BUILD["Docusaurus Production Build<br/>(Broken Link & Schema Check)"]
+    VALE -- "Style Error" --> FIX["Author Revises Prose"]
+    FIX --> VALE
+    BUILD --> SME["SME & Editorial Review"]
+    SME -- "Approved" --> DEPLOY["GitHub Actions Deploy<br/>(Live GitHub Pages)"]
+    DEPLOY --> AUDIT["90-Day Quarterly<br/>Content Audit Cycle"]
+```
+
 ---
 
 ## 5. Quarterly Roadmap Priorities

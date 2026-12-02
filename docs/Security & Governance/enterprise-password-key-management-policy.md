@@ -59,6 +59,20 @@ Automated workloads and service accounts (`svc-*`) must authenticate using short
 | **SSH User & Host Certificates** | **8 hours** (User) / **90 days** (Host) | Signed by the internal ShinCore SSH Certificate Authority; persistent `~/.ssh/authorized_keys` files are prohibited in production. |
 | **Database Credentials** | **30 days** | Dynamically leased and rotated automatically through the secrets manager. |
 
+### Credential & Token Lifecycle States
+
+```mermaid
+stateDiagram-v2
+    [*] --> Provisioned: Issued via ShinCore Vault
+    Provisioned --> Active: Scoped & Bound to Workload
+    Active --> Rotated: Scheduled Rotation (24h Token / 30d DB / 90d Key)
+    Rotated --> Active: New Credential Activated
+    Active --> Revoked: Suspected Exposure (≤ 15 min SLA)
+    Active --> Expired: TTL Reached Without Renewal
+    Revoked --> [*]
+    Expired --> [*]
+```
+
 :::warning Zero Secrets in Version Control
 Hardcoding API tokens, private keys, or database connection strings inside Git repositories, `Dockerfile` instructions, or CI/CD YAML files is strictly prohibited. Automated pre-commit hooks and CI scanners will block merges containing detected secrets.
 :::
