@@ -91,16 +91,25 @@ const config = {
           position: 'left',
           label: 'Documentation',
         },
-        { to: '/contact', label: 'Contact Me', position: 'right' },
         {
-          href: 'https://www.linkedin.com/in/tshin/',
-          label: 'LinkedIn',
-          position: 'right',
+          to: '/docs/Reference/glossary',
+          label: 'Glossary',
+          position: 'left',
         },
         {
           to: '/release-notes',
           label: 'Release Notes',
           position: 'left',
+        },
+        {
+          href: 'https://github.com',
+          label: 'GitHub',
+          position: 'right',
+        },
+        {
+          href: 'pathname:///resume.pdf',
+          label: 'Resume',
+          position: 'right',
         },
       ],
     },
@@ -116,9 +125,20 @@ const config = {
     footer: {
       links: [
         {
-          title: 'More',
+          title: 'Documentation',
+          items: [
+            { label: 'Introduction', to: '/docs/intro' },
+            { label: 'Enterprise Glossary', to: '/docs/Reference/glossary' },
+            { label: 'REST API Reference', to: '/docs/Reference/shincore-rest-api-reference' },
+            { label: 'Release Notes', to: '/release-notes' },
+          ],
+        },
+        {
+          title: 'Connect',
           items: [
             { label: 'Contact Me', to: '/contact' },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tshin/' },
+            { label: 'GitHub Repository', href: 'https://github.com/t-shikuro/documentation-site' },
           ],
         },
       ],

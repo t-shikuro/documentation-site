@@ -1,3 +1,12 @@
+- version: "1.7.0"
+  date: "2026-12-07"
+  added:
+    - "Published the ShinCore Threat Telemetry & Quarantine REST API Reference featuring synced multi-language request tabs (`cURL`, `Python`, `JavaScript`), Bearer authentication specs, and tabbed JSON error payloads."
+    - "Enabled native Mermaid.js rendering (`@docusaurus/theme-mermaid`) and embedded version-controlled architecture and incident escalation flowcharts in the Systems Security Assessment Report and Incident Triage Runbook."
+    - "Added direct `Glossary`, `GitHub` repository, and `Resume` shortcuts to the top navigation bar and organized a two-column footer."
+  changed:
+    - "Streamlined the homepage layout by removing duplicate sample cards and updating the Documentation in Practice grid to a balanced 3x2 desktop layout."
+
 - version: "1.6.0"
   date: "2026-12-02"
   added:

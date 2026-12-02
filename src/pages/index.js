@@ -153,116 +153,18 @@ function PortfolioOverview() {
   );
 }
 
-
-function FeaturedWork() {
-  return (
-    <section className={`${styles.section} ${styles.featuredWorkSection}`}>
-      <div className="container">
-        <div className={styles.pageHeader}>
-          <Heading as="h2">Featured Sample Sets</Heading>
-          <p>
-            Review selected documentation samples demonstrating workflow guidance,
-            technical tool documentation, cybersecurity assessment, and systems security reporting.
-          </p>
-        </div>
-
-        <div className="docs-card-grid">
-          <Link
-            className="docs-card docs-featured-card docs-fade-in"
-            to="/docs/Security & Governance/configuration-management-policy"
-          >
-            <span className="docs-card-meta">Governance &amp; Compliance</span>
-            <h3>Configuration Management Policy</h3>
-            <p>
-              Enterprise governance policy establishing configuration baselines, change control workflows,
-              drift detection, and NIST CM compliance standards across ShinCore systems.
-            </p>
-          </Link>
-
-          <Link
-            className="docs-card docs-featured-card docs-fade-in"
-            to="/docs/how-to-guides/running-nmap-network-discovery"
-          >
-            <span className="docs-card-meta">Technical Tool Guidance</span>
-            <h3>Running Nmap Network Discovery Scans</h3>
-            <p>
-              Step-by-step procedural guide covering authorized host discovery, service enumeration,
-              TLS cipher suite auditing, and output reporting with Nmap.
-            </p>
-          </Link>
-
-          <Link
-            className="docs-card docs-featured-card docs-fade-in"
-            to="/docs/Reference/glossary"
-          >
-            <span className="docs-card-meta">Interactive Reference</span>
-            <h3>ShinCore Enterprise Glossary</h3>
-            <p>
-              A searchable, category-filtered reference covering technical writing, information architecture,
-              Docs-as-Code, and security operations terminology.
-            </p>
-          </Link>
-
-          <Link
-            className="docs-card docs-featured-card docs-fade-in"
-            to="/docs/Operational%20Workflows/incident-triage-escalation-runbook"
-          >
-            <span className="docs-card-meta">Operational Workflows</span>
-            <h3>Incident Triage &amp; Escalation Runbook</h3>
-            <p>
-              Standard operating procedure defining initial SIEM alert validation, severity classification,
-              forensic artifact capture, containment, and structured handoff criteria.
-            </p>
-          </Link>
-
-          <Link
-            className="docs-card docs-featured-card docs-fade-in"
-            to="/docs/Security & Governance/systems-security-assessment-report"
-          >
-            <span className="docs-card-meta">Security Assessment &amp; Risk Analysis</span>
-            <h3>Systems Security Assessment Report</h3>
-            <p>
-              Technical security assessment evaluating cluster cryptographic controls, identity lifecycle gaps,
-              risk-ranked findings, and prioritized remediation SLAs.
-            </p>
-          </Link>
-
-          <Link
-            className="docs-card docs-featured-card docs-fade-in"
-            to="/docs/Operational Workflows/TechReport"
-          >
-            <span className="docs-card-meta">Systems &amp; Security Documentation</span>
-            <h3>Network Reconnaissance &amp; Traffic Analysis</h3>
-            <p>
-              Technical report analyzing network topology, exposed services, packet-level anomalies,
-              and remediation planning using Nmap and Wireshark.
-            </p>
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-
 export default function Home() {
   const { siteConfig } = useDocusaurusContext();
-
   return (
     <Layout
-      title="Cybersecurity Documentation Portfolio"
-      description="Portfolio of cybersecurity and technical documentation samples, including security assessments, systems security reports, Nmap technical guides, workflow documentation, and interactive reference content."
+      title={siteConfig.title}
+      description="Enterprise Information Security & Technical Documentation Portfolio"
     >
       <BadgesBar />
-
       <HomepageHeader />
-
       <main>
-        <div className="container">
-          <ShincorePromo />
-        </div>
+        <ShincorePromo />
         <PortfolioOverview />
-        <FeaturedWork />
       </main>
     </Layout>
   );
