@@ -228,10 +228,10 @@
     "definition": "The overall quality of interactions a developer has with a product, heavily shaped by the clarity, accuracy, and completeness of its documentation and SDKs."
   },
   {
-    "term": "Diátaxis",
+    "term": "User-Intent Taxonomy",
     "acronym": "",
     "category": "Documentation",
-    "definition": "A documentation framework that organizes content into four distinct modes based on user needs: tutorials, how-to guides, reference, and explanation."
+    "definition": "A documentation framework that organizes content into distinct modes based on user needs (i.e., tutorials, how-to guides, etc."
   },
   {
     "term": "Docs-as-Code",

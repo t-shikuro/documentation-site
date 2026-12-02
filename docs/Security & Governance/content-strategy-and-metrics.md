@@ -24,22 +24,22 @@ At **ShinCore Technologies**, technical documentation functions as critical oper
 
 To achieve these outcomes, ShinCore manages documentation using three core principles:
 
-1. **Intent-Driven Information Architecture:** Organize content strictly around user tasks and cognitive modes rather than internal team org charts.
+1. **Intent-Driven Information Architecture:** Organize content strictly around user tasks and operational needs rather than internal team org charts.
 2. **Single-Source Structured Data:** Decouple volatile technical data (changelogs, terminology, API schemas) into machine-readable YAML and JSON files so updates propagate automatically without manual copy-pasting.
 3. **Automated Quality Gates:** Enforce style, terminology, and link integrity automatically in CI/CD before changes reach production.
 
 ---
 
-## 2. Information Architecture Framework (Diátaxis)
+## 2. User-Intent Information Architecture
 
-ShinCore maps every documentation artifact to one of four **Diátaxis** quadrants so readers immediately know what to expect on a page:
+ShinCore maps every documentation artifact to one of four distinct functional categories so readers immediately know what to expect on a page:
 
-| Quadrant | User Need | ShinCore Section | Representative Artifacts |
+| Content Category | User Need | ShinCore Section | Representative Artifacts |
 | :--- | :--- | :--- | :--- |
-| **How-To Guides** | Solve a specific task safely | `How-To Guides` | *Running Authorized Network Discovery Scans with Nmap*, *Automating Release Notes from YAML* |
+| **How-To Guides** | Solve a specific technical task safely | `How-To Guides` | *Running Authorized Network Discovery Scans with Nmap*, *Content Refactoring Case Study* |
 | **Operational Procedures** | Execute repeatable workflows under time constraints | `Operational Workflows` | *Security Incident Triage & Escalation Runbook*, *Asana Workflows* |
-| **Reference** | Look up exact facts, flags, or definitions quickly | `Reference` | *ShinCore Enterprise Glossary*, *Style Guide & Vocabulary*, *Nmap CLI Reference* |
-| **Governance & Explanation** | Understand policy mandates, risk posture, and system design | `Security & Governance` | *Access Control Policy*, *Password & Key Management Policy*, *Systems Security Assessment* |
+| **Reference & Standards** | Look up exact facts, flags, or definitions quickly | `Reference` | *ShinCore Enterprise Glossary*, *Style Guide & Vocabulary*, *Nmap CLI Reference* |
+| **Governance & Strategy** | Understand policy mandates, risk posture, and system design | `Security & Governance` | *Access Control Policy*, *Password & Key Management Policy*, *Systems Security Assessment* |
 
 ---
 
