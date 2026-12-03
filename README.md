@@ -1,6 +1,6 @@
 # ShinCore Technologies — Enterprise Documentation Portfolio
 
-[![Deploy Docusaurus to GitHub Pages](https://github.com)](https://github.com/t-shikuro/documentation-site/actions)
+[![Deploy to GitHub Pages](https://shields.io)](https://github.com) [![Built with Docusaurus](https://shields.io)](https://docusaurus.io) [![Linted with Vale](https://shields.io)](https://vale.sh)
 
 **Live Portfolio:** https://t-shikuro.github.io/documentation-site/
 
