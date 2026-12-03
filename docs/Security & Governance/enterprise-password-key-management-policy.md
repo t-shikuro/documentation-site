@@ -62,15 +62,15 @@ Automated workloads and service accounts (`svc-*`) must authenticate using short
 ### Credential & Token Lifecycle States
 
 ```mermaid
-stateDiagram-v2
-    [*] --> Provisioned: Issued via ShinCore Vault
-    Provisioned --> Active: Scoped & Bound to Workload
-    Active --> Rotated: Scheduled Rotation (24h Token / 30d DB / 90d Key)
-    Rotated --> Active: New Credential Activated
-    Active --> Revoked: Suspected Exposure (≤ 15 min SLA)
-    Active --> Expired: TTL Reached Without Renewal
-    Revoked --> [*]
-    Expired --> [*]
+flowchart TD
+    START(( )) --> PROV["Provisioned<br/>(Issued via ShinCore Vault)"]
+    PROV --> ACT["Active<br/>(Scoped & Bound to Workload)"]
+    ACT -- "Scheduled Rotation<br/>(24h Token / 30d DB / 90d Key)" --> ROT["Rotated<br/>(New Credential Activated)"]
+    ROT --> ACT
+    ACT -- "Suspected Exposure<br/>(≤ 15 min SLA)" --> REV["Revoked"]
+    ACT -- "TTL Reached<br/>Without Renewal" --> EXP["Expired"]
+    REV --> END(( ))
+    EXP --> END
 ```
 
 :::warning Zero Secrets in Version Control

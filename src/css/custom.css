@@ -949,3 +949,78 @@ div[class*='expandButton'] {
     font-size: 1.1rem;
   }
 }
+
+/* =========================================================
+   Mermaid.js Light & Dark Mode Overrides
+   ========================================================= */
+
+.docusaurus-mermaid-container {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  pointer-events: none;
+}
+
+/* Light Mode: Beat Mermaid inline #mermaid-* ID specificity */
+html[data-theme='light'] .docusaurus-mermaid-container svg[id^="mermaid-"] .edgeLabel,
+html[data-theme='light'] .docusaurus-mermaid-container svg[id^="mermaid-"] .edgeLabel div,
+html[data-theme='light'] .docusaurus-mermaid-container svg[id^="mermaid-"] .edgeLabel span,
+html[data-theme='light'] .docusaurus-mermaid-container svg[id^="mermaid-"] .edgeLabel p,
+html[data-theme='light'] .docusaurus-mermaid-container svg[id^="mermaid-"] .labelBkg {
+  background-color: #f1f5f9 !important;
+  fill: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+html[data-theme='light'] .docusaurus-mermaid-container svg[id^="mermaid-"] .edgeLabel rect {
+  fill: #f1f5f9 !important;
+  stroke: #cbd5e1 !important;
+}
+
+html[data-theme='light'] .docusaurus-mermaid-container svg[id^="mermaid-"] .messageText {
+  fill: #0f172a !important;
+  color: #0f172a !important;
+}
+
+html[data-theme='light'] .docusaurus-mermaid-container svg[id^="mermaid-"] .flowchart-link,
+html[data-theme='light'] .docusaurus-mermaid-container svg[id^="mermaid-"] .messageLine0,
+html[data-theme='light'] .docusaurus-mermaid-container svg[id^="mermaid-"] .messageLine1 {
+  stroke: #0f6c7d !important;
+}
+
+/* Dark Mode: ShinCore metal & teal palette */
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .node rect,
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .node polygon,
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .actor {
+  fill: #111827 !important;
+  stroke: #25a7c1 !important;
+}
+
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .nodeLabel,
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .actor tspan,
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .messageText {
+  color: #f8fafc !important;
+  fill: #f8fafc !important;
+}
+
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .edgeLabel,
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .edgeLabel div,
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .edgeLabel span,
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .edgeLabel p,
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .labelBkg {
+  background-color: #0b1117 !important;
+  fill: #0b1117 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .edgeLabel rect {
+  fill: #0b1117 !important;
+  stroke: #25a7c1 !important;
+}
+
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .flowchart-link,
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .messageLine0,
+html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .messageLine1 {
+  stroke: #25a7c1 !important;
+}
