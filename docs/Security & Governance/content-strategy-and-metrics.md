@@ -36,9 +36,9 @@ ShinCore maps every documentation artifact to one of four distinct functional ca
 
 | Content Category | User Need | ShinCore Section | Representative Artifacts |
 | :--- | :--- | :--- | :--- |
-| **How-To Guides** | Solve a specific technical task safely | `How-To Guides` | *Running Authorized Network Discovery Scans with Nmap*, *Content Refactoring Case Study* |
+| **How-To Guides** | Solve a specific technical task safely | `How-To Guides` | *Local Docs-as-Code Tutorial*, *Running Nmap Discovery Scans*, *Content Refactoring Case Study* |
 | **Operational Procedures** | Execute repeatable workflows under time constraints | `Operational Workflows` | *Security Incident Triage & Escalation Runbook*, *Asana Workflows* |
-| **Reference & Standards** | Look up exact facts, flags, or definitions quickly | `Reference` | *ShinCore Enterprise Glossary*, *Style Guide & Vocabulary*, *Nmap CLI Reference* |
+| **Reference & Standards** | Look up exact facts, flags, or definitions quickly | `Reference` | *ShinCore Enterprise Glossary*, *ShinCore REST API Reference*, *Style Guide & Vocabulary*, *Nmap CLI Reference* |
 | **Governance & Strategy** | Understand policy mandates, risk posture, and system design | `Security & Governance` | *Access Control Policy*, *Password & Key Management Policy*, *Systems Security Assessment* |
 
 ---
@@ -82,6 +82,6 @@ flowchart LR
 
 ## 5. Quarterly Roadmap Priorities
 
-* **Q1:** Expand structured data pipelines to cover REST API endpoint specifications and interactive schema previews.
-* **Q2:** Embed version-controlled **Mermaid.js** escalation flowcharts and Zero-Trust network diagrams across all `SEV-1` runbooks.
-* **Q3:** Introduce automated stale-doc notifications tied to Git commit history and policy review dates.
+* **Q1:** Automate OpenAPI `3.1` specification linting and interactive endpoint try-it-out sandboxes for the Security Operations API.
+* **Q2:** Integrate local search-query telemetry with monthly zero-result gap reports to drive glossary and synonym expansion.
+* **Q3:** Introduce automated stale-doc notifications tied to Git commit history and 90-day policy review cycles.

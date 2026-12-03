@@ -98,8 +98,9 @@ ShinCore decouples recurring release notes from React layout code so writers can
 ## Step 4: Review Automated Quality Gates
 
 Every pull request and push to `main` runs two automated checks in `.github/workflows/deploy.yml` before publishing to GitHub Pages:
-
+<!-- vale off -->
 1. **Prose & Controlled Vocabulary Linting (`Vale`):** Scans all files in `docs/` against `.vale/styles/ShinCore/ControlledVocabulary.yml` (blocking deprecated terms such as `whitelist` or `2FA`) and `AvoidPassiveVoice.yml` (highlighting passive phrasing).
+<!-- vale on -->
 2. **Production Build & Link Integrity (`npm run build`):** Compiles all MDX components, Mermaid diagrams, YAML/JSON schemas, and internal cross-references—failing the build immediately if any broken internal route is detected (`onBrokenLinks: 'throw'`).
 
 :::tip Skip Intentional Anti-Pattern Examples in Vale

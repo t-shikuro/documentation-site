@@ -2,7 +2,7 @@
 id: generating-yaml-release-notes
 title: Generating Automated Release Notes from YAML in Docusaurus
 sidebar_label: Generating YAML Release Notes
-sidebar_position: 1
+sidebar_position: 2
 description: Learn how to store release notes as structured YAML data and render them automatically in a containerized Docusaurus site.
 ---
 
@@ -42,13 +42,13 @@ Docusaurus uses Webpack under the hood, which does not parse `.yaml` files into 
 
 ## Step 2: Register the Webpack Loader in Docusaurus
 
-Next, add a lightweight inline plugin to `docusaurus.config.js` (or `docusaurus.config.ts`) so Docusaurus passes any imported `.yaml` or `.yml` file through `yaml-loader`.
+Next, add a lightweight inline plugin to `docusaurus.config.js` so Docusaurus passes any imported `.yaml` or `.yml` file through `yaml-loader`.
 
 1. Open `docusaurus.config.js`.
 2. Add the `yamlLoaderPlugin` function to your `plugins` array:
 
    ```javascript
-   export default {
+   module.exports = {
      // ... existing site configuration
      plugins: [
        function yamlLoaderPlugin() {
@@ -59,7 +59,7 @@ Next, add a lightweight inline plugin to `docusaurus.config.js` (or `docusaurus.
                module: {
                  rules: [
                    {
-                     test: /\.ya?ml\$/,
+                     test: /\.ya?ml$/,
                      use: 'yaml-loader',
                    },
                  ],
@@ -76,7 +76,7 @@ Next, add a lightweight inline plugin to `docusaurus.config.js` (or `docusaurus.
 
 ## Step 3: Create the Structured `releases.yaml` Data File
 
-Create a dedicated data directory and define your changelog entries using consistent keys (`version`, `date`, `added`, `fixed`, and `breaking`).
+Create a dedicated data directory and define your changelog entries using consistent keys (`version`, `date`, `added`, `changed`, `fixed`, and `breaking`).
 
 1. Create the file `src/data/releases.yaml`.
 2. Add your version history in reverse-chronological order (newest release first):
@@ -87,6 +87,8 @@ Create a dedicated data directory and define your changelog entries using consis
      added:
        - "Added a structured YAML-driven Release Notes page to track ongoing site updates."
        - "Published a new operational workflow guide covering team handoff checklists."
+     changed:
+       - "Updated card hover transitions across the documentation overview grid."
      fixed:
        - "Improved color contrast on admonition banners to meet WCAG AA standards."
 
@@ -126,6 +128,15 @@ import releases from '@site/src/data/releases.yaml';
       </>
     )}
 
+    {release.changed && (
+      <>
+        <h3>Changes &amp; Updates</h3>
+        <ul>
+          {release.changed.map((item, i) => <li key={i}>{item}</li>)}
+        </ul>
+      </>
+    )}
+
     {release.fixed && (
       <>
         <h3>Fixes &amp; Improvements</h3>
@@ -158,7 +169,7 @@ docker compose up -d --build
 ```
 
 ### Verification Checklist
-* Navigate to `http://localhost:3000/release-notes` in your browser.
+* Navigate to `http://localhost:3000/documentation-site/release-notes` (or `http://localhost:3000/release-notes` if using a root `baseUrl`) in your browser.
 * Confirm that each version block renders in the exact order listed in `src/data/releases.yaml`.
 * Verify that releases without `breaking` or `fixed` entries omit those subheadings cleanly.
 

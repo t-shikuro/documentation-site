@@ -2,7 +2,7 @@
 id: running-nmap-network-discovery
 title: Running Authorized Network Discovery Scans with Nmap
 sidebar_label: Running Nmap Discovery Scans
-sidebar_position: 2
+sidebar_position: 3
 description: Step-by-step guide for executing authorized host discovery, service enumeration, and TLS cipher audits with Nmap in ShinCore Technologies.
 ---
 
@@ -20,7 +20,7 @@ Only execute Nmap scans against subnets listed in your approved change ticket an
 
 Before starting a scan, confirm you have:
 
-* **Nmap v7.94+** installed on an authorized security jump host (`bastion.shincore.internal`).
+* **Nmap v7.95+** installed on an authorized security jump host (`bastion.shincore.internal`).
 * `sudo` privileges on the scanning host (required for raw-packet SYN stealth scans and OS fingerprinting).
 * An approved target CIDR range (for example, `10.24.10.0/24`) and an active maintenance ticket ID.
 
