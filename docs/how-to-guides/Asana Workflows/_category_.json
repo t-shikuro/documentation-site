@@ -1,11 +1,10 @@
-{ "label" : "Asana Workflows",
-  "position": 1,
+{
+  "label": "Asana Workflows",
+  "position": 2,
   "collapsible": true,
-  "collapsed": true,  
+  "collapsed": true,
   "link": {
-      "type": "generated-index",
-      "description":"These guides are designed to help teams optimize their workflows through Asana by organizing tasks, setting deadlines, and automating processes. By walking users through the creation of customized workflows for deadline-sensitive projects, I demonstrate my ability to simplify complex tools into user-friendly instructions. This series not only underscores my understanding of project management dynamics but also highlights my ability to enhance team efficiency through effective documentation."
-    }
+    "type": "generated-index",
+    "description": "End-user SaaS guides for designing, automating, and scaling fixed-deadline project workflows in Asana—demonstrating task-oriented UI documentation, structured visual cues, and cross-functional process mapping."
   }
-
-  
+}

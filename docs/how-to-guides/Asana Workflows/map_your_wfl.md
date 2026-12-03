@@ -1,7 +1,9 @@
 ---
 title: "Map Out a Workflow in 5 Simple Steps"
-sidebar_position: 3
+sidebar_position: 2
+description: Step-by-step procedural guide for creating an Asana project, defining workflow sections, configuring custom fields, and documenting stage handoffs.
 ---
+
 import addsection from '../../../static/img/addsection.png';
 import addfield from '../../../static/img/addfield.png';
 import overview from '../../../static/img/overview.png';
@@ -9,47 +11,70 @@ import DocCardList from '@theme/DocCardList';
 
 # Map Out a Workflow in 5 Simple Steps
 
-:::info
-***The following guide assumes you are familiar with Asana's basic operations and functions.***
+:::info Prerequisites
+This guide assumes basic familiarity with navigating Asana projects, creating tasks, and switching between project views.
 :::
 
+---
 
-**Step 1.** Look for and click the "+ Create" button on the top left of your screen and select the second option "Project" from the drop-down menu.
-  - A new screen opens with three options, Blank project, Use a template or Import spreadsheet. 
-  - Select an option and complete the steps to create a project.
+## Step 1: Create a Project
 
-**Step 2.** Click the “+ Add new” button or press "Tab+Q" on your keyboard to add a task. 
-      - List all of your project's tasks in the order they will be completed. 
-      - Break down larger tasks into smaller associated tasks to see how all the work fits together.
+1. Click **+ Create** in the top-left navigation bar and select **Project** from the drop-down menu.
+2. Choose one of the three project setup options:
+   * **Blank project** (recommended when building a custom workflow from scratch)
+   * **Use a template**
+   * **Import spreadsheet**
+3. Enter your project name, select your preferred default view, and click **Create project**.
 
- <p>
-**Step 3.** Select the "Workflow" tab then click on the plus sign "Add section." 
-      - What processes transition tasks from one section to the next?
-      - Use your list of tasks from **Step 2** to define your key sections.
-      - Give your section a name in place of the default "Untitled section" (Figure 1). 
-      - Add a new section for each key section you identify.&nbsp;  
-      &nbsp;  
-	  <img align="left" src={addsection} alt="How to add a Section in the Workflow Tab"/> <em>**Figure 1.** Add a Section.</em>
-  </p> 
+---
 
-  <p>
-  **Step 4.** (Optional) Select the "List" tab. This displays all the sections added in **Step 3** as a list. 
-      - Click "Add field" to add a custom field coloumn to your project (Figure 2).&nbsp;  
-    &nbsp;  
-	  <img align="left" src={addfield} alt="How to add a Custom Field in the List view Tab"/>&nbsp;  <em>**Figure 2.** Add a Custom Field.</em>
-  </p> 
-  
-  <p>
-    **Step 5.** (Optional) Select the Overview tab then click the "Project description" box. 
-      - What triggers and actions do you want to move tasks through each step of your workflow?
-      - Write an outline of your workflow.
-      - Use this outline later to create an SOP (Standard Operating Procedure) or how-to guide for your workflow (Figure 3).&nbsp;  
-    &nbsp;  
-    <img align="left" src={overview} alt="Defined Core Steps and instructions"/><center><em>**Figure 3.** An Example of Defined Core Steps for a Workflow.</em></center>
-  </p>
-&nbsp;  
+## Step 2: List and Sequence Your Tasks
+
+1. Click **+ Add new** (or press `Tab + Q`) to create your initial project tasks.
+2. Arrange tasks in the chronological order your team executes them.
+3. Break complex deliverables into smaller subtasks so each handoff point is clearly visible.
+
+---
+
+## Step 3: Define Workflow Sections
+
+1. Open the **Workflow** tab at the top of your project view and click **+ Add section**.
+2. Identify the decision gates or review stages that transition tasks from intake to completion.
+3. Replace the default `Untitled section` label with a clear stage name (such as `Initiation`, `Production`, `Review`, or `Done`) as shown in **Figure 1**.
+4. Repeat this process until every major stage of your workflow has a dedicated section.
+
+<figure>
+  <img src={addsection} alt="Asana Workflow tab showing how to add and name a new workflow section" />
+  <figcaption><strong>Figure 1.</strong> Adding and naming a stage section in the Asana Workflow tab.</figcaption>
+</figure>
+
+---
+
+## Step 4: Add Custom Fields for Automation (Optional)
+
+Custom fields act as structured triggers for Asana automation rules.
+
+1. Switch to the **List** tab to view all sections created in **Step 3**.
+2. Click **Add field** at the right edge of the task table to create a custom field column (for example, `Status`, `Priority`, or `Team`) as shown in **Figure 2**.
+
+<figure>
+  <img src={addfield} alt="Asana List view showing the Add field button to create a custom Status column" />
+  <figcaption><strong>Figure 2.</strong> Adding a custom field column in the Asana List view.</figcaption>
+</figure>
+
+---
+
+## Step 5: Document Stage Rules in the Project Overview (Optional)
+
+1. Open the **Overview** tab and click inside the **Project description** box.
+2. Document the exact triggers, owners, and actions that move tasks from one section to the next (**Figure 3**).
+3. Use this written outline as your team's Standard Operating Procedure (SOP) before configuring automated rules.
+
+<figure>
+  <img src={overview} alt="Asana Overview tab displaying documented workflow stages and handoff instructions in the Project description" />
+  <figcaption><strong>Figure 3.</strong> Example of documented workflow stages and handoff rules in the Project description.</figcaption>
+</figure>
+
+---
 
 <DocCardList />
-
-
-

@@ -1,6 +1,7 @@
 ---
 title: "Workflow Basics"
-sidebar_position: 2
+sidebar_position: 1
+description: Core Asana workflow concepts, automation building blocks, and fixed-deadline project characteristics.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -9,39 +10,55 @@ import DocCardList from '@theme/DocCardList';
 
 # Understanding Workflow Basics
 
-:::info
-***The guides assume that you are familiar with Asana's basic operations and functions.***
+:::info Prerequisites
+These guides assume basic familiarity with navigating Asana workspaces, creating tasks, and assigning due dates.
 :::
 
-### What is a Workflow?
-A workflow outlines a step-by-step process for how tasks should be completed to achieve a specific goal. Asana's built-in automation tools and workflows streamline task management, save time, increase consistency, and improve team collaboration across your projects.
+## What Is a Workflow?
 
-### Your Asana Toolkit
-- **Rules:** Automate project actions with rules.
-- **Templates:** A ready-to-use project framework.
-- **Projects:** Organize tasks, monitor progress, and manage deadlines.
-- **Tasks:** Individual work items within a project, its own deadline, assignee, and instructions.
-- **Subtasks:** Break larger tasks into smaller tasks.
-- **Custom fields:** Add specific information to tasks and projects, such as priority levels or budgets.
-- **Forms:** Collect information from team members or external parties for new tasks or projects.
-- **Integrations:** Connect Asana with other applications to centralize communication or with time-tracking tools to monitor productivity.
+A **workflow** defines a repeatable sequence of stages, ownership handoffs, and automated actions that move work from intake to completion. In **ShinCore Technologies**, project leads use Asana workflows to eliminate manual status tracking, enforce quality reviews, and keep cross-functional deliverables on schedule.
 
-### Fixed-deadline Project Characteristics
+---
+
+## Core Asana Workflow Building Blocks
+
+Combine these native Asana components to automate task routing and status updates:
+
+| Component | Role in a Workflow |
+| :--- | :--- |
+| **Projects** | Central container that organizes tasks into sequential stage columns or sections. |
+| **Tasks & Subtasks** | Actionable work items with a single owner, due date, and acceptance criteria. |
+| **Custom Fields** | Structured metadata (such as `Status`, `Priority`, or `Team`) that triggers automated rules. |
+| **Rules** | `Trigger → Action` automations that move tasks, assign reviewers, or post comments when a field changes. |
+| **Forms** | Standardized intake questionnaires that convert external requests into structured tasks automatically. |
+| **Templates** | Reusable project blueprints pre-configured with sections, custom fields, and automation rules. |
+| **Integrations** | Native connectors that sync task updates with Slack, email, or time-tracking tools. |
+
+---
+
+## Fixed-Deadline Project Characteristics
+
+Fixed-deadline projects follow a linear schedule tied to a non-negotiable launch or delivery date.
+
 <Tabs>
-  <TabItem value="Key features of Fixed-Deadline Projects" label="Key features of Fixed-Deadline Projects" default>
-  - Start, progress, and finish within a set timeframe.
-  - Each project involves a distinct set of tasks.
-  - Tasks are executed in sequence to meet a set deadline.
-  - Target a specific deliverable or deadline.
-  
+  <TabItem value="features" label="Key Characteristics" default>
+
+  * **Defined Start and End Dates:** Work progresses through sequential stages within a fixed schedule.
+  * **Scoped Deliverables:** Each project tracks a bounded set of tasks tied to a concrete output.
+  * **Sequential Handoffs:** Downstream review and approval stages depend on upstream production tasks finishing first.
+  * **Milestone Accountability:** Stage-level due dates surface bottlenecks before they threaten the final launch date.
+
   </TabItem>
-  <TabItem value="Examples of Fixed-Deadline Projects" label="Examples of Fixed-Deadline Projects">
-   - Marketing campaigns
-   - Website redesigns
-   - Conference planning and execution
-   - Grant application submissions
+  <TabItem value="examples" label="Common Examples">
+
+  * Product launch and documentation release campaigns
+  * Enterprise website redesigns
+  * Security audit readiness and compliance sprints
+  * Conference and webinar production schedules
+
   </TabItem>
-</Tabs>  
-&nbsp;  
+</Tabs>
+
+---
 
 <DocCardList />

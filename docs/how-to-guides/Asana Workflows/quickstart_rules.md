@@ -1,54 +1,61 @@
 ---
 title: "Quick Start Guide: Creating Rules in Asana"
-sidebar_position: 5
+sidebar_position: 3
+description: Step-by-step quick-start guide for building custom Trigger-Condition-Action automation rules in Asana projects.
 ---
+
 import asana_rules from '../../../static/img/asana_rules.gif';
 import DocCardList from '@theme/DocCardList';
 
 # Quick Start Guide: Creating Rules in Asana
 
-Before we begin, let's go over the building blocks you will use to create rules:
+Asana rules automate repetitive project management tasks—such as routing work across sections, assigning reviewers, and updating due dates—whenever a specific event occurs.
 
-- **Triggers**: Initiate a rule.
-- **Actions**: The automated response following a trigger.
-- **Conditions**: Specific criteria to determine if an action should be executed.
-- **Sections**: Units within a project that group tasks based on stages or types.
-- **Due Dates**: Deadlines assigned to tasks. 
-- **Assignees**: Team members responsible for completing tasks.
-- **Priorities**: Levels of importance assigned to tasks.
-- **Custom Fields**: User-defined fields to add extra information to tasks.
-- **Integrations**: Connections with other tools or applications.
+---
 
-### How to Create a Rule
+## Rule Logic Building Blocks
 
-<img align="float" src={asana_rules} alt="Under Construction GIF" width="800" hspace="50"/>
-<br clear="both"/>
-&nbsp;  
+Every custom rule combines a **Trigger** and an **Action**, with optional **Conditions** to narrow when the automation runs:
 
-**1.** Open Asana and sign in to your account.
+| Component | Role in Automation | Examples |
+| :--- | :--- | :--- |
+| **Trigger** | The event that initiates the rule. | Task added to a section, `Status` custom field changed, or due date approaching. |
+| **Condition** *(Optional)* | Criteria that must be true before the action runs. | Priority equals `High`, task is incomplete, or assignee is unassigned. |
+| **Action** | The automated update Asana executes. | Move task to another section, assign a reviewer, post a comment, or create a subtask. |
 
-**2.** Navigate to your project.
+Rules can evaluate and modify standard task attributes—including **Sections**, **Assignees**, **Due Dates**, **Custom Fields**, and connected **Integrations** (such as Slack or Jira).
 
-**3.** Click the **Customize** button, found in the top right corner, under your profile image.
+---
 
-**4.** Scroll down to Rules and click **Add Rule.**
+## Step-by-Step: Create a Custom Rule
 
-**5.** Select **Create Custom Rule.**
+<figure>
+  <img src={asana_rules} alt="Animated walkthrough demonstrating how to open the Customize menu and configure a custom rule in Asana" />
+  <figcaption><strong>Figure 1.</strong> Navigating to the Customize panel and configuring a custom rule in Asana.</figcaption>
+</figure>
 
-**6.** Choose a **Trigger** from the list of options.
+1. Open your target project in Asana and click **Customize** in the top-right toolbar.
+2. Scroll to the **Rules** section and click **+ Add rule**.
+3. Select **Create custom rule** to open the rule builder.
+4. Click **+ Add trigger** and select the event that starts your automation (for example, *Custom field `Status` changed*).
+5. *(Optional)* Click **+ Add condition** to restrict the rule to specific criteria (for example, *`Status` is set to `Review`*).
+6. Click **+ Add action** and choose the automated outcome (for example, *Move task to the `Review` section* and *Assign to Creative Lead*).
+7. Enter a clear, descriptive rule name in the top-left field (for example, `Route Ready Drafts to Review`), then click **Publish rule** (or **Save**).
 
-**7.** Choose an **Action** from the available options. 
+---
 
-**8.** (Optional) Add **Conditions** if your rule requires specific criteria to be met before the action executes.
+## Verify Your Rule
 
-**9.** Give your rule a clear and descriptive name.
+Before relying on a new rule in an active sprint, test the automation end to end:
 
-**10.** Review your rule, then click **Save.**
+1. Create a test task in your project and perform the exact trigger event (such as changing the `Status` field).
+2. Confirm Asana executes every configured action—verifying section movement, assignee updates, and automated comments.
+3. Delete or archive the test task once verification succeeds.
 
-**11.** Test your rule works as expected by performing the trigger and observing the result.
+:::tip Naming Convention for Rule Maintainability
+Name rules using a consistent **`[Stage] → [Outcome]`** pattern (for example, `Status: Review → Move to Review & Assign Lead`). Clear names make it easy for team members to audit and troubleshoot rules as projects scale.
+:::
 
-**12.** Congratulations! You've successfully created a rule for your project.
- 
-&nbsp;  
+---
 
 <DocCardList />
