@@ -1,3 +1,14 @@
+- version: "1.7.1"
+  date: "2026-12-09"
+  added:
+    - "Published the Local Docs-as-Code Contributor Tutorial guiding new writers through Docker Compose setup, structured YAML updates, and Vale CI validation."
+    - "Created a custom 1200x630 ShinCore social preview card (`static/img/shincore-social-card.png`) for OpenGraph and LinkedIn link previews."
+  changed:
+    - "Overhauled the repository `README.md` with a live GitHub Actions status badge, architectural highlights, sample matrix, and Docker quick-start instructions."
+    - "Updated the interactive `ShincorePromo` landing page showcase to highlight Vale CI/CD prose linting, multi-language API docs, and Mermaid diagrams."
+  fixed:
+    - "Scoped Mermaid.js CSS overrides to Light and Dark modes and disabled SVG pointer events to prevent D3 tooltip hover errors in development builds."
+
 - version: "1.7.0"
   date: "2026-12-07"
   added:

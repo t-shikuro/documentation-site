@@ -73,7 +73,7 @@ const config = {
   ],
 
   themeConfig: {
-    image: 'img/docusaurus-social-card.jpg',
+    image: 'img/shincore-social-card.jpg',
     mermaid: {
       theme: { light: 'neutral', dark: 'dark' },
     },
