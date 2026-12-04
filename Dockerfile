@@ -4,8 +4,7 @@ WORKDIR /app
 
 # Copy dependency manifests first to cache npm install layers
 COPY package*.json ./
-RUN npm ci && npm install --save-dev yaml-loader && npm install --no-save @types/node
-
+RUN npm ci && npm install --no-save yaml-loader @types/node
 
 # Copy the rest of the repository
 COPY . .

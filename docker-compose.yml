@@ -1,7 +1,7 @@
 services:
   docs:
     build: .
-    environment: 
+    environment:
       - WATCHPACK_POLLING=true
       - CHOKIDAR_USEPOLLING=true
     ports:
@@ -10,3 +10,5 @@ services:
       - ./docs:/app/docs
       - ./src:/app/src
       - ./static:/app/static
+      - ./docusaurus.config.js:/app/docusaurus.config.js
+      - ./sidebars.js:/app/sidebars.js
