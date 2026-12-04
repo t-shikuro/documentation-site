@@ -1,0 +1,9 @@
+<svg xmlns="http://w3.org" width="154" height="20" role="img" aria-label="Built with: Docusaurus v3">
+  <rect width="74" height="20" rx="3" fill="#334155"/>
+  <rect x="70" width="84" height="20" rx="3" fill="#0f6c7d"/>
+  <rect x="70" width="6" height="20" fill="#0f6c7d"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="37" y="14">Built with</text>
+    <text x="112" y="14">Docusaurus v3</text>
+  </g>
+</svg>
