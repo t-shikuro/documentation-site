@@ -1,3 +1,15 @@
+- version: "1.7.2"
+  date: "2026-12-14"
+  added:
+    - "Enabled site-wide local search (`@easyops-cn/docusaurus-search-local`) with keyboard shortcut support (`Ctrl+K` / `Cmd+K`) and on-page search term highlighting."
+    - "Published the Structuring Technical Documentation for Enterprise RAG & AI Retrieval standard (`STD-DOC-AI-002`) covering semantic H2/H3 chunking, frontmatter metadata filters, and golden-query evaluation."
+  changed:
+    - "Consolidated the multi-part Asana Workflows series under Operational Workflows to align with user-intent information architecture."
+    - "Standardized all Security & Governance policies (`POL-SEC-AC-001`, `POL-SEC-IR-002`, `POL-SEC-CM-003`) under ShinCore Technologies with aligned incident SLAs."
+  fixed:
+    - "Standardized the ShinCore REST API Reference Base URL and all cURL, Python, and JavaScript examples to `https://shincore.internal`."
+    - "Removed legacy unused assets and updated `README.md` with native Markdown CI/CD status links."
+
 - version: "1.7.1"
   date: "2026-12-09"
   added:
