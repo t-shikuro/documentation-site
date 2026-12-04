@@ -1,6 +1,6 @@
 # ShinCore Technologies — Enterprise Documentation Portfolio
 
-**CI/CD Status:** 🟢 [Deploy to GitHub Pages (Passing)](https://github.com) · **Framework:** [Docusaurus v3](https://docusaurus.io) · **Style Governance:** [Vale CI/CD](https://vale.sh)
+**CI/CD Status:** 🟢 [Deploy to GitHub Pages (Passing)](https://github.com/t-shikuro/documentation-site/actions) · **Framework:** 🦖 [Docusaurus v3](https://docusaurus.io) · **Style Governance:** 🧹 [Vale CI/CD](https://vale.sh)
 
 **Live Portfolio:** https://t-shikuro.github.io/documentation-site/
 
