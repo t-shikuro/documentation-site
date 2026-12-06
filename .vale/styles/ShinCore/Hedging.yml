@@ -1,0 +1,14 @@
+extends: existence
+message: "Avoid hedging or minimizing language ('%s'); state the exact behavior or requirement."
+level: warning
+ignorecase: true
+tokens:
+  - simply
+  - easily
+  - just
+  - basically
+  - obviously
+  - probably
+  - maybe
+  - might want to
+  - Just-in-Time

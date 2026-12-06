@@ -1,0 +1,11 @@
+extends: existence
+message: "Use present tense instead of future tense ('%s') when describing system behavior."
+level: warning
+ignorecase: true
+tokens:
+  - will be
+  - will return
+  - will display
+  - will trigger
+  - will create
+  - will fail
