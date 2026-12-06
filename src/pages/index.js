@@ -39,7 +39,7 @@ function HomepageHeader() {
 
             <a
   className={styles.secondaryButton || styles.primaryButton}
-  href={useBaseUrl('/resume.pdf')}
+  href={useBaseUrl('https://github.com/t-shikuro/documentation-site')}
   target="_blank"
   rel="noopener noreferrer"
   style={{
@@ -54,7 +54,7 @@ function HomepageHeader() {
     textDecoration: 'none',
   }}
 >
-  View Resume
+  View on Github
 </a>
 
           </div>

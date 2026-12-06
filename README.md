@@ -89,4 +89,4 @@ docker compose down
 
 **Ted Shin** — Senior Technical Writer & Information Architect  
 * **Live Portfolio:** https://t-shikuro.github.io/documentation-site/
-* **LinkedIn:** https://linkedin.com
+* **LinkedIn:** https://www.linkedin.com/in/ted-s-723a2b95/

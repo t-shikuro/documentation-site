@@ -108,6 +108,11 @@ const config = {
           label: 'Documentation',
         },
         {
+          to: '/docs/Reference/shincore-rest-api-reference',
+          label: 'API Reference',
+          position: 'left',
+        },
+        {
           to: '/docs/Reference/glossary',
           label: 'Glossary',
           position: 'left',
@@ -119,8 +124,21 @@ const config = {
         },
         {
           href: 'https://github.com/t-shikuro/documentation-site',
-          label: 'GitHub',
           position: 'right',
+          className: 'header-github-link',
+          'aria-label': 'GitHub repository',
+        },
+        {
+          href: 'https://www.linkedin.com/in/ted-s-723a2b95/',
+          position: 'right',
+          className: 'header-linkedin-link',
+          'aria-label': 'LinkedIn profile',
+        },
+        {
+          href: '/documentation-site/resume.pdf',
+          label: 'Resume',
+          position: 'right',
+          target: '_blank',
         },
       ],
     },
@@ -148,12 +166,12 @@ const config = {
           title: 'Connect',
           items: [
             { label: 'Contact Me', to: '/contact' },
-            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tshin/' },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ted-s-723a2b95/' },
             { label: 'GitHub Repository', href: 'https://github.com/t-shikuro/documentation-site' },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Ted Shin`,
+      copyright: `Copyright © ${new Date().getFullYear()} Ted Shin · ShinCore Technologies (Simulated Enterprise Portfolio)`,
     },
 
     prism: {
@@ -163,9 +181,9 @@ const config = {
 
     scripts: [
       {
-        src: './js/clipboard.js',
+        src: 'https://zgo.at',
         async: true,
-        defer: true,
+        'data-goatcounter': 'https://goatcounter.com',
       },
     ],
   },
