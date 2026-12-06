@@ -84,7 +84,7 @@ function PortfolioOverview() {
 
         <div className="docs-card-grid">
           <Link
-            to="/docs/category/operational-workflows"
+            to="/docs/operational-workflows"
             className="docs-card docs-featured-card docs-fade-in"
           >
             <h3>Operational Workflow Documentation</h3>
@@ -95,7 +95,7 @@ function PortfolioOverview() {
           </Link>
 
           <Link
-            to="/docs/category/how-to-guides"
+            to="/docs/how-to-guides"
             className="docs-card docs-featured-card docs-fade-in"
           >
             <h3>Technical Tool Guidance</h3>
@@ -117,7 +117,7 @@ function PortfolioOverview() {
           </Link>
 
           <Link
-            to="/docs/category/security-governance"
+            to="/docs/security-governance"
             className="docs-card docs-featured-card docs-fade-in"
           >
             <h3>Systems and Security Documentation</h3>
@@ -138,7 +138,7 @@ function PortfolioOverview() {
             </p>
           </Link>
           <Link
-            to="/docs/category/reference"
+            to="/docs/reference"
             className="docs-card docs-featured-card docs-fade-in"
           >
             <h3>Reference &amp; Standards</h3>
