@@ -1,5 +1,6 @@
 ---
 title: "Quick Start Guide: Creating Rules in Asana"
+slug: /quickstart-rules
 sidebar_position: 3
 description: Step-by-step quick-start guide for building custom Trigger-Condition-Action automation rules in Asana projects.
 ---

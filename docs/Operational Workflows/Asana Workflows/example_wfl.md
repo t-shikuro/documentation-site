@@ -1,5 +1,6 @@
 ---
 title: "A Simple Example of a Workflow"
+slug: /example-workflow
 sidebar_position: 4
 description: End-to-end example of an automated Asana content production and approval workflow driven by custom Status field rules.
 ---

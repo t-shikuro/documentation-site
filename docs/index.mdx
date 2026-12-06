@@ -6,7 +6,7 @@ sidebar_position: 1
 description: Introduction to the ShinCore Technologies technical writing and information architecture portfolio.
 ---
 
-import Link from '@docusaurus/Link';
+import DocCards from '@site/src/components/DocCards';
 
 # Welcome to ShinCore!
 
@@ -20,160 +20,52 @@ All documentation on this site is built using a **Docs-as-Code** workflow to sho
 
 ## Quick Navigation
 
-<div className="row" style={{ marginTop: '1.5rem' }}>
-  <div className="col col--6 margin-bottom--lg">
-    <Link
-      to="/docs/operational-workflows"
-      className="card padding--lg quickNavCard"
-    >
-      <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--ifm-color-primary)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="3" y="3" width="6" height="6" rx="1" />
-          <rect x="15" y="15" width="6" height="6" rx="1" />
-          <path d="M6 9v3a3 3 0 0 0 3 3h6" />
-        </svg>
-        <span>
-          Operational Workflows <span className="arrow">→</span>
-        </span>
-      </h3>
-      <p style={{ marginBottom: 0 }}>
-        Standard operating procedures, incident runbooks, and repeatable team handoff checklists designed for operational consistency.
-      </p>
-    </Link>
-  </div>
-
-  <div className="col col--6 margin-bottom--lg">
-    <Link
-      to="/docs/how-to-guides"
-      className="card padding--lg quickNavCard"
-    >
-      <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--ifm-color-primary)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m3 17 2 2 4-4" />
-          <path d="m3 7 2 2 4-4" />
-          <path d="M13 6h8" />
-          <path d="M13 12h8" />
-          <path d="M13 18h8" />
-        </svg>
-        <span>
-          How-To Guides <span className="arrow">→</span>
-        </span>
-      </h3>
-      <p style={{ marginBottom: 0 }}>
-        Step-by-step, task-oriented walkthroughs designed to help users configure tools, execute technical workflows, and troubleshoot common issues with confidence.
-      </p>
-    </Link>
-  </div>
-
-  <div className="col col--6 margin-bottom--lg">
-    <Link
-      to="/docs/security-governance"
-      className="card padding--lg quickNavCard"
-    >
-      <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--ifm-color-primary)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          <path d="m9 12 2 2 4-4" />
-        </svg>
-        <span>
-          Security &amp; Governance <span className="arrow">→</span>
-        </span>
-      </h3>
-      <p style={{ marginBottom: 0 }}>
-        NIST-aligned enterprise security policies, systems risk assessments, and documentation content strategy frameworks.
-      </p>
-    </Link>
-  </div>
-
-  <div className="col col--6 margin-bottom--lg">
-    <Link
-      to="/docs/reference"
-      className="card padding--lg quickNavCard"
-    >
-      <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--ifm-color-primary)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-          <circle cx="17.5" cy="11.5" r="2.5" />
-          <path d="m20.5 14.5-1.2-1.2" />
-        </svg>
-        <span>
-          Reference &amp; Standards <span className="arrow">→</span>
-        </span>
-      </h3>
-      <p style={{ marginBottom: 0 }}>
-        Searchable enterprise glossary, editorial style guide, and controlled vocabulary standards built to improve consistency and findability.
-      </p>
-    </Link>
-  </div>
-
-  <div className="col col--6 margin-bottom--lg">
-    <Link
-      to="/release-notes"
-      className="card padding--lg quickNavCard"
-    >
-      <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--ifm-color-primary)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
-          <circle cx="7.5" cy="7.5" r="1.5" fill="var(--ifm-color-primary)" />
-        </svg>
-        <span>
-          Site Release Notes <span className="arrow">→</span>
-        </span>
-      </h3>
-      <p style={{ marginBottom: 0 }}>
-        A structured YAML-driven changelog tracking ongoing site maintenance, new samples, and accessibility updates.
-      </p>
-    </Link>
-  </div>
-</div>
+<DocCards
+  items={[
+    {
+      title: 'Operational Workflows',
+      to: '/docs/operational-workflows',
+      icon: 'workflow',
+      tag: 'Runbooks & SOPs',
+      meta: '5 docs',
+      description:
+        'Standard operating procedures, incident triage runbooks, and repeatable team handoff checklists designed for operational consistency.',
+    },
+    {
+      title: 'How-To Guides',
+      to: '/docs/how-to-guides',
+      icon: 'terminal',
+      tag: 'Task Walkthroughs',
+      meta: '4 docs',
+      description:
+        'Step-by-step, task-oriented walkthroughs designed to help users configure tools, execute technical workflows, and troubleshoot common issues with confidence.',
+    },
+    {
+      title: 'Security & Governance',
+      to: '/docs/security-governance',
+      icon: 'secuirty',
+      tag: 'NIST & AI/RAG',
+      meta: '7 docs',
+      description:
+        'NIST-aligned enterprise security policies, systems risk assessments, RAG retrieval standards, and documentation content strategy frameworks.',
+    },
+    {
+      title: 'Reference & Standards',
+      to: '/docs/reference',
+      icon: 'api',
+      tag: 'OpenAPI 3.1 & CLI',
+      meta: '4 docs',
+      description:
+        'Multi-language REST API reference, Nmap CLI quick reference, searchable enterprise glossary, and controlled vocabulary standards.',
+    },
+    {
+      title: 'Site Release Notes',
+      to: '/release-notes',
+      icon: 'guide',
+      tag: 'YAML Pipeline',
+      meta: 'Live Changelog',
+      description:
+        'A structured YAML-driven changelog tracking ongoing site maintenance, new samples, and accessibility updates.',
+    },
+  ]}
+/>

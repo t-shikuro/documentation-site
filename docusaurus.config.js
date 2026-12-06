@@ -181,9 +181,10 @@ const config = {
 
     scripts: [
       {
-        src: 'https://zgo.at',
-        async: true,
-        'data-goatcounter': 'https://goatcounter.com',
+      src: 'https://zgo.at',
+      async: true,
+      'data-goatcounter': 'https://shincore-docs.goatcounter.com/count',
+      'data-goatcounter-settings': '{"no_onload": true}',
       },
     ],
   },

@@ -1,0 +1,53 @@
+---
+id: index
+title: How-To Guides
+slug: /how-to-guides
+description: Step-by-step, task-oriented walkthroughs designed to help users configure tools, execute technical workflows, and troubleshoot common issues with confidence.
+---
+
+import DocCards from '@site/src/components/DocCards';
+
+# How-To Guides
+
+Step-by-step, task-oriented walkthroughs designed to help users configure tools, execute technical workflows, and troubleshoot common issues with confidence.
+
+<DocCards
+  items={[
+    {
+      title: 'Running the ShinCore Docs-as-Code Architecture Locally',
+      to: '/docs/how-to-guides/getting-started-docs-as-code-docker',
+      icon: 'terminal',
+      tag: 'Docker Onboarding',
+      meta: 'Contributor Guide',
+      description:
+        'Step-by-step tutorial for cloning, running, and validating the containerized ShinCore Docusaurus portal locally using Docker Compose.',
+    },
+    {
+      title: 'Generating Automated Release Notes from YAML',
+      to: '/docs/how-to-guides/generating-yaml-release-notes',
+      icon: 'workflow',
+      tag: 'YAML Pipeline',
+      meta: 'Single-Source Docs',
+      description:
+        'Learn how to store release notes as structured YAML data and render them automatically in a containerized Docusaurus site.',
+    },
+    {
+      title: 'Running Authorized Network Discovery Scans with Nmap',
+      to: '/docs/how-to-guides/running-nmap-network-discovery',
+      icon: 'security',
+      tag: 'SecOps Tutorial',
+      meta: 'Network Discovery',
+      description:
+        'Step-by-step guide for executing authorized host discovery, service enumeration, and TLS cipher audits with Nmap.',
+    },
+    {
+      title: 'Refactoring Dense Engineering Notes into Task-Oriented Docs',
+      to: '/docs/how-to-guides/editorial-refactoring-case-study',
+      icon: 'guide',
+      tag: 'Case Study',
+      meta: 'Before & After',
+      description:
+        'Before-and-after technical editing case study demonstrating information architecture, active voice, controlled vocabulary, and cognitive-load reduction.',
+    },
+  ]}
+/>

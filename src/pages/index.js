@@ -106,7 +106,7 @@ function PortfolioOverview() {
           </Link>
 
           <Link
-            to="/docs/Operational Workflows/incident-triage-escalation-runbook"
+            to="/docs/operational-workflows/incident-triage-escalation-runbook"
             className="docs-card docs-featured-card docs-fade-in"
           >
             <h3>Security Assessment and Response</h3>

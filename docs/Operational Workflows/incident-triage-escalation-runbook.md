@@ -4,6 +4,7 @@ title: Security Incident Triage & Escalation Runbook
 sidebar_label: Incident Triage Runbook
 sidebar_position: 1
 description: Standard operating procedure for initial alert validation, severity classification, containment, and escalation within ShinCore Technologies.
+slug: /operational-workflows/incident-triage-escalation-runbook
 ---
 
 # Security Incident Triage & Escalation Runbook

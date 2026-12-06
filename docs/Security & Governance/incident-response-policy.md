@@ -50,7 +50,7 @@ This policy applies to:
 
 ### 3.3 Severity Classification & Triage (`IR-4`, `IR-5`)
 
-SOC analysts must triage all reported security events and assign a severity level within **10 minutes** of alert generation in accordance with the [Security Incident Triage & Escalation Runbook](/docs/Operational%20Workflows/incident-triage-escalation-runbook):
+SOC analysts must triage all reported security events and assign a severity level within **10 minutes** of alert generation in accordance with the [Security Incident Triage & Escalation Runbook](/docs/operational-workflows/incident-triage-escalation-runbook):
 
 | Severity | Definition | Initial Response SLA | Executive Escalation |
 | :--- | :--- | :--- | :--- |

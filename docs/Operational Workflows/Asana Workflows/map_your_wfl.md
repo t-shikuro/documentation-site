@@ -1,5 +1,6 @@
 ---
 title: "Map Out a Workflow in 5 Simple Steps"
+slug: /map-your-workflow
 sidebar_position: 2
 description: Step-by-step procedural guide for creating an Asana project, defining workflow sections, configuring custom fields, and documenting stage handoffs.
 ---

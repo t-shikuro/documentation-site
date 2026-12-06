@@ -1,5 +1,6 @@
 ---
 title: "Workflow Basics"
+slug: /basics
 sidebar_position: 1
 description: Core Asana workflow concepts, automation building blocks, and fixed-deadline project characteristics.
 ---

@@ -2,9 +2,7 @@
   "label": "Operational Workflows",
   "position": 2,
   "link": {
-    "type": "generated-index",
-    "slug": "/operational-workflows",
-    "title": "Operational Workflows",
-    "description": "Standard operating procedures (SOPs), incident runbooks, and repeatable handoff checklists designed for operational consistency across ShinCore Technologies."
+    "type": "doc",
+    "id": "Operational Workflows/index"
   }
 }

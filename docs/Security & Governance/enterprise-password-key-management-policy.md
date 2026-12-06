@@ -91,7 +91,7 @@ All encryption keys and digital certificates generated for ShinCore systems must
 
 ### 4.2 Key Separation & Revocation
 * **Environment Isolation:** Cryptographic keys and signing certificates must never be shared between production, staging, and development environments.
-* **Emergency Revocation:** Any private key, certificate, or token suspected of exposure must be revoked within **15 minutes** of detection in accordance with the [Security Incident Triage & Escalation Runbook](/docs/Operational%20Workflows/incident-triage-escalation-runbook).
+* **Emergency Revocation:** Any private key, certificate, or token suspected of exposure must be revoked within **15 minutes** of detection in accordance with the [Security Incident Triage & Escalation Runbook](/docs/operational-workflows/incident-triage-escalation-runbook).
 
 ---
 

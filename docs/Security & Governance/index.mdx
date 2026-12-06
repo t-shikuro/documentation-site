@@ -1,0 +1,73 @@
+---
+id: index
+title: Security & Governance
+slug: /security-governance
+description: NIST-aligned enterprise security policies, systems risk assessments, AI/RAG retrieval standards, and documentation content strategy frameworks.
+---
+
+import DocCards from '@site/src/components/DocCards';
+
+# Security & Governance
+
+NIST-aligned enterprise security policies, systems risk assessments, AI/RAG retrieval standards, and documentation content strategy frameworks.
+
+<DocCards
+  items={[
+    {
+      title: 'Enterprise Access Control Policy',
+      to: '/docs/Security & Governance/access-control-policy',
+      icon: 'security',
+      tag: 'NIST AC-1 – AC-17',
+      meta: 'Identity & RBAC',
+      description: 'Enterprise access control policy aligned with NIST SP 800-53 Rev. 5 governing identity lifecycle, least privilege, and privileged access.',
+    },
+    {
+      title: 'Enterprise Configuration Management Policy',
+      to: '/docs/Security & Governance/configuration-management-policy',
+      icon: 'security',
+      tag: 'NIST CM-1 – CM-11',
+      meta: 'Baselines & Drift',
+      description: 'Enterprise configuration management policy aligned with NIST SP 800-53 Rev. 5 governing secure baselines, change control, and drift detection.',
+    },
+    {
+      title: 'Enterprise Incident Response Policy',
+      to: '/docs/Security & Governance/incident-response-policy',
+      icon: 'security',
+      tag: 'NIST IR-1 – IR-8',
+      meta: 'SP 800-61 Rev. 3',
+      description: 'Enterprise incident response policy governing security event triage SLAs, severity classification, containment, and post-incident reviews.',
+    },
+    {
+      title: 'Password & Cryptographic Key Management Policy',
+      to: '/docs/Security & Governance/enterprise-password-key-management-policy',
+      icon: 'security',
+      tag: 'NIST IA-5 & SC-12',
+      meta: 'MFA & Crypto Keys',
+      description: 'Mandatory authentication, phishing-resistant MFA, password complexity, and cryptographic key lifecycle standards.',
+    },
+    {
+      title: 'Systems Security Assessment Report',
+      to: '/docs/Security & Governance/systems-security-assessment-report',
+      icon: 'guide',
+      tag: 'Risk Assessment',
+      meta: 'Telemetry Cluster',
+      description: 'Technical security assessment, risk findings, and prioritized remediation roadmap for the Core Identity & Telemetry Cluster.',
+    },
+    {
+      title: 'Documentation Content Strategy & Success Metrics',
+      to: '/docs/Security & Governance/content-strategy-and-metrics',
+      icon: 'workflow',
+      tag: 'Content Ops',
+      meta: 'Taxonomy & KPIs',
+      description: 'Strategic framework for documentation taxonomy, editorial governance workflows, and operational success metrics.',
+    },
+    {
+      title: 'Structuring Technical Docs for Enterprise RAG & AI',
+      to: '/docs/Security & Governance/structuring-docs-for-rag-ai-retrieval',
+      icon: 'ai',
+      tag: 'AI / RAG Standard',
+      meta: 'STD-DOC-AI-002',
+      description: 'Engineering and editorial standards for Markdown structure, YAML frontmatter, and semantic chunk boundaries for AI retrieval.',
+    },
+  ]}
+/>

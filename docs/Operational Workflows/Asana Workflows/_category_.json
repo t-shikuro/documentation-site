@@ -1,10 +1,8 @@
 {
   "label": "Asana Workflows",
   "position": 2,
-  "collapsible": true,
-  "collapsed": true,
   "link": {
-    "type": "generated-index",
-    "description": "End-user SaaS guides for designing, automating, and scaling fixed-deadline project workflows in Asana—demonstrating task-oriented UI documentation, structured visual cues, and cross-functional process mapping."
+    "type": "doc",
+    "id": "Operational Workflows/Asana Workflows/index"
   }
 }

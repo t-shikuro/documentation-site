@@ -2,9 +2,7 @@
   "label": "Reference",
   "position": 5,
   "link": {
-    "type": "generated-index",
-    "slug": "/reference",
-    "title": "Reference & Standards",
-    "description": "Quick-lookup enterprise terminology, editorial style guidelines, and controlled vocabulary standards for ShinCore Technologies."
+    "type": "doc",
+    "id": "Reference/index"
   }
 }

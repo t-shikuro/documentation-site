@@ -1,0 +1,36 @@
+---
+id: index
+title: Operational Workflows
+sidebar_label: Overview
+slug: /operational-workflows
+description: Standard operating procedures (SOPs), incident runbooks, and repeatable handoff checklists designed for operational consistency across ShinCore Technologies.
+---
+
+import DocCards from '@site/src/components/DocCards';
+
+# Operational Workflows
+
+Standard operating procedures (SOPs), incident runbooks, and repeatable handoff checklists designed for operational consistency across ShinCore Technologies.
+
+<DocCards
+  items={[
+    {
+      title: 'Incident Triage & Escalation Runbook',
+      to: '/docs/operational-workflows/incident-triage-escalation-runbook',
+      icon: 'security',
+      tag: 'SOP-SEC-014',
+      meta: 'SEV-1 to SEV-4',
+      description:
+        'Standard operating procedure for initial alert validation, severity classification, containment, and cross-team escalation.',
+    },
+    {
+      title: 'Asana Workflows Series',
+      to: '/docs/operational-workflows/asana-workflows',
+      icon: 'workflow',
+      tag: '4-Part Series',
+      meta: 'Process Automation',
+      description:
+        'End-to-end workflow design guide covering Asana fundamentals, process mapping, automated rules, and real-world templates.',
+    },
+  ]}
+/>

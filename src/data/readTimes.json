@@ -1,0 +1,22 @@
+{
+  "/docs/basics": "2 min read",
+  "/docs/example-workflow": "4 min read",
+  "/docs/map-your-workflow": "2 min read",
+  "/docs/quickstart-rules": "2 min read",
+  "/docs/operational-workflows/incident-triage-escalation-runbook": "4 min read",
+  "/docs/Reference/glossary": "1 min read",
+  "/docs/Reference/nmap-cli-reference": "5 min read",
+  "/docs/Reference/shincore-rest-api-reference": "4 min read",
+  "/docs/Reference/style-guide": "4 min read",
+  "/docs/Security & Governance/access-control-policy": "6 min read",
+  "/docs/Security & Governance/configuration-management-policy": "5 min read",
+  "/docs/Security & Governance/content-strategy-and-metrics": "4 min read",
+  "/docs/Security & Governance/enterprise-password-key-management-policy": "4 min read",
+  "/docs/Security & Governance/incident-response-policy": "6 min read",
+  "/docs/Security & Governance/structuring-docs-for-rag-ai-retrieval": "4 min read",
+  "/docs/Security & Governance/systems-security-assessment-report": "5 min read",
+  "/docs/how-to-guides/editorial-refactoring-case-study": "4 min read",
+  "/docs/how-to-guides/generating-yaml-release-notes": "3 min read",
+  "/docs/how-to-guides/getting-started-docs-as-code-docker": "3 min read",
+  "/docs/how-to-guides/running-nmap-network-discovery": "3 min read"
+}

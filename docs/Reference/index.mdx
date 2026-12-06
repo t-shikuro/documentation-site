@@ -1,0 +1,53 @@
+---
+id: index
+title: Reference & Standards
+slug: /reference
+description: Developer API references, CLI quick references, searchable enterprise glossary, and controlled vocabulary standards for ShinCore Technologies.
+---
+
+import DocCards from '@site/src/components/DocCards';
+
+# Reference & Standards
+
+Developer API references, CLI quick references, searchable enterprise glossary, and controlled vocabulary standards for ShinCore Technologies.
+
+<DocCards
+  items={[
+    {
+      title: 'Enterprise Glossary',
+      to: '/docs/Reference/glossary',
+      icon: 'guide',
+      tag: 'Interactive Search',
+      meta: 'Controlled Terms',
+      description:
+        'Searchable definitions for technical writing, information architecture, and security operations terminology.',
+    },
+    {
+      title: 'Documentation Style Guide & Controlled Vocabulary',
+      to: '/docs/Reference/style-guide',
+      icon: 'guide',
+      tag: 'Editorial Standards',
+      meta: 'Vale Enforced',
+      description:
+        'Editorial standards, formatting conventions, active-voice guidelines, and approved terminology enforced via Vale CI/CD.',
+    },
+    {
+      title: 'Nmap Command & Flag Quick Reference',
+      to: '/docs/Reference/nmap-cli-reference',
+      icon: 'terminal',
+      tag: 'CLI Reference',
+      meta: 'Fast Lookup',
+      description:
+        'Fast-lookup reference for Nmap host discovery, port scanning, service enumeration, NSE scripts, timing templates, and output flags.',
+    },
+    {
+      title: 'ShinCore Threat Telemetry & Quarantine REST API',
+      to: '/docs/Reference/shincore-rest-api-reference',
+      icon: 'api',
+      tag: 'OpenAPI 3.1',
+      meta: 'cURL · Python · JS',
+      description:
+        'Developer reference for the ShinCore Security Operations REST API, covering authentication, alert queries, automated host quarantine, and token revocation.',
+    },
+  ]}
+/>

@@ -2,9 +2,7 @@
   "label": "How-To Guides",
   "position": 3,
   "link": {
-    "type": "generated-index",
-    "slug": "/how-to-guides",
-    "title": "How-To Guides",
-    "description": "Task-oriented, step-by-step walkthroughs designed to help engineers and operators configure tools, execute workflows, and troubleshoot issues."
+    "type": "doc",
+    "id": "how-to-guides/index"
   }
 }
