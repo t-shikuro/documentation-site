@@ -12,8 +12,8 @@ description: Command syntax, CLI flags, exit codes, and CI/CD usage examples for
 | :--- | :--- |
 | **Document ID** | `REF-CLI-002` |
 | **Runtime** | Python `3.10+` (Standard Library Only — Zero `pip` Dependencies) |
-| **Location** | `scripts/doc_migrator.py`, `scripts/validate_docs.py` |
-| **CI Integration** | GitHub Actions (`.github/workflows/deploy.yml`) |
+| **Location** | [`scripts/doc_migrator.py`](https://github.com/t-shikuro/documentation-site/blob/main/scripts/doc_migrator.py), [`scripts/validate_docs.py`](https://github.com/t-shikuro/documentation-site/blob/main/scripts/validate_docs.py) |
+| **CI Integration** | GitHub Actions ([`.github/workflows/deploy.yml`](https://github.com/t-shikuro/documentation-site/blob/main/.github/workflows/deploy.yml)) |
 
 ---
 
