@@ -116,7 +116,7 @@ def validate_repo(docs_dir: Path, required_keys: Set[str]) -> List[str]:
         targets = MD_LINK_RE.findall(stripped_body) + JSX_LINK_RE.findall(stripped_body)
         for raw_target in targets:
             target = raw_target.split()[0].strip("<>")
-            if target.startswith(("http://", "https://", "mailto:", "tel:")):
+            if target.startswith(("http://", "https://", "mailto:", "tel:", "pathname://")):
                 continue
 
             if target.startswith("#"):
