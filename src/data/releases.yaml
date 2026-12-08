@@ -1,3 +1,17 @@
+- version: "1.8.0"
+  date: "2026-12-16"
+  added:
+    - "Built a custom reusable `DocCards` MDX component (`src/components/DocCards.js`) featuring domain-matched SVG icons, category pills, and hover transitions across all documentation hubs."
+    - "Added an automated build-time word-count pipeline (`scripts/generate-read-times.js`) that calculates and displays estimated reading times (`X min read`) on all document cards."
+    - "Added theme-aware GitHub and LinkedIn SVG mask icons and a persistent `Resume` link to the top navigation bar, paired with GoatCounter SPA route and PDF download event tracking."
+    - "Expanded custom Vale CI/CD prose linting rules (`ShinCore.Hedging`, `ShinCore.Acronyms`, `ShinCore.SentenceLength`) and controlled vocabulary rules."
+  changed:
+    - "Replaced Docusaurus default generated-index cards with custom `index.mdx` landing pages across Introduction, Operational Workflows, Asana Workflows, How-To Guides, Security & Governance, and Reference."
+    - "Flattened top-level section URLs by removing `/category/` path segments and normalized clean hyphenated slugs across runbooks and workflow tutorials."
+  fixed:
+    - "Restored dark `#333333` footer background contrast and separated non-clickable copyright text (`#cbd5e1`) from interactive cyan links in both Light and Dark modes."
+    - "Configured GoatCounter with `no_onload` and a client-side mount retry guard in `src/theme/Root.js` to prevent duplicate homepage counts on initial load."
+
 - version: "1.7.2"
   date: "2026-12-14"
   added:

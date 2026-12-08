@@ -1,0 +1,419 @@
+---
+id: shincore-rest-api-reference
+title: ShinCore Threat Telemetry & Quarantine REST API Reference
+sidebar_label: ShinCore REST API Reference
+sidebar_position: 4
+description: Developer reference for the ShinCore Security Operations REST API, including authentication, alert queries, automated host quarantine, and token revocation endpoints.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# ShinCore Threat Telemetry & Quarantine REST API Reference
+
+The **ShinCore Security Operations API (`v1`)** enables security engineers and automated SOAR playbooks to query active SIEM alerts, isolate compromised hosts from production networks, and revoke exposed service tokens programmatically.
+
+* **Base URL:** `https://shincore.internal`
+* **Protocol:** HTTPS only (**TLS 1.3** required)
+* **Data Format:** `application/json` (UTF-8)
+
+---
+
+## 1. Authentication & Rate Limits
+
+### Bearer Token Authentication
+All API endpoints require a scoped OAuth 2.0 `Bearer` token passed in the `Authorization` HTTP header.
+
+```http
+Authorization: Bearer <SHINCORE_API_TOKEN>
+Content-Type: application/json
+```
+
+:::warning Token Lifecycle & Storage
+In accordance with the [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy), OAuth service tokens expire after **24 hours**. Retrieve tokens dynamically from `vault.shincore.internal` and never hardcode credentials in source control.
+:::
+
+### Rate Limits
+
+| Endpoint Tier | Rate Limit | Response Header |
+| :--- | :--- | :--- |
+| **Read Endpoints (`GET`)** | `120 requests / minute` | `X-RateLimit-Remaining` |
+| **Mutation Endpoints (`POST`)** | `30 requests / minute` | `X-RateLimit-Remaining` |
+
+---
+
+## 2. Endpoints Overview
+
+| Method | Endpoint | Required Scope | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/alerts` | `alerts:read` | Retrieves active security alerts filtered by severity or status. |
+| `POST` | `/hosts/{host_id}/quarantine` | `hosts:isolate` | Places a managed host into network quarantine while preserving jump-host forensics access. |
+| `POST` | `/tokens/revoke` | `iam:revoke` | Immediately invalidates a compromised API token or user session across all edge gateways. |
+
+---
+
+## 3. List Active Security Alerts
+
+```http
+GET /v1/alerts
+```
+
+Returns a paginated list of security alerts ingested by the ShinCore SIEM correlation engine.
+
+### Query Parameters
+
+| Parameter | Type | Required | Description |
+| :--- | :--- | :---: | :--- |
+| `severity` | `string` | No | Filter by alert severity (`SEV-1`, `SEV-2`, `SEV-3`, `SEV-4`). |
+| `status` | `string` | No | Filter by triage state (`open`, `investigating`, `resolved`). Defaults to `open`. |
+| `limit` | `integer` | No | Maximum records per page (`1`–`100`). Defaults to `25`. |
+
+### Request Examples
+
+<Tabs groupId="api-lang">
+  <TabItem value="curl" label="cURL" default>
+
+```bash
+curl -X GET "https://shincore.internal/alerts?severity=SEV-1&status=open&limit=10" \
+  -H "Authorization: Bearer $SHINCORE_API_TOKEN" \
+  -H "Accept: application/json"
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os
+import requests
+
+url = "https://shincore.internal/alerts"
+headers = {
+    "Authorization": f"Bearer {os.environ['SHINCORE_API_TOKEN']}",
+    "Accept": "application/json",
+}
+params = {
+    "severity": "SEV-1",
+    "status": "open",
+    "limit": 10,
+}
+
+response = requests.get(url, headers=headers, params=params, timeout=10)
+response.raise_for_status()
+print(response.json())
+```
+
+  </TabItem>
+  <TabItem value="javascript" label="JavaScript">
+
+```javascript
+const params = new URLSearchParams({
+  severity: 'SEV-1',
+  status: 'open',
+  limit: '10',
+});
+
+const response = await fetch(`https://shincore.internal/alerts?${params}`, {
+  method: 'GET',
+  headers: {
+    Authorization: `Bearer ${process.env.SHINCORE_API_TOKEN}`,
+    Accept: 'application/json',
+  },
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+  </TabItem>
+</Tabs>
+
+### Response (`200 OK`)
+
+```json
+{
+  "count": 1,
+  "next_cursor": null,
+  "alerts": [
+    {
+      "alert_id": "ALT-2026-8841",
+      "severity": "SEV-1",
+      "status": "open",
+      "rule_name": "Unauthorized TLS Downgrade Attempt",
+      "host_id": "tel-gw-01.shincore.internal",
+      "source_ip": "198.51.100.42",
+      "detected_at": "2026-12-02T17:42:10Z"
+    }
+  ]
+}
+```
+
+---
+
+## 4. Quarantine a Compromised Host
+
+```http
+POST /v1/hosts/{host_id}/quarantine
+```
+
+Applies an immediate software-defined network policy that blocks all east-west and outbound traffic on the target host except encrypted forensic SSH access from `bastion.shincore.internal`.
+
+### Quarantine Execution Sequence
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant SOAR as SOAR Playbook / Analyst
+    participant Vault as ShinCore Vault
+    participant API as Security Ops API v1
+    participant Host as Target Host (tel-gw-01)
+
+    SOAR->>Vault: Request scoped OAuth token (hosts:isolate)
+    Vault-->>SOAR: Return 24-hour Bearer token
+    SOAR->>API: POST /v1/hosts/tel-gw-01/quarantine
+    API->>API: Validate token scope & incident_id
+    API->>Host: Apply SDN isolation policy (block east-west/egress)
+    Host-->>API: Confirm port 22 restricted to bastion allowlist
+    API-->>SOAR: 202 Accepted (quarantine_id: QRN-99204)
+```
+
+### Path & Body Parameters
+
+| Field | Location | Type | Required | Description |
+| :--- | :--- | :--- | :---: | :--- |
+| `host_id` | Path | `string` | Yes | Unique host identifier or internal FQDN (for example, `tel-gw-01.shincore.internal`). |
+| `incident_id` | Body | `string` | Yes | Active incident tracking ID (`INC-YYYY-XXXX`) for audit trail attribution. |
+| `reason` | Body | `string` | Yes | Concise justification recorded in `#sec-maintenance-log`. |
+| `preserve_bastion_ssh` | Body | `boolean` | No | Keeps port `22` open exclusively to the security jump-host **allowlist**. Defaults to `true`. |
+
+### Request Examples
+
+<Tabs groupId="api-lang">
+  <TabItem value="curl" label="cURL" default>
+
+```bash
+curl -X POST "https://shincore.internal/hosts/tel-gw-01.shincore.internal/quarantine" \
+  -H "Authorization: Bearer $SHINCORE_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "incident_id": "INC-2026-0419",
+    "reason": "Confirmed anomalous outbound C2 beacon during SEV-1 triage",
+    "preserve_bastion_ssh": true
+  }'
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os
+import requests
+
+host_id = "tel-gw-01.shincore.internal"
+url = f"https://shincore.internal/hosts/{host_id}/quarantine"
+headers = {
+    "Authorization": f"Bearer {os.environ['SHINCORE_API_TOKEN']}",
+    "Content-Type": "application/json",
+}
+payload = {
+    "incident_id": "INC-2026-0419",
+    "reason": "Confirmed anomalous outbound C2 beacon during SEV-1 triage",
+    "preserve_bastion_ssh": True,
+}
+
+response = requests.post(url, headers=headers, json=payload, timeout=10)
+response.raise_for_status()
+print(response.json())
+```
+
+  </TabItem>
+  <TabItem value="javascript" label="JavaScript">
+
+```javascript
+const hostId = 'tel-gw-01.shincore.internal';
+
+const response = await fetch(
+  `https://shincore.internal/hosts/${encodeURIComponent(hostId)}/quarantine`,
+  {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${process.env.SHINCORE_API_TOKEN}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      incident_id: 'INC-2026-0419',
+      reason: 'Confirmed anomalous outbound C2 beacon during SEV-1 triage',
+      preserve_bastion_ssh: true,
+    }),
+  }
+);
+
+const result = await response.json();
+console.log(result);
+```
+
+  </TabItem>
+</Tabs>
+
+### Response (`202 Accepted`)
+
+```json
+{
+  "quarantine_id": "QRN-99204",
+  "host_id": "tel-gw-01.shincore.internal",
+  "status": "isolated",
+  "incident_id": "INC-2026-0419",
+  "bastion_ssh_allowed": true,
+  "enforced_at": "2026-12-02T17:45:03Z"
+}
+```
+
+---
+
+## 5. Revoke an Exposed Token
+
+```http
+POST /v1/tokens/revoke
+```
+
+Immediately invalidates an OAuth access token or static service credential across all ShinCore edge gateways within **15 seconds**.
+
+### Body Parameters
+
+| Field | Type | Required | Description |
+| :--- | :--- | :---: | :--- |
+| `token_id` | `string` | Yes | Unique token identifier (`tok_*`) or SHA-256 fingerprint to invalidate. |
+| `incident_id` | `string` | Yes | Active incident tracking ID (`INC-YYYY-XXXX`) for audit trail attribution. |
+| `reason` | `string` | Yes | Concise justification logged in the IAM revocation audit stream. |
+
+### Request Examples
+
+<Tabs groupId="api-lang">
+  <TabItem value="curl" label="cURL" default>
+
+```bash
+curl -X POST "https://shincore.internal/tokens/revoke" \
+  -H "Authorization: Bearer $SHINCORE_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "token_id": "tok_live_98a7f21c",
+    "incident_id": "INC-2026-0419",
+    "reason": "Suspected token exposure in CI runner logs"
+  }'
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os
+import requests
+
+url = "https://shincore.internal/tokens/revoke"
+headers = {
+    "Authorization": f"Bearer {os.environ['SHINCORE_API_TOKEN']}",
+    "Content-Type": "application/json",
+}
+payload = {
+    "token_id": "tok_live_98a7f21c",
+    "incident_id": "INC-2026-0419",
+    "reason": "Suspected token exposure in CI runner logs",
+}
+
+response = requests.post(url, headers=headers, json=payload, timeout=10)
+response.raise_for_status()
+print(response.json())
+```
+
+  </TabItem>
+  <TabItem value="javascript" label="JavaScript">
+
+```javascript
+const response = await fetch('https://shincore.internal', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.SHINCORE_API_TOKEN}`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    token_id: 'tok_live_98a7f21c',
+    incident_id: 'INC-2026-0419',
+    reason: 'Suspected token exposure in CI runner logs',
+  }),
+});
+
+const result = await response.json();
+console.log(result);
+```
+
+  </TabItem>
+</Tabs>
+
+### Response (`200 OK`)
+
+```json
+{
+  "token_id": "tok_live_98a7f21c",
+  "status": "revoked",
+  "incident_id": "INC-2026-0419",
+  "revoked_at": "2026-12-02T17:46:12Z"
+}
+```
+
+---
+
+## 6. Error Responses
+
+All errors return a standard JSON problem payload alongside an HTTP status code.
+
+| HTTP Status | Error Code | Cause & Resolution |
+| :--- | :--- | :--- |
+| `400 Bad Request` | `INVALID_PAYLOAD` | Missing required body field or malformed `incident_id` format. Verify request schema. |
+| `401 Unauthorized` | `TOKEN_EXPIRED` | Missing, malformed, or expired `Bearer` token. Request a fresh token from `vault.shincore.internal`. |
+| `403 Forbidden` | `INSUFFICIENT_SCOPE` | Token lacks the required OAuth scope (`alerts:read`, `hosts:isolate`, or `iam:revoke`). |
+| `404 Not Found` | `HOST_NOT_FOUND` | Target `host_id` is not registered in the ShinCore asset inventory. |
+| `429 Too Many Requests` | `RATE_LIMIT_EXCEEDED` | Request rate exceeded tier quota. Wait for the duration specified in the `Retry-After` header. |
+
+### Error Payload Examples
+
+<Tabs>
+  <TabItem value="401" label="401 Unauthorized" default>
+
+```json
+{
+  "error": {
+    "code": "TOKEN_EXPIRED",
+    "message": "The provided Bearer token expired at 2026-12-02T16:00:00Z.",
+    "request_id": "req_7f82a109c"
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="403" label="403 Forbidden">
+
+```json
+{
+  "error": {
+    "code": "INSUFFICIENT_SCOPE",
+    "message": "Token requires the 'hosts:isolate' scope to quarantine managed endpoints.",
+    "request_id": "req_9b31e402d"
+  }
+}
+```
+
+  </TabItem>
+  <TabItem value="429" label="429 Rate Limited">
+
+```json
+{
+  "error": {
+    "code": "RATE_LIMIT_EXCEEDED",
+    "message": "Mutation rate limit of 30 requests/minute exceeded.",
+    "retry_after_seconds": 18,
+    "request_id": "req_4c10d884a"
+  }
+}
+```
+
+  </TabItem>
+</Tabs>

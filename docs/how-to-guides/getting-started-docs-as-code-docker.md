@@ -121,5 +121,5 @@ docker compose down
 
 ## Next Steps
 
-* Review the [ShinCore Documentation Style Guide & Controlled Vocabulary](/docs/Reference/style-guide) before drafting new articles.
-* Explore the [Documentation Content Strategy & Success Metrics](/docs/Security%20&%20Governance/content-strategy-and-metrics) brief to see how quarterly audits and search telemetry guide backlog priorities.
+* Review the [ShinCore Documentation Style Guide & Controlled Vocabulary](/docs/reference/style-guide) before drafting new articles.
+* Explore the [Documentation Content Strategy & Success Metrics](/docs/security-governance/content-strategy-and-metrics) brief to see how quarterly audits and search telemetry guide backlog priorities.
