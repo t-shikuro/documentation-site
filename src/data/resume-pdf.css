@@ -1,0 +1,79 @@
+/* src/data/resume-pdf.css */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 9.75pt;
+  line-height: 1.36;
+  color: #111827;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 18pt;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin: 0 0 2px 0;
+  color: #0f172a;
+}
+
+h1 + p {
+  font-size: 9.25pt;
+  color: #374151;
+  margin: 0 0 8px 0;
+}
+
+a {
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+h2 {
+  font-size: 10.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #0f172a;
+  border-bottom: 1.25px solid #cbd5e1;
+  padding-bottom: 2px;
+  margin: 11px 0 5px 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 10pt;
+  font-weight: 700;
+  margin: 7px 0 1px 0;
+  color: #111827;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h3 + p {
+  font-size: 9pt;
+  color: #4b5563;
+  margin: 0 0 3px 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 2px 0 5px 0;
+}
+
+ul {
+  margin: 2px 0 6px 0;
+  padding-left: 16px;
+}
+
+li {
+  margin: 0 0 2.5px 0;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 8.75pt;
+  background-color: #f1f5f9;
+  padding: 1px 3px;
+  border-radius: 3px;
+}

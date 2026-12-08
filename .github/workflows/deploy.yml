@@ -39,6 +39,12 @@ jobs:
       - name: Validate documentation structure & links
         run: python3 scripts/validate_docs.py --docs-dir docs
 
+      - name: Install Chromium libraries for PDF resume generation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2
+          sudo apt-get install -y --no-install-recommends libasound2t64 || sudo apt-get install -y --no-install-recommends libasound2
+
       - name: Install dependencies
         run: npm ci && npm install --no-save yaml-loader
 

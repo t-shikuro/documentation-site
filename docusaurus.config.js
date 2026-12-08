@@ -135,10 +135,9 @@ const config = {
           'aria-label': 'LinkedIn profile',
         },
         {
-          href: '/documentation-site/resume.pdf',
+          to: '/resume',
           label: 'Resume',
           position: 'right',
-          target: '_blank',
         },
       ],
     },

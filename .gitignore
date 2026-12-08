@@ -22,6 +22,6 @@ yarn-debug.log*
 yarn-error.log*
 node_modules*:Zone.Identifier
 *Zone.Identifier
-
+static/resume/*.pdf
 *Zone.Identifier
 *:Zone.Identifier

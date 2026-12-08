@@ -1,6 +1,8 @@
 FROM node:22-alpine
 
 WORKDIR /app
+RUN apk add --no-cache chromium python3
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Copy dependency manifests first to cache npm install layers
 COPY package*.json ./

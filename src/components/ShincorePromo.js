@@ -17,6 +17,13 @@ const SCENES = [
     code: '$ vale docs/ --minAlertLevel=error\n✓ 0 errors across documentation suite (ShinCore.ControlledVocabulary)',
   },
   {
+    kicker: 'Docs-as-Code CLI Automation',
+    headline: 'Python Link Validation & Single-Source Builds',
+    subtext:
+      'Zero-dependency Python CLI utilities validate YAML frontmatter and internal anchors on every build while compiling single-source Markdown into a print-ready PDF resume.',
+    code: '$ python3 scripts/validate_docs.py && npm run build:resume\n✓ Structural Validation Passed (0 broken links) | PDF Compiled',
+  },
+  {
     kicker: 'Developer & Visual Systems',
     headline: 'Multi-Language APIs & Mermaid Diagrams',
     subtext:
