@@ -107,6 +107,7 @@ const config = {
         name: 'generate-read-times-plugin',
         async loadContent() {
           execFileSync('node', ['scripts/generate-read-times.js'], { stdio: 'inherit' });
+          execFileSync('node', ['scripts/generate-llms-txt.js'], { stdio: 'inherit' });
         },
         getPathsToWatch() {
           return ['docs/**/*.{md,mdx}'];
@@ -195,15 +196,24 @@ const config = {
             { label: 'Introduction', to: '/docs/' },
             { label: 'Enterprise Glossary', to: '/docs/reference/glossary' },
             { label: 'REST API Reference', to: '/docs/reference/shincore-rest-api-reference' },
+            { label: 'Interactive API Playground', to: '/api-explorer' },
             { label: 'Release Notes', to: '/release-notes' },
+          ],
+        },
+        {
+          title: 'AI & Developer Assets',
+          items: [
+            { label: 'llms.txt (AI Corpus Index)', to: 'pathname:///llms.txt' },
+            { label: 'llms-full.txt (Full RAG Context)', to: 'pathname:///llms-full.txt' },
+            { label: 'OpenAPI 3.1 Spec (YAML)', to: 'pathname:///api/shincore-openapi.yaml' },
           ],
         },
         {
           title: 'Connect',
           items: [
             { label: 'Contact Me', to: '/contact' },
-            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ted-s-723a2b95/' },
-            { label: 'GitHub Repository', href: 'https://github.com/t-shikuro/documentation-site' },
+            { label: 'LinkedIn', href: 'https://linkedin.com' },
+            { label: 'GitHub Repository', href: 'https://github.com' },
           ],
         },
       ],

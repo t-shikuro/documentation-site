@@ -17,6 +17,10 @@ description: Authenticate with OAuth 2.0, query active SIEM alerts, and isolate 
 
 ---
 
+:::tip Interactive Sandbox Available
+Want to execute live mock requests directly in your browser? Open the **[Interactive API Playground](/api-explorer)** powered by our OpenAPI 3.1 specification.
+:::
+
 ## 1. Overview
 
 This guide shows you how to authenticate with the **ShinCore Security Operations API (`v1`)** and query open `SEV-1` alerts. You will also isolate a compromised host programmatically. For complete schema definitions, see the [ShinCore REST API Reference](/docs/reference/shincore-rest-api-reference).

@@ -16,6 +16,12 @@ description: Engineering and editorial standards for structuring Markdown, YAML 
 | **Audience** | Technical Writers, Security Engineers, AI Platform Maintainers |
 | **Review Cycle** | Quarterly |
 
+:::info Live Implementation on This Portal
+This documentation site automatically compiles clean, stripped-MDX knowledge corpora at build time via `scripts/generate-llms-txt.js`:
+* **[`llms.txt`](pathname:///llms.txt)** — Structured Markdown index following the `llmstxt.org` specification.
+* **[`llms-full.txt`](pathname:///llms-full.txt)** — Complete concatenated documentation corpus for direct LLM context injection and RAG ingestion.
+:::
+
 ---
 
 ## 1. Purpose & Operational Context

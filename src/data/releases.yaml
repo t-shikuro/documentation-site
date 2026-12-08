@@ -1,3 +1,13 @@
+- version: "1.9.0"
+  date: "2026-12-17"
+  added:
+    - "Launched an interactive OpenAPI 3.1 API Playground (/api-explorer) powered by Scalar and a live Postman sandbox mock server for testing Threat Telemetry & Quarantine endpoints in the browser."
+    - "Added build-time generation of llms.txt and llms-full.txt (scripts/generate-llms-txt.js) to expose stripped-MDX knowledge corpora for AI assistants and RAG ingestion pipelines."
+    - "Added privacy-first client-side route and outbound conversion event tracking via GoatCounter in src/theme/Root.js."
+  changed:
+    - "Configured dark mode as the default portal theme across documentation pages, Mermaid architecture diagrams, and Dracula syntax-highlighted code blocks."
+    - "Added cross-reference sandboxes and footer links surfacing the API Playground, OpenAPI 3.1 specification, and machine-readable LLM corpora."
+
 - version: "1.8.0"
   date: "2026-12-16"
   added:
