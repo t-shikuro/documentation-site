@@ -28,6 +28,7 @@
     "@mdx-js/react": "^3.0.0",
     "@popperjs/core": "^2.11.8",
     "@react-pdf-viewer/core": "^3.12.0",
+    "@scalar/docusaurus": "^0.8.69",
     "bootstrap": "^5.3.3",
     "clsx": "^2.0.0",
     "docusaurus-plugin-image-zoom": "^2.0.0",

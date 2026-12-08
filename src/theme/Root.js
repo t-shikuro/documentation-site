@@ -17,26 +17,71 @@ export default function Root({ children }) {
     };
 
     if (!sendCount()) {
+      let attempts = 0;
       const timer = setInterval(() => {
-        if (sendCount()) clearInterval(timer);
+        attempts += 1;
+        if (sendCount() || attempts >= 15) {
+          clearInterval(timer);
+        }
       }, 200);
       return () => clearInterval(timer);
     }
   }, [location.pathname, location.search]);
 
-  // Track clicks on any PDF link (e.g., Resume -> resume.pdf)
+  // Track PDF downloads, OpenAPI spec downloads, API Playground opens, and outbound links
   useEffect(() => {
     const handleDocumentClick = (e) => {
       const anchor = e.target.closest('a');
-      if (!anchor) return;
+      if (!anchor || !window.goatcounter?.count) return;
 
       const href = anchor.getAttribute('href') || '';
-      if (href.toLowerCase().includes('.pdf') && window.goatcounter?.count) {
+      const lowerHref = href.toLowerCase();
+
+      // 1. Resume / PDF downloads
+      if (lowerHref.includes('.pdf')) {
         window.goatcounter.count({
           path: 'events/resume-pdf-download',
           title: 'Resume PDF Download',
           event: true,
         });
+        return;
+      }
+
+      // 2. OpenAPI YAML spec downloads
+      if (lowerHref.includes('shincore-openapi.yaml')) {
+        window.goatcounter.count({
+          path: 'events/openapi-spec-download',
+          title: 'OpenAPI Spec Download',
+          event: true,
+        });
+        return;
+      }
+
+      // 3. Interactive API Playground clicks
+      if (lowerHref.includes('/api-explorer')) {
+        window.goatcounter.count({
+          path: 'events/open-api-playground',
+          title: 'Open API Playground',
+          event: true,
+        });
+        return;
+      }
+
+      // 4. Outbound external links (GitHub, LinkedIn, Postman, external references)
+      if (href.startsWith('http://') || href.startsWith('https://')) {
+        try {
+          const url = new URL(href);
+          if (url.hostname !== window.location.hostname) {
+            const cleanPath = url.pathname.replace(/\/$/, '');
+            window.goatcounter.count({
+              path: `events/outbound/${url.hostname}${cleanPath}`,
+              title: `Outbound: ${url.hostname}${cleanPath}`,
+              event: true,
+            });
+          }
+        } catch {
+          // Ignore malformed URLs
+        }
       }
     };
 

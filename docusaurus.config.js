@@ -7,7 +7,14 @@ const config = {
   title: 'ShinCore Technologies',
   tagline: 'Enterprise Information Security & Technical Documentation',
   favicon: 'img/raw-logo.png',
-
+  scripts: [
+      {
+        src: 'https://gc.zgo.at/count.js',
+        async: true,
+        'data-goatcounter': 'https://shincore-docs.goatcounter.com/count',
+        'data-goatcounter-settings': '{"no_onload": true}',
+      },
+    ],
   url: 'https://t-shikuro.github.io',
   baseUrl: '/documentation-site/',
   organizationName: 't-shikuro',
@@ -64,6 +71,20 @@ const config = {
 
   plugins: [
     require.resolve('docusaurus-plugin-image-zoom'),
+    [
+      '@scalar/docusaurus',
+      {
+        label: 'API Playground',
+        route: '/api-explorer',
+        showNavLink: true,
+        configuration: {
+          // Must include baseUrl ('/documentation-site/') so GitHub Pages resolves the static asset
+          url: '/documentation-site/api/shincore-openapi.yaml',
+          theme: 'default',
+          darkMode: true,
+        },
+      },
+    ],
     function yamlLoaderPlugin() {
       return {
         name: 'yaml-loader-plugin',
@@ -95,6 +116,11 @@ const config = {
   ],
 
   themeConfig: {
+    colorMode: {
+      defaultMode: 'dark',
+      disableSwitch: false,
+      respectPrefersColorScheme: false,
+    },
     image: 'img/shincore-social-card.jpg',
     mermaid: {
       theme: { light: 'neutral', dark: 'dark' },
@@ -183,15 +209,6 @@ const config = {
       darkTheme: prismThemes.dracula,
       defaultLanguage: 'javascript',
     },
-
-    scripts: [
-      {
-        src: 'https://zgo.at',
-        async: true,
-        'data-goatcounter': 'https://shincore-docs.goatcounter.com/count',
-        'data-goatcounter-settings': '{"no_onload": true}',
-      },
-    ],
   },
 };
 
