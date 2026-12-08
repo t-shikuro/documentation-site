@@ -25,11 +25,11 @@ function HomepageHeader() {
           </Heading>
 
           <p className={styles.heroSubtitle}>
-            Enterprise Information Security & Technical Documentation
+            Enterprise Information Security &amp; Technical Documentation
           </p>
 
           <p className={styles.heroDescription}>
-            ShinCore is a fictional enterprise environment created to showcase technical writing and information architecture. Focused on improving user experience through clear, easily findable documentation built with a Docs-as-Code approach, this site demonstrates how structured content streamlines business processes and drives lasting operational impact.
+            ShinCore is a simulated enterprise environment showcasing content strategy, user-intent information architecture, taxonomy, and Docs-as-Code publishing workflows. Combining SEO discoverability, usability metrics, AI-assisted content development, and automated CI/CD governance, this site demonstrates how structured content streamlines engineering workflows and drives measurable operational impact.
           </p>
 
           <div className={styles.heroLinks}>
@@ -38,25 +38,24 @@ function HomepageHeader() {
             </Link>
 
             <a
-  className={styles.secondaryButton || styles.primaryButton}
-  href={useBaseUrl('https://github.com/t-shikuro/documentation-site')}
-  target="_blank"
-  rel="noopener noreferrer"
-  style={{
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '0.75rem 1.75rem',
-    borderRadius: '9999px',
-    border: '2px solid #ffffff',
-    color: '#ffffff',
-    fontWeight: 600,
-    textDecoration: 'none',
-  }}
->
-  View on Github
-</a>
-
+              className={styles.secondaryButton || styles.primaryButton}
+              href={useBaseUrl('https://github.com/t-shikuro/documentation-site')}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '0.75rem 1.75rem',
+                borderRadius: '9999px',
+                border: '2px solid #ffffff',
+                color: '#ffffff',
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
+            >
+              View on Github
+            </a>
           </div>
         </div>
 
@@ -77,8 +76,8 @@ function PortfolioOverview() {
         <div className={styles.pageHeader}>
           <Heading as="h2">Documentation in Practice</Heading>
           <p>
-            This portfolio highlights documentation samples supporting security,
-            operational workflows, support and systems documentation, and user guides.
+            Explore six core domains demonstrating user-intent taxonomy, SEO governance,
+            AI-assisted authoring workflows, operational runbooks, and single-source publishing.
           </p>
         </div>
 
@@ -89,8 +88,8 @@ function PortfolioOverview() {
           >
             <h3>Operational Workflow Documentation</h3>
             <p>
-              Workflow documentation samples showing how repeatable tasks, handoffs,
-              and process steps can be structured for team execution and operational consistency.
+              Standardized incident triage runbooks, Mermaid escalation flowcharts, and repeatable
+              team handoffs structured to reduce MTTR and support escalations.
             </p>
           </Link>
 
@@ -98,21 +97,21 @@ function PortfolioOverview() {
             to="/docs/how-to-guides"
             className="docs-card docs-featured-card docs-fade-in"
           >
-            <h3>Technical Tool Guidance</h3>
+            <h3>Docs-as-Code &amp; Tool Guidance</h3>
             <p>
-              Task-based guidance for technical tools, including installation, command usage,
-              practical examples, accessibility considerations, and troubleshooting support.
+              Task-based developer tutorials, CLI walkthroughs, and editorial refactoring case
+              studies integrated into containerized Git and CI/CD publishing workflows.
             </p>
           </Link>
 
           <Link
-            to="/docs/operational-workflows/incident-triage-escalation-runbook"
+            to="/docs/security-governance/content-strategy-and-metrics"
             className="docs-card docs-featured-card docs-fade-in"
           >
-            <h3>Security Assessment and Response</h3>
+            <h3>Content Strategy &amp; Metrics</h3>
             <p>
-              Cybersecurity-focused samples covering assessment, incident analysis,
-              investigative planning, response activities, and security operations documentation.
+              User-intent information architecture, taxonomy, technical SEO standards, and
+              usability KPIs tracking search findability, ticket deflection, and content freshness.
             </p>
           </Link>
 
@@ -120,10 +119,10 @@ function PortfolioOverview() {
             to="/docs/security-governance"
             className="docs-card docs-featured-card docs-fade-in"
           >
-            <h3>Systems and Security Documentation</h3>
+            <h3>AI Governance &amp; Security Policies</h3>
             <p>
-              Policy, technical report, and systems documentation samples supporting
-              governance, security communication, and technical decision-making.
+              AI-assisted content development, RAG retrieval, and localization-readiness standards
+              paired with NIST-aligned security policies and automated CI validation gates.
             </p>
           </Link>
 
@@ -131,21 +130,22 @@ function PortfolioOverview() {
             to="/release-notes"
             className="docs-card docs-featured-card docs-fade-in"
           >
-            <h3>Structured Release Notes</h3>
+            <h3>Single-Source Publishing Workflows</h3>
             <p>
-              Docs-as-code changelog samples demonstrating how structured YAML release data
-              can be parsed and rendered automatically into versioned, user-facing release notes.
+              Automated YAML release-note pipelines (<code>yaml-loader</code>), Python link-validation
+              CLIs, and CI-compiled Markdown-to-PDF resume generation.
             </p>
           </Link>
+
           <Link
             to="/docs/reference"
             className="docs-card docs-featured-card docs-fade-in"
           >
-            <h3>Reference &amp; Standards</h3>
+            <h3>Reference, APIs &amp; Controlled Vocabulary</h3>
             <p>
-              Searchable enterprise glossary, documentation style guide, controlled vocabulary,
-              and CLI flag references designed for quick lookup and editorial consistency.
-           </p>
+              OpenAPI 3.1 REST API references, searchable JSON enterprise glossary, CLI flag
+              lookups, and Vale-enforced style guides for editorial and translation consistency.
+            </p>
           </Link>
         </div>
       </div>
@@ -158,7 +158,7 @@ export default function Home() {
   return (
     <Layout
       title={siteConfig.title}
-      description="Enterprise Information Security & Technical Documentation Portfolio"
+      description="Enterprise Information Security, Content Strategy & Docs-as-Code Portfolio"
     >
       <BadgesBar />
       <HomepageHeader />
