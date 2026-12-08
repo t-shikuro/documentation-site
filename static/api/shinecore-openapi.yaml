@@ -1,0 +1,346 @@
+openapi: 3.1.0
+info:
+  title: ShinCore Threat Telemetry & Quarantine API
+  version: 1.8.0
+  summary: Programmatic SIEM alert queries, automated host quarantine, and token revocation endpoints.
+  description: |
+    The ShinCore Security Operations API (v1) enables security engineers and automated SOAR
+    playbooks to query active SIEM alerts, isolate compromised hosts from production networks,
+    and revoke exposed service tokens programmatically.
+  contact:
+    name: ShinCore Documentation Architecture
+    url: https://t-shikuro.github.io/documentation-site/
+  license:
+    name: MIT
+    identifier: MIT
+
+servers:
+  - url: https://shincore.internal
+    description: Production Security Operations Gateway (TLS 1.3 Required)
+  - url: https://shincore.internal
+    description: Isolated Staging & Integration Sandbox
+
+security:
+  - BearerAuth: []
+
+tags:
+  - name: Security Alerts
+    description: Query active security detections ingested by the ShinCore SIEM correlation engine.
+  - name: Host Containment
+    description: Execute software-defined network isolation policies on managed hosts.
+  - name: Token Management
+    description: Revoke compromised API tokens and active sessions across edge gateways.
+
+paths:
+  /alerts:
+    get:
+      tags:
+        - Security Alerts
+      summary: List active security alerts
+      description: Returns a paginated list of security alerts filtered by severity level or triage status.
+      operationId: listSecurityAlerts
+      parameters:
+        - name: severity
+          in: query
+          required: false
+          description: Filter by alert severity (`SEV-1`, `SEV-2`, `SEV-3`, `SEV-4`).
+          schema:
+            type: string
+            enum: [SEV-1, SEV-2, SEV-3, SEV-4]
+        - name: status
+          in: query
+          required: false
+          description: Filter by triage state (`open`, `investigating`, `resolved`).
+          schema:
+            type: string
+            enum: [open, investigating, resolved]
+            default: open
+        - name: limit
+          in: query
+          required: false
+          description: Maximum records per page (`1` to `100`).
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+      responses:
+        "200":
+          description: Paginated list of matching security alerts.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AlertListResponse"
+              example:
+                count: 1
+                next_cursor: null
+                alerts:
+                  - alert_id: "ALT-2026-8841"
+                    severity: "SEV-1"
+                    status: "open"
+                    rule_name: "Unauthorized TLS Downgrade Attempt"
+                    host_id: "tel-gw-01.shincore.internal"
+                    source_ip: "198.51.100.42"
+                    detected_at: "2026-12-02T17:42:10Z"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+
+  /hosts/{host_id}/quarantine:
+    post:
+      tags:
+        - Host Containment
+      summary: Quarantine a compromised host
+      description: |
+        Applies an immediate software-defined network policy that blocks all east-west and
+        outbound traffic on the target host except encrypted forensic SSH access from
+        `bastion.shincore.internal`.
+      operationId: quarantineHost
+      parameters:
+        - name: host_id
+          in: path
+          required: true
+          description: Unique host identifier or internal FQDN (for example, `tel-gw-01.shincore.internal`).
+          schema:
+            type: string
+            pattern: "^[a-zA-Z0-9.-]+$"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuarantineRequest"
+            example:
+              incident_id: "INC-2026-0419"
+              reason: "Confirmed anomalous outbound C2 beacon during SEV-1 triage"
+              preserve_bastion_ssh: true
+      responses:
+        "202":
+          description: Quarantine command accepted and enforced on target host.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuarantineResponse"
+              example:
+                quarantine_id: "QRN-99204"
+                host_id: "tel-gw-01.shincore.internal"
+                status: "isolated"
+                incident_id: "INC-2026-0419"
+                bastion_ssh_allowed: true
+                enforced_at: "2026-12-02T17:44:05Z"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+
+  /tokens/revoke:
+    post:
+      tags:
+        - Token Management
+      summary: Revoke an active API token
+      description: Immediately invalidates a compromised API token or user session across all edge gateways.
+      operationId: revokeApiToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TokenRevokeRequest"
+            example:
+              token_id: "tok_live_98a7bc65d432"
+              reason: "Suspected credential exposure in CI build log"
+      responses:
+        "204":
+          description: Token revoked successfully; no response body returned.
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Scoped OAuth 2.0 Bearer token retrieved from `vault.shincore.internal` (24-hour TTL).
+
+  schemas:
+    SecurityAlert:
+      type: object
+      required:
+        - alert_id
+        - severity
+        - status
+        - rule_name
+        - host_id
+        - detected_at
+      properties:
+        alert_id:
+          type: string
+          description: Unique SIEM alert identifier.
+        severity:
+          type: string
+          enum: [SEV-1, SEV-2, SEV-3, SEV-4]
+        status:
+          type: string
+          enum: [open, investigating, resolved]
+        rule_name:
+          type: string
+          description: Correlation rule that generated the alert.
+        host_id:
+          type: string
+          description: Target host identifier or internal FQDN.
+        source_ip:
+          type: ["string", "null"]
+          description: Associated source IP address.
+        detected_at:
+          type: string
+          format: date-time
+
+    AlertListResponse:
+      type: object
+      required:
+        - count
+        - next_cursor
+        - alerts
+      properties:
+        count:
+          type: integer
+        next_cursor:
+          type: ["string", "null"]
+        alerts:
+          type: array
+          items:
+            $ref: "#/components/schemas/SecurityAlert"
+
+    QuarantineRequest:
+      type: object
+      required:
+        - incident_id
+        - reason
+      properties:
+        incident_id:
+          type: string
+          pattern: "^INC-[0-9]{4}-[0-9]{4}$"
+          description: Active incident tracking ID (`INC-YYYY-XXXX`) for audit trail attribution.
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 250
+          description: Concise justification recorded in `#sec-maintenance-log`.
+        preserve_bastion_ssh:
+          type: boolean
+          default: true
+          description: Keeps port `22` open exclusively to the security jump-host allowlist.
+
+    QuarantineResponse:
+      type: object
+      required:
+        - quarantine_id
+        - host_id
+        - status
+        - incident_id
+        - bastion_ssh_allowed
+        - enforced_at
+      properties:
+        quarantine_id:
+          type: string
+        host_id:
+          type: string
+        status:
+          type: string
+          enum: [isolated, isolating, failed]
+        incident_id:
+          type: string
+        bastion_ssh_allowed:
+          type: boolean
+        enforced_at:
+          type: string
+          format: date-time
+
+    TokenRevokeRequest:
+      type: object
+      required:
+        - token_id
+        - reason
+      properties:
+        token_id:
+          type: string
+        reason:
+          type: string
+
+    ErrorResponse:
+      type: object
+      required:
+        - error_code
+        - message
+        - request_id
+      properties:
+        error_code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string
+
+  responses:
+    BadRequestError:
+      description: Invalid JSON payload or schema validation failure.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error_code: "INVALID_PAYLOAD"
+            message: "Field 'incident_id' must match pattern ^INC-[0-9]{4}-[0-9]{4}$."
+            request_id: "req_01JEG8X92A"
+    UnauthorizedError:
+      description: Missing, expired, or revoked Bearer token.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error_code: "TOKEN_EXPIRED"
+            message: "Bearer token exceeded its 24-hour TTL or was revoked."
+            request_id: "req_01JEG8X99Z"
+    ForbiddenError:
+      description: Token lacks required OAuth scope (alerts:read, hosts:isolate, or iam:revoke).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error_code: "INSUFFICIENT_SCOPE"
+            message: "Token lacks required 'hosts:isolate' scope."
+            request_id: "req_01JEG8X95M"
+    NotFoundError:
+      description: Target host ID does not exist in managed asset inventory.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error_code: "HOST_NOT_FOUND"
+            message: "No managed endpoint found matching 'tel-gw-99.shincore.internal'."
+            request_id: "req_01JEG8XA4B"
+    RateLimitError:
+      description: Client exceeded endpoint rate limit (120/min GET or 30/min POST).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error_code: "RATE_LIMIT_EXCEEDED"
+            message: "Retry after 30 seconds."
+            request_id: "req_01JEG8XB1C"
