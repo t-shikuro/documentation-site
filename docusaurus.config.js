@@ -76,7 +76,7 @@ const config = {
       {
         label: 'API Playground',
         route: '/api-explorer',
-        showNavLink: true,
+        showNavLink: false,
         configuration: {
           // Must include baseUrl ('/documentation-site/') so GitHub Pages resolves the static asset
           url: '/documentation-site/api/shincore-openapi.yaml',
@@ -142,6 +142,11 @@ const config = {
         {
           to: '/docs/reference/shincore-rest-api-reference',
           label: 'API Reference',
+          position: 'left',
+        },
+        {
+          to: '/api-explorer',
+          label: 'API Playground',
           position: 'left',
         },
         {
