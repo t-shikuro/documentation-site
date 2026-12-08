@@ -1,10 +1,5 @@
-// @ts-check
-// `@type` JSDoc annotations allow editor autocompletion and type checking
-// (when paired with `@ts-check`).
-// There are various equivalent ways to declare your Docusaurus config.
-// See: https://docusaurus.io/docs/api/docusaurus-config
-
-const path = require('path'); // Added to use path.resolve in the custom plugin
+const path = require('path');
+const { execFileSync } = require('child_process');
 const { themes: prismThemes } = require('prism-react-renderer');
 
 /** @type {import('@docusaurus/types').Config} */
@@ -15,15 +10,17 @@ const config = {
 
   url: 'https://t-shikuro.github.io',
   baseUrl: '/documentation-site/',
-  organizationName: 't-shikuro', // Usually your GitHub org/user name.
+  organizationName: 't-shikuro',
   projectName: 'documentation-site',
-  deploymentBranch: 'Deployment', // Branch for deployment
+  deploymentBranch: 'Deployment',
   trailingSlash: false,
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
 
   markdown: {
     mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
   },
 
   themes: [
@@ -83,6 +80,17 @@ const config = {
               ],
             },
           };
+        },
+      };
+    },
+    function readTimesPlugin() {
+      return {
+        name: 'generate-read-times-plugin',
+        async loadContent() {
+          execFileSync('node', ['scripts/generate-read-times.js'], { stdio: 'inherit' });
+        },
+        getPathsToWatch() {
+          return ['docs/**/*.{md,mdx}'];
         },
       };
     },
@@ -180,10 +188,10 @@ const config = {
 
     scripts: [
       {
-      src: 'https://zgo.at',
-      async: true,
-      'data-goatcounter': 'https://shincore-docs.goatcounter.com/count',
-      'data-goatcounter-settings': '{"no_onload": true}',
+        src: 'https://zgo.at',
+        async: true,
+        'data-goatcounter': 'https://shincore-docs.goatcounter.com/count',
+        'data-goatcounter-settings': '{"no_onload": true}',
       },
     ],
   },
