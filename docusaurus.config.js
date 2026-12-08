@@ -108,12 +108,12 @@ const config = {
           label: 'Documentation',
         },
         {
-          to: '/docs/Reference/shincore-rest-api-reference',
+          to: '/docs/reference/shincore-rest-api-reference',
           label: 'API Reference',
           position: 'left',
         },
         {
-          to: '/docs/Reference/glossary',
+          to: '/docs/reference/glossary',
           label: 'Glossary',
           position: 'left',
         },
@@ -157,8 +157,8 @@ const config = {
           title: 'Documentation',
           items: [
             { label: 'Introduction', to: '/docs/' },
-            { label: 'Enterprise Glossary', to: '/docs/Reference/glossary' },
-            { label: 'REST API Reference', to: '/docs/Reference/shincore-rest-api-reference' },
+            { label: 'Enterprise Glossary', to: '/docs/reference/glossary' },
+            { label: 'REST API Reference', to: '/docs/reference/shincore-rest-api-reference' },
             { label: 'Release Notes', to: '/release-notes' },
           ],
         },
