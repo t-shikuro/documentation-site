@@ -7,7 +7,7 @@
     "lint:docs": "vale docs/",
     "validate:docs": "python3 scripts/validate_docs.py --docs-dir docs",
     "start": "docusaurus start",
-    "build:resume": "mkdir -p static/resume && npx --yes md-to-pdf src/data/resume.md --stylesheet src/data/resume-pdf.css --pdf-options '{\"format\":\"Letter\",\"margin\":{\"top\":\"0.5in\",\"bottom\":\"0.5in\",\"left\":\"0.55in\",\"right\":\"0.55in\"}}' && mv src/data/resume.pdf static/resume/Ted_Shin_Resume.pdf",
+    "build:resume": "mkdir -p static/resume && npx --yes md-to-pdf src/data/resume.md --config-file src/data/md-to-pdf.config.js && mv src/data/resume.pdf static/resume/Ted_Shin_Resume.pdf",
     "build": "npm run generate:readtimes && npm run validate:docs && npm run build:resume && docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
