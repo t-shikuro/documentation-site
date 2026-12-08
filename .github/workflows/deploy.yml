@@ -49,6 +49,9 @@ jobs:
         run: npm ci && npm install --no-save yaml-loader
 
       - name: Build Docusaurus site
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
         run: npm run build
 
       - name: Upload build artifact
