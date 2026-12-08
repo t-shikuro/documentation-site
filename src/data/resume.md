@@ -1,10 +1,10 @@
 # TED SHIN
 
-San Marcos, CA 92069 | (703) 200-1058 | [tshin23@gmail.com](mailto:tshin23@gmail.com) | [https://t-shikuro.github.io/documentation-site/](https://t-shikuro.github.io/documentation-site/)
+San Marcos, CA | [tshin23@gmail.com](mailto:tshin23@gmail.com) | [LinkedIn](https://www.linkedin.com/in/ted-s-723a2b95/) | [Portfolio](https://t-shikuro.github.io/documentation-site/)
 
 ## Summary
 
-**Cleared Senior Technical Writer | Active DoD TS Clearance | Docs-as-Code & Cloud Autonomy Platforms**
+**Cleared Senior Technical Writer | Docs-as-Code & Cloud Platforms | Information Architecture & CI/CD Governance**
 
 Senior Technical Writer with 10+ years of experience building developer-first documentation, operational runbooks, and enterprise information architecture inside Git-based CI/CD Docs-as-Code pipelines. Proven track record scaling documentation platforms across 20+ engineering teams using Git/GitHub PR workflows, Markdown, Docusaurus/MkDocs, Python automation, Kubernetes/Docker, and AI-assisted authoring workflows.
 
@@ -46,7 +46,7 @@ Senior Technical Writer with 10+ years of experience building developer-first do
 ### Reports Officer / Collections Manager — Science Applications International Corporation (SAIC) *(Crystal City, VA)*
 *October 2017 – April 2019*
 
-* Authored and edited 400+ complex analytical reports (Intelligence Information Reports), synthesizing technical and operational data into clear, actionable deliverables for senior decision-makers.
+* Authored and edited 400+ complex analytical and technical reports, synthesizing multi-source operational data into clear, actionable deliverables for senior decision-makers.
 * Earned 75 formal stakeholder evaluations recognizing exceptional analytical rigor, clarity, and high-impact documentation.
 
 ### Intelligence Analyst & Team Lead — U.S. Army *(Seoul, South Korea)*

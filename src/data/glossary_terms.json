@@ -36,6 +36,12 @@
     "definition": "A hyperlink that jumps directly to a specific heading, section, or term within the same page or another document."
   },
   {
+    "term": "API Playground",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "An interactive browser-based console generated from an OpenAPI specification that lets developers inspect schemas, configure authentication headers, and execute live or mock HTTP requests."
+  },
+  {
     "term": "Application Programming Interface",
     "acronym": "API",
     "category": "Infrastructure",
@@ -282,10 +288,28 @@
   "definition": "Forensic evidence—such as a malicious IP address, file hash, or anomalous user-agent string—that indicates an asset may have been breached."
   },
   {
+    "term": "Large Language Model",
+    "acronym": "LLM",
+    "category": "Documentation",
+    "definition": "A foundation AI model trained on vast text and code corpora to understand, summarize, and generate human language, often grounded with technical documentation via RAG pipelines."
+  },
+  {
   "term": "Least Privilege",
   "acronym": "",
   "category": "Governance",
   "definition": "An access-control standard requiring that users, applications, and service accounts receive only the minimum permissions necessary to perform their authorized functions."
+  },
+  {
+    "term": "llms.txt",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A standardized plain-text Markdown index published at a documentation site's root (/llms.txt) that provides AI assistants and coding agents with clean, structured links and summaries without HTML boilerplate."
+  },
+  {
+    "term": "Mock Server",
+    "acronym": "",
+    "category": "Infrastructure",
+    "definition": "A simulated HTTP server that returns realistic example responses defined in an OpenAPI specification, enabling interactive API testing without connecting to live production infrastructure."
   },
   {
   "term": "Mutual TLS",
@@ -300,10 +324,22 @@
   "definition": "Industry-standard authorization (OAuth 2.0) and identity verification (OIDC) protocols used to issue short-lived, scoped access tokens without exposing raw user passwords."
   },
   {
+    "term": "OpenAPI Specification",
+    "acronym": "OAS",
+    "category": "Documentation",
+    "definition": "A vendor-neutral, machine-readable YAML or JSON standard for describing RESTful APIs—including endpoints, parameters, authentication schemes, and response payloads—to power automated reference docs and sandboxes."
+  },
+  {
   "term": "Playbook vs. Runbook",
   "acronym": "",
   "category": "Operations",
   "definition": "A playbook is a high-level strategic response framework outlining roles, decision trees, and escalation paths for an incident category; a runbook is a step-by-step tactical procedure with exact commands and verification checks."
+  },
+  {
+    "term": "Retrieval-Augmented Generation",
+    "acronym": "RAG",
+    "category": "Documentation",
+    "definition": "An AI architecture that retrieves relevant chunks from an indexed documentation corpus at query time and injects them into a Large Language Model's prompt to ground answers in verified technical sources."
   },
   {
   "term": "Role-Based Access Control",
@@ -322,6 +358,12 @@
   "acronym": "SIEM",
   "category": "Security Operations",
   "definition": "A centralized platform (siem.shincore.internal) that aggregates, normalizes, and correlates log telemetry across infrastructure to detect security threats in real time."
+  },
+  {
+    "term": "Semantic Chunking",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "The practice of splitting technical documentation along logical heading boundaries (such as H2 and H3 sections) so each retrieved vector chunk remains self-contained and unambiguous for AI systems."
   },
   {
   "term": "Service Level Agreement",

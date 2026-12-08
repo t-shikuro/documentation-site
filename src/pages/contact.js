@@ -35,8 +35,8 @@ function Contact() {
           <h1>Contact Me</h1>
           {submitted ? (
             <div>
-              <h2>Thank you for your submission!</h2>
-              <p>We will get back to you soon.</p>
+              <h2>Thank you for reaching out</h2>
+              <p>I will get back to you soon.</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
