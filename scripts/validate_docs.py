@@ -4,7 +4,7 @@ ShinCore Docs-as-Code Structural & Link Validator
 
 Complements Vale prose linting by verifying:
 1. Required YAML frontmatter keys in Markdown/MDX files
-2. Relative and Docusaurus root-relative (/docs/...) internal links
+2. Relative and Docusaurus root-relative (/docs/...) internal Markdown & JSX <Link> links
 3. Heading anchor fragments (#section-id) using GitHub/Docusaurus slug rules
 """
 
@@ -17,7 +17,8 @@ from urllib.parse import unquote
 
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$", re.MULTILINE)
-LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
+MD_LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
+JSX_LINK_RE = re.compile(r"""<Link[^>]+to=["']([^"']+)["']""")
 REQUIRED_KEYS = {"title", "description"}
 
 
@@ -112,7 +113,8 @@ def validate_repo(docs_dir: Path, required_keys: Set[str]) -> List[str]:
     for path, body in file_bodies.items():
         rel_display = path.relative_to(docs_root.parent)
         stripped_body = re.sub(r"```.*?```", "", body, flags=re.DOTALL)
-        for raw_target in LINK_RE.findall(stripped_body):
+        targets = MD_LINK_RE.findall(stripped_body) + JSX_LINK_RE.findall(stripped_body)
+        for raw_target in targets:
             target = raw_target.split()[0].strip("<>")
             if target.startswith(("http://", "https://", "mailto:", "tel:")):
                 continue
