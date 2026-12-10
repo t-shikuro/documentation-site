@@ -100,6 +100,14 @@ LLMs achieve significantly higher answer accuracy when command blocks include fu
 
 ---
 
+### 3.5 Publish Machine-Readable `/llms.txt` Corpora at Build Time
+Standard HTML documentation pages wrap technical prose in navigation menus, JavaScript bundles, and styling markup that consume context tokens and degrade agentic retrieval. To support AI coding assistants and external RAG ingestion pipelines cleanly, ShinCore publishes two standardized Markdown artifacts at the site root following the `llmstxt.org` specification:
+
+* **`/llms.txt` (Curated Agent Index):** Provides a top-level `H1` project title, summary blockquote, and `H2`-grouped bullet lists pairing each page's canonical URL with its YAML frontmatter `description` for selective, on-demand retrieval.
+* **`/llms-full.txt` (Complete Plain-Text Corpus):** Concatenates all approved documentation pages into a single stripped-Markdown file—removing MDX `import` statements, JSX component tags, and HTML comments at build time via `scripts/generate-llms-txt.js` so downstream vector pipelines ingest clean prose and code blocks directly.
+
+---
+
 ## 4. Before & After: Refactoring a Section for RAG Precision
 
 ### Before (Fragmented Context & Pronoun Drift)
@@ -111,7 +119,7 @@ If it is confirmed as critical, isolate it right away using the CLI tool from St
 *Why this fails in RAG:* If retrieved alone, the LLM does not know what *"it"* refers to, what *"critical"* means (`SEV-1`), which CLI binary to run, or how to preserve SSH access.
 
 ### After (Self-Contained Semantic Chunk)
-```markdown
+````markdown
 ### Step 4: Isolate a Compromised Linux Host (`SEV-1` & `SEV-2`)
 
 For confirmed `SEV-1` or `SEV-2` incidents, isolate the compromised host from lateral network traffic using `shincore-sec` while preserving encrypted SSH access from `bastion.shincore.internal`:
@@ -119,7 +127,8 @@ For confirmed `SEV-1` or `SEV-2` incidents, isolate the compromised host from la
 ```bash
 shincore-sec isolate --host <hostname> --policy quarantine-strict --ticket <INC-ID>
 ```
-```
+````
+
 *Why this succeeds in RAG:* Every entity (`SEV-1`, `shincore-sec`, `quarantine-strict`, `bastion.shincore.internal`) is co-located inside a single `H3` chunk.
 
 ---

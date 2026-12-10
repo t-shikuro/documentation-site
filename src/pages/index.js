@@ -76,8 +76,8 @@ function PortfolioOverview() {
         <div className={styles.pageHeader}>
           <Heading as="h2">Documentation in Practice</Heading>
           <p>
-            Explore six core domains demonstrating user-intent taxonomy, SEO governance,
-            AI-assisted authoring workflows, operational runbooks, and single-source publishing.
+            Explore six core domains demonstrating user-intent taxonomy, live API sandboxes,
+            incident runbooks, AI/RAG retrieval standards, and automated Docs-as-Code pipelines.
           </p>
         </div>
 
@@ -121,8 +121,8 @@ function PortfolioOverview() {
           >
             <h3>AI Governance &amp; Security Policies</h3>
             <p>
-              AI-assisted content development, RAG retrieval, and localization-readiness standards
-              paired with NIST-aligned security policies and automated CI validation gates.
+              "Enterprise RAG chunking standards, build-time llms.txt / llms-full.txt AI corpora, and
+               NIST SP 800-53 / 800-63B security policies backed by automated CI validation gates."
             </p>
           </Link>
 

@@ -3,7 +3,7 @@ const path = require('path');
 
 const DOCS_DIR = path.join(__dirname, '..', 'docs');
 const STATIC_DIR = path.join(__dirname, '..', 'static');
-const BASE_URL = 'https://t-shikuro.github.io/documentation-site/';
+const BASE_URL = 'https://t-shikuro.github.io/documentation-site';
 
 function walkDocs(dir) {
   let results = [];
@@ -36,8 +36,9 @@ function parseDoc(filePath) {
     }
   }
 
-  // Strip MDX imports and JSX component tags for clean RAG/LLM context
+  // Strip HTML/Vale comments, MDX imports, and JSX component tags for clean RAG/LLM context
   const cleanBody = body
+    .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/^import\s+.*?;?\s*$/gm, '')
     .replace(/<\/?(Tabs|TabItem|Link|Details|summary)[^>]*>/g, '')
     .replace(/\n{3,}/g, '\n\n')

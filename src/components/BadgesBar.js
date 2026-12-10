@@ -7,6 +7,8 @@ const PILLARS = [
   'YAML & JSON Pipelines',
   'Vale Style Linting',
   'Technical Editing',
+  'API Playground',
+  'llms.txt & RAG Ready',
   'Docker & GitHub Actions',
   'Information Architecture',
 ];

@@ -78,10 +78,14 @@ const config = {
         route: '/api-explorer',
         showNavLink: false,
         configuration: {
-          // Must include baseUrl ('/documentation-site/') so GitHub Pages resolves the static asset
+          // Must include baseUrl ('/documentation-site/api/shincore-openapi.yaml') so GitHub Pages resolves the static asset
           url: '/documentation-site/api/shincore-openapi.yaml',
-          theme: 'default',
+          theme: 'kepler',
+          layout: 'modern',
           darkMode: true,
+          showSidebar: true,
+          hideModels: false,
+          defaultOpenAllTags: true,
         },
       },
     ],
@@ -117,6 +121,10 @@ const config = {
   ],
 
   themeConfig: {
+    tableOfContents: {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 4,
+    },
     colorMode: {
       defaultMode: 'dark',
       disableSwitch: false,
@@ -212,8 +220,8 @@ const config = {
           title: 'Connect',
           items: [
             { label: 'Contact Me', to: '/contact' },
-            { label: 'LinkedIn', href: 'https://linkedin.com' },
-            { label: 'GitHub Repository', href: 'https://github.com' },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ted-s-723a2b95/' },
+            { label: 'GitHub Repository', href: 'https://github.com/t-shikuro/documentation-site' },
           ],
         },
       ],

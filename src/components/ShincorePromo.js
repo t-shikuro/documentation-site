@@ -24,18 +24,18 @@ const SCENES = [
     code: '$ python3 scripts/validate_docs.py && npm run build:resume\n✓ Structural Validation Passed (0 broken links) | PDF Compiled',
   },
   {
-    kicker: 'Developer & Visual Systems',
-    headline: 'Multi-Language APIs & Mermaid Diagrams',
+    kicker: 'Interactive OpenAPI 3.1 & AI/RAG Readiness',
+    headline: 'Live API Sandbox & Machine-Readable Corpora',
     subtext:
-      'Interactive cURL, Python, and JavaScript endpoint references paired with version-controlled architecture, sequence, and incident escalation flowcharts.',
-    code: '$ curl -s https://shincore.internal | jq \'.status\'\n→ "200 OK (TLS 1.3 | OAuth 2.0 Bearer Verified)"',
+      'Test live REST endpoints in the browser via our OpenAPI 3.1 API Playground, or ingest stripped-Markdown /llms.txt and /llms-full.txt corpora built automatically for AI coding agents.',
+    code: '$ node scripts/generate-llms-txt.js\n✓ Generated static/llms.txt & static/llms-full.txt (29 documents)',
   },
   {
     kicker: 'Explore the Portfolio',
     headline: 'Built for Clarity at Enterprise Scale',
     subtext:
-      'Browse the six documentation domains below to inspect operational runbooks, REST API references, governance policies, and content strategy briefs.',
-    code: '→ Ready: Select any documentation domain below to inspect samples.',
+      'Browse the six documentation domains below—or launch the API Playground—to inspect operational runbooks, OpenAPI specs, AI/RAG governance, and content strategy briefs.',
+    code: '→ Ready: Select any domain below or open /api-explorer to test live requests.',
   },
 ];
 

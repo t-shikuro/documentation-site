@@ -1,12 +1,17 @@
 openapi: 3.1.0
 info:
   title: ShinCore Threat Telemetry & Quarantine API
-  version: 1.8.0
+  version: 1.9.0
   summary: Programmatic SIEM alert queries, automated host quarantine, and token revocation endpoints.
   description: |
-    The ShinCore Security Operations API (v1) enables security engineers and automated SOAR
-    playbooks to query active SIEM alerts, isolate compromised hosts from production networks,
+    The **ShinCore Security Operations API (`v1`)** enables security engineers and automated SOAR
+    playbooks to query active SIEM detections, isolate compromised hosts from production segments,
     and revoke exposed service tokens programmatically.
+
+    ### Getting Started
+    * **Interactive Sandbox:** Select **Interactive Portfolio Sandbox** in the server dropdown and click **Test Request** on any endpoint to execute live mock calls without local setup.
+    * **Step-by-Step Walkthrough:** Follow the [API Quickstart Guide](/documentation-site/docs/how-to-guides/quickstart-threat-telemetry-api) for end-to-end `cURL` examples and error recovery steps.
+    * **Rate Limits:** Read endpoints (`GET`) allow **120 requests/minute**; mutation endpoints (`POST`) allow **30 requests/minute**. Exceeding either tier returns `429 Too Many Requests` with a `Retry-After` header.
   contact:
     name: ShinCore Documentation Architecture
     url: https://t-shikuro.github.io/documentation-site/
@@ -25,11 +30,11 @@ security:
 
 tags:
   - name: Security Alerts
-    description: Query active security detections ingested by the ShinCore SIEM correlation engine.
+    description: Query and filter active security detections ingested by the ShinCore SIEM correlation engine.
   - name: Host Containment
-    description: Execute software-defined network isolation policies on managed hosts.
+    description: Execute software-defined network isolation policies on compromised production hosts.
   - name: Token Management
-    description: Revoke compromised API tokens and active sessions across edge gateways.
+    description: Immediately invalidate compromised API tokens and active sessions across edge gateways.
 
 paths:
   /alerts:
@@ -37,20 +42,31 @@ paths:
       tags:
         - Security Alerts
       summary: List active security alerts
-      description: Returns a paginated list of security alerts filtered by severity level or triage status.
+      description: |
+        Returns a cursor-paginated collection of security detections ingested by the **ShinCore SIEM** correlation engine, ordered newest first.
+
+        **Recommended triage workflow:**
+        1. Poll this endpoint with `status=open` and `severity=SEV-1` to surface active critical detections.
+        2. Cross-reference the returned `host_id` and `rule_name` against the [Security Incident Triage Runbook](/documentation-site/docs/operational-workflows/incident-triage-escalation-runbook).
+        3. Call `POST /hosts/{host_id}/quarantine` to contain confirmed malicious endpoints while preserving forensic SSH access.
+
+        > **Sandbox Tip:** Enter any placeholder Bearer token (such as `shincore_demo_token`) and select **Test Request** to inspect a live `200 OK` JSON response.
       operationId: listSecurityAlerts
       parameters:
         - name: severity
           in: query
           required: false
-          description: Filter by alert severity (`SEV-1`, `SEV-2`, `SEV-3`, `SEV-4`).
+          description: |
+            Filter detections by operational severity tier (`SEV-1` critical through `SEV-4` informational).
+            Omit this parameter to return alerts across all severity levels.
           schema:
             type: string
             enum: [SEV-1, SEV-2, SEV-3, SEV-4]
         - name: status
           in: query
           required: false
-          description: Filter by triage state (`open`, `investigating`, `resolved`).
+          description: Filter alerts by current SOC triage state (`open`, `investigating`, or `resolved`).
+            Defaults to `open` so automated playbooks only process unacknowledged detections.
           schema:
             type: string
             enum: [open, investigating, resolved]
@@ -58,7 +74,9 @@ paths:
         - name: limit
           in: query
           required: false
-          description: Maximum records per page (`1` to `100`).
+          description: |
+            Maximum number of alert objects returned per page (`1` to `100`).
+            When more records exist, use the returned `next_cursor` token in subsequent requests.
           schema:
             type: integer
             minimum: 1
@@ -95,15 +113,23 @@ paths:
         - Host Containment
       summary: Quarantine a compromised host
       description: |
-        Applies an immediate software-defined network policy that blocks all east-west and
-        outbound traffic on the target host except encrypted forensic SSH access from
-        `bastion.shincore.internal`.
+        Applies an immediate software-defined network isolation policy to a managed Linux or Windows host, blocking lateral east-west and outbound C2 traffic.
+
+        **Operational safeguards:**
+        * **Forensic Access Preserved:** When `preserve_bastion_ssh` is `true` (default), TCP port `22` remains reachable exclusively from `bastion.shincore.internal` so responders can collect memory and disk artifacts.
+        * **Idempotent Enforcement:** Re-issuing a quarantine request for an already isolated host returns `202 Accepted` with the existing `quarantine_id`.
+        * **Audit Logging:** Every call writes an immutable entry to `#sec-maintenance-log` linked to your `incident_id`.
+
+        > **Authorization Note:** Requires a service token scoped to `hosts:isolate`. Read-only SIEM tokens (`alerts:read`) return `403 Forbidden`.
       operationId: quarantineHost
       parameters:
         - name: host_id
           in: path
           required: true
-          description: Unique host identifier or internal FQDN (for example, `tel-gw-01.shincore.internal`).
+          description: |
+            Unique host identifier or internal FQDN registered in ShinCore asset inventory
+            (for example, `tel-gw-01.shincore.internal`).
+          example: tel-gw-01.shincore.internal
           schema:
             type: string
             pattern: "^[a-zA-Z0-9.-]+$"
@@ -147,7 +173,15 @@ paths:
       tags:
         - Token Management
       summary: Revoke an active API token
-      description: Immediately invalidates a compromised API token or user session across all edge gateways.
+      description: |
+        Immediately invalidates a compromised API token or active service session across all ShinCore edge gateways and telemetry collectors.
+
+        **When to use this endpoint:**
+        1. Automated secret-scanning alerts detect a `tok_live_*` credential in a Git commit or CI build log.
+        2. An engineer or automated service account undergoes offboarding or privilege rotation.
+        3. Post-incident remediation requires invalidating tokens issued prior to host containment.
+
+        > **Propagation SLA:** Token revocation propagates globally across all edge gateways within **5 seconds**.
       operationId: revokeApiToken
       requestBody:
         required: true
@@ -174,7 +208,7 @@ components:
       bearerFormat: JWT
       description: Scoped OAuth 2.0 Bearer token retrieved from `vault.shincore.internal` (24-hour TTL).
 
-  schemas:
+    schemas:
     SecurityAlert:
       type: object
       required:
@@ -187,25 +221,28 @@ components:
       properties:
         alert_id:
           type: string
-          description: Unique SIEM alert identifier.
+          description: Unique SIEM alert identifier (`ALT-YYYY-XXXX`).
         severity:
           type: string
           enum: [SEV-1, SEV-2, SEV-3, SEV-4]
+          description: Operational severity classification (`SEV-1` critical through `SEV-4` informational).
         status:
           type: string
           enum: [open, investigating, resolved]
+          description: Current SOC incident triage state.
         rule_name:
           type: string
-          description: Correlation rule that generated the alert.
+          description: Correlation rule that triggered the detection.
         host_id:
           type: string
           description: Target host identifier or internal FQDN.
         source_ip:
           type: ["string", "null"]
-          description: Associated source IP address.
+          description: Associated source IPv4/IPv6 address, or `null` for local host events.
         detected_at:
           type: string
           format: date-time
+          description: UTC timestamp (`ISO 8601`) when the alert was ingested.
 
     AlertListResponse:
       type: object
@@ -216,10 +253,13 @@ components:
       properties:
         count:
           type: integer
+          description: Number of alert records returned in the current response page.
         next_cursor:
           type: ["string", "null"]
+          description: Opaque pagination cursor for fetching the next page, or `null` when no more records exist.
         alerts:
           type: array
+          description: Ordered list of matching security alert objects.
           items:
             $ref: "#/components/schemas/SecurityAlert"
 
@@ -241,7 +281,7 @@ components:
         preserve_bastion_ssh:
           type: boolean
           default: true
-          description: Keeps port `22` open exclusively to the security jump-host allowlist.
+          description: Keeps TCP port `22` open exclusively to `bastion.shincore.internal` for forensic triage.
 
     QuarantineResponse:
       type: object
@@ -255,18 +295,24 @@ components:
       properties:
         quarantine_id:
           type: string
+          description: Unique containment policy enforcement identifier (`QRN-XXXXX`).
         host_id:
           type: string
+          description: Internal FQDN of the isolated endpoint.
         status:
           type: string
           enum: [isolated, isolating, failed]
+          description: Real-time network isolation state on the target host.
         incident_id:
           type: string
+          description: Linked incident ticket ID (`INC-YYYY-XXXX`).
         bastion_ssh_allowed:
           type: boolean
+          description: Indicates whether forensic SSH access from `bastion.shincore.internal` remains permitted.
         enforced_at:
           type: string
           format: date-time
+          description: UTC timestamp (`ISO 8601`) when isolation rules took effect.
 
     TokenRevokeRequest:
       type: object
@@ -276,8 +322,10 @@ components:
       properties:
         token_id:
           type: string
+          description: Unique identifier of the active API token (`tok_live_*`) to invalidate.
         reason:
           type: string
+          description: Audit reason for token revocation (for example, suspected log exposure or offboarding).
 
     ErrorResponse:
       type: object
@@ -288,10 +336,13 @@ components:
       properties:
         error_code:
           type: string
+          description: Machine-readable error identifier for automated retry or alerting logic.
         message:
           type: string
+          description: Human-readable explanation of the failure and remediation guidance.
         request_id:
           type: string
+          description: Unique trace ID (`req_*`) for correlating gateway logs.
 
   responses:
     BadRequestError:
@@ -315,7 +366,7 @@ components:
             message: "Bearer token exceeded its 24-hour TTL or was revoked."
             request_id: "req_01JEG8X99Z"
     ForbiddenError:
-      description: Token lacks required OAuth scope (alerts:read, hosts:isolate, or iam:revoke).
+      description: Token lacks required OAuth scope (`alerts:read`, `hosts:isolate`, or `iam:revoke`).
       content:
         application/json:
           schema:
@@ -335,7 +386,7 @@ components:
             message: "No managed endpoint found matching 'tel-gw-99.shincore.internal'."
             request_id: "req_01JEG8XA4B"
     RateLimitError:
-      description: Client exceeded endpoint rate limit (120/min GET or 30/min POST).
+      description: Client exceeded endpoint rate limit (`120/min` GET or `30/min` POST).
       content:
         application/json:
           schema:

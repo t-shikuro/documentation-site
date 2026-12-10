@@ -1,12 +1,12 @@
 # ShinCore Technologies — Complete Documentation Corpus
 
-> Source Index: https://t-shikuro.github.io/documentation-site//llms.txt
+> Source Index: https://t-shikuro.github.io/documentation-site/llms.txt
 
 ---
 
 # Case Study: Refactoring Dense Engineering Notes into Task-Oriented Docs
 
-Source: https://t-shikuro.github.io/documentation-site//docs/how-to-guides/editorial-refactoring-case-study
+Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/editorial-refactoring-case-study
 
 > Before-and-after technical editing case study demonstrating information architecture, active voice, controlled vocabulary, and cognitive-load reduction.
 
@@ -36,13 +36,13 @@ Before rewriting the draft, the technical writer evaluates the source text acros
 
 Below is the original unedited note submitted by an infrastructure engineer following a certificate rotation update:
 
-<!-- vale off -->
+
 
 > **Subject:** FW: Updating the internal telemetry gateway certs before Friday
 >
 > Hey team, so when the TLS certs on the telemetry gateways (`tel-gw-01` and `tel-gw-02`) are about to expire, a manual rotation has to be performed by whoever is on call because auto-renewal isn't enabled on the legacy DMZ boxes yet. First make sure your SSH key is added to the bastion whitelist and you have logged in using 2FA. Don't restart the nginx service until the new `.pem` bundle has been copied over to `/etc/ssl/shincore/` and validated, otherwise active agent connections will be dropped immediately and trigger a SEV-2 alert! After copying the files from Vault (`vault kv get -field=bundle secret/tel-gw/prod > /etc/ssl/shincore/bundle.pem`), the config syntax should be tested with `nginx -t` and then `systemctl reload nginx` is executed so zero downtime occurs. Finally, click on the Grafana TLS dashboard or run openssl to verify the new expiration date and that old SSL 1.1 connections are still blocked.
 
-<!-- vale on -->
+
 
 ---
 
@@ -100,7 +100,7 @@ Here is the refactored procedure published to the **ShinCore Operational Workflo
 
 # Generating Automated Release Notes from YAML in Docusaurus
 
-Source: https://t-shikuro.github.io/documentation-site//docs/how-to-guides/generating-yaml-release-notes
+Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/generating-yaml-release-notes
 
 > Learn how to store release notes as structured YAML data and render them automatically in a containerized Docusaurus site.
 
@@ -283,7 +283,7 @@ docker compose up -d --build
 
 # Getting Started: Running the ShinCore Docs-as-Code Architecture Locally
 
-Source: https://t-shikuro.github.io/documentation-site//docs/how-to-guides/getting-started-docs-as-code-docker
+Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/getting-started-docs-as-code-docker
 
 > Step-by-step contributor onboarding tutorial for cloning, running, and validating the ShinCore Technologies Docusaurus portal locally using Docker Compose.
 
@@ -380,14 +380,14 @@ ShinCore decouples recurring release notes from React layout code so writers can
 ## Step 4: Review Automated Quality Gates
 
 Every pull request and push to `main` runs three automated checks in `.github/workflows/deploy.yml` before publishing to GitHub Pages:
-<!-- vale off -->
+
 1. **Prose & Controlled Vocabulary Linting (`Vale`):** Scans all files in `docs/` against `.vale/styles/ShinCore/ControlledVocabulary.yml` (blocking deprecated terms such as `whitelist` or `2FA`) and `AvoidPassiveVoice.yml` (highlighting passive phrasing).
-<!-- vale on -->
+
 2. **Metadata & Internal Link Validation (`scripts/validate_docs.py`):** Runs a zero-dependency Python CLI check verifying required YAML frontmatter (`title`, `description`), relative links, `/docs/` routes, JSX `` targets, and `#heading` anchor slugs.
 3. **Production Build & Single-Source Artifacts (`npm run build`):** Regenerates reading-time badges, compiles `src/data/resume.md` into `static/resume/Ted_Shin_Resume.pdf`, and builds all MDX components and Mermaid diagrams (`onBrokenLinks: 'throw'`).
 
 :::tip Skip Intentional Anti-Pattern Examples in Vale
-When documenting prohibited terms inside style guides or before-and-after editing case studies, wrap those lines in `<!-- vale off -->` and `<!-- vale on -->` HTML comments so Vale ignores intentional examples while linting the rest of the file.
+When documenting prohibited terms inside style guides or before-and-after editing case studies, wrap those lines in `` and `` HTML comments so Vale ignores intentional examples while linting the rest of the file.
 :::
 
 ---
@@ -412,7 +412,7 @@ docker compose down
 
 # How-To Guides
 
-Source: https://t-shikuro.github.io/documentation-site//docs/how-to-guides
+Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides
 
 > Step-by-step, task-oriented walkthroughs designed to help users configure tools, execute technical workflows, and troubleshoot common issues with confidence.
 
@@ -474,7 +474,7 @@ Step-by-step, task-oriented walkthroughs designed to help users configure tools,
 
 # Quickstart: Query Alerts & Quarantine Hosts via API
 
-Source: https://t-shikuro.github.io/documentation-site//docs/how-to-guides/quickstart-threat-telemetry-api
+Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/quickstart-threat-telemetry-api
 
 > Authenticate with OAuth 2.0, query active SIEM alerts, and isolate compromised hosts in under five minutes.
 
@@ -607,7 +607,7 @@ curl -Iv --tlsv1.3 "\${SHINCORE_API_URL}/alerts?limit=1" \
 
 # Running Authorized Network Discovery Scans with Nmap
 
-Source: https://t-shikuro.github.io/documentation-site//docs/how-to-guides/running-nmap-network-discovery
+Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/running-nmap-network-discovery
 
 > Step-by-step guide for executing authorized host discovery, service enumeration, and TLS cipher audits with Nmap in ShinCore Technologies.
 
@@ -730,7 +730,7 @@ rm -f live_hosts.gnmap targets.txt shincore_service_audit.*
 
 # Welcome to ShinCore
 
-Source: https://t-shikuro.github.io/documentation-site//docs/
+Source: https://t-shikuro.github.io/documentation-site/docs/
 
 > Introduction to the ShinCore Technologies technical writing and information architecture portfolio.
 
@@ -800,7 +800,7 @@ All documentation on this site is built using a **Docs-as-Code** workflow to sho
 
 # Workflow Basics
 
-Source: https://t-shikuro.github.io/documentation-site//docs/operational-workflows/asana-workflows/basics
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows/basics
 
 > Core Asana workflow concepts, automation building blocks, and fixed-deadline project characteristics.
 
@@ -861,7 +861,7 @@ Fixed-deadline projects follow a linear schedule tied to a non-negotiable launch
 
 # A Simple Example of a Workflow
 
-Source: https://t-shikuro.github.io/documentation-site//docs/operational-workflows/asana-workflows/example_wfl
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows/example_wfl
 
 > End-to-end example of an automated Asana content production and approval workflow driven by custom Status field rules.
 
@@ -988,7 +988,7 @@ The workflow begins when a PM scopes a new deliverable.
 
 # Asana Workflows
 
-Source: https://t-shikuro.github.io/documentation-site//docs/operational-workflows/asana-workflows
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows
 
 > End-user SaaS guides for designing, automating, and scaling fixed-deadline project workflows in Asana—demonstrating task-oriented UI documentation, structured visual cues, and cross-functional process mapping.
 
@@ -1041,7 +1041,7 @@ End-user SaaS guides for designing, automating, and scaling fixed-deadline proje
 
 # Map Out a Workflow in 5 Simple Steps
 
-Source: https://t-shikuro.github.io/documentation-site//docs/operational-workflows/asana-workflows/map_your_wfl
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows/map_your_wfl
 
 > Step-by-step procedural guide for creating an Asana project, defining workflow sections, configuring custom fields, and documenting stage handoffs.
 
@@ -1119,7 +1119,7 @@ Custom fields act as structured triggers for Asana automation rules.
 
 # Quick Start Guide: Creating Rules in Asana
 
-Source: https://t-shikuro.github.io/documentation-site//docs/operational-workflows/asana-workflows/quickstart_rules
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows/quickstart_rules
 
 > Step-by-step quick-start guide for building custom Trigger-Condition-Action automation rules in Asana projects.
 
@@ -1180,7 +1180,7 @@ Name rules using a consistent **`[Stage] → [Outcome]`** pattern (for example, 
 
 # Autonomous Edge Sensor Deployment & Safety Runbook
 
-Source: https://t-shikuro.github.io/documentation-site//docs/operational-workflows/autonomous-sensor-deployment-guide
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/autonomous-sensor-deployment-guide
 
 > Field deployment, safety verification, edge compute provisioning, and telemetry validation runbook for ShinCore autonomous perimeter sensor nodes.
 
@@ -1325,7 +1325,7 @@ Confirm the node transmits encrypted detections to the central **ShinCore Threat
 
 # Security Incident Triage & Escalation Runbook
 
-Source: https://t-shikuro.github.io/documentation-site//docs/operational-workflows/incident-triage-escalation-runbook
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/incident-triage-escalation-runbook
 
 > Standard operating procedure for initial alert validation, severity classification, containment, and escalation within ShinCore Technologies.
 
@@ -1464,7 +1464,7 @@ Once the incident is resolved and normal operations are restored:
 
 # Operational Workflows
 
-Source: https://t-shikuro.github.io/documentation-site//docs/operational-workflows
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows
 
 > Standard operating procedures (SOPs), incident runbooks, and repeatable handoff checklists designed for operational consistency across ShinCore Technologies.
 
@@ -1508,7 +1508,7 @@ Standard operating procedures (SOPs), incident runbooks, and repeatable handoff 
 
 # Docs-as-Code CLI Automation Reference
 
-Source: https://t-shikuro.github.io/documentation-site//docs/reference/docs-as-code-cli-reference
+Source: https://t-shikuro.github.io/documentation-site/docs/reference/docs-as-code-cli-reference
 
 > Command syntax, CLI flags, exit codes, and CI/CD usage examples for ShinCore's doc_migrator.py and validate_docs.py automation utilities.
 
@@ -1625,7 +1625,7 @@ python3 scripts/validate_docs.py \
 
 # Glossary
 
-Source: https://t-shikuro.github.io/documentation-site//docs/reference/glossary
+Source: https://t-shikuro.github.io/documentation-site/docs/reference/glossary
 
 > Searchable definitions for technical writing, information architecture, and security operations.
 
@@ -1635,7 +1635,7 @@ Source: https://t-shikuro.github.io/documentation-site//docs/reference/glossary
 
 # Reference & Standards
 
-Source: https://t-shikuro.github.io/documentation-site//docs/reference
+Source: https://t-shikuro.github.io/documentation-site/docs/reference
 
 > Developer API references, CLI quick references, searchable enterprise glossary, and controlled vocabulary standards for ShinCore Technologies.
 
@@ -1697,7 +1697,7 @@ Developer API references, CLI quick references, searchable enterprise glossary, 
 
 # Nmap Command & Flag Quick Reference
 
-Source: https://t-shikuro.github.io/documentation-site//docs/reference/nmap-cli-reference
+Source: https://t-shikuro.github.io/documentation-site/docs/reference/nmap-cli-reference
 
 > Fast-lookup reference for Nmap host discovery, port scanning, service enumeration, NSE scripts, timing templates, and output flags used in ShinCore Technologies.
 
@@ -1815,7 +1815,7 @@ For procedural instructions, authorization rules, and evidence handling, see [Ru
 
 # ShinCore Threat Telemetry & Quarantine REST API Reference
 
-Source: https://t-shikuro.github.io/documentation-site//docs/reference/shincore-rest-api-reference
+Source: https://t-shikuro.github.io/documentation-site/docs/reference/shincore-rest-api-reference
 
 > Developer reference for the ShinCore Security Operations REST API, including authentication, alert queries, automated host quarantine, and token revocation endpoints.
 
@@ -2225,7 +2225,7 @@ All errors return a standard JSON problem payload alongside an HTTP status code.
 
 # ShinCore Documentation Style Guide & Controlled Vocabulary
 
-Source: https://t-shikuro.github.io/documentation-site//docs/reference/style-guide
+Source: https://t-shikuro.github.io/documentation-site/docs/reference/style-guide
 
 > Editorial standards, formatting conventions, voice guidelines, and approved terminology for ShinCore Technologies documentation.
 
@@ -2279,7 +2279,7 @@ Use Docusaurus admonitions (`:::`) sparingly to prevent alert fatigue. Never sta
 
 Use the approved term on the left across all ShinCore guides, runbooks, and UI copy to maintain terminology consistency and improve search accuracy.
 
-<!-- vale off -->
+
 
 | Approved Term | Avoid | Usage Rule |
 | :--- | :--- | :--- |
@@ -2293,7 +2293,7 @@ Use the approved term on the left across all ShinCore guides, runbooks, and UI c
 | **Transport Layer Security (TLS)** | SSL | Always refer to **TLS** (specifically TLS 1.2 or TLS 1.3), even when legacy tools name flags `ssl`. |
 
 ---
-<!-- vale on -->
+
 
 ## 5. Heading & File Naming Conventions
 
@@ -2306,7 +2306,7 @@ Use the approved term on the left across all ShinCore guides, runbooks, and UI c
 
 # Enterprise Access Control Policy
 
-Source: https://t-shikuro.github.io/documentation-site//docs/security-governance/access-control-policy
+Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/access-control-policy
 
 > Enterprise access control policy aligned with NIST SP 800-53 Rev. 5 (AC-1 through AC-17) governing identity lifecycle, least privilege, and privileged access for ShinCore Technologies.
 
@@ -2418,7 +2418,7 @@ This policy applies to:
 
 # Enterprise Configuration Management Policy
 
-Source: https://t-shikuro.github.io/documentation-site//docs/security-governance/configuration-management-policy
+Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/configuration-management-policy
 
 > Enterprise configuration management policy aligned with NIST SP 800-53 Rev. 5 (CM-1 through CM-11) governing secure baselines, change control, configuration drift, and software inventories for ShinCore Technologies.
 
@@ -2525,7 +2525,7 @@ This policy applies to:
 
 # Documentation Content Strategy & Success Metrics
 
-Source: https://t-shikuro.github.io/documentation-site//docs/security-governance/content-strategy-and-metrics
+Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/content-strategy-and-metrics
 
 > Strategic framework for documentation taxonomy, SEO discoverability, AI-assisted authoring, governance workflows, and usability metrics across ShinCore Technologies.
 
@@ -2632,7 +2632,7 @@ flowchart LR
 
 # Enterprise Password & Cryptographic Key Management Policy
 
-Source: https://t-shikuro.github.io/documentation-site//docs/security-governance/enterprise-password-key-management-policy
+Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/enterprise-password-key-management-policy
 
 > Mandatory authentication, password complexity, multi-factor authentication (MFA), and cryptographic key lifecycle standards for ShinCore Technologies.
 
@@ -2735,7 +2735,7 @@ All encryption keys and digital certificates generated for ShinCore systems must
 
 # Enterprise Incident Response Policy
 
-Source: https://t-shikuro.github.io/documentation-site//docs/security-governance/incident-response-policy
+Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/incident-response-policy
 
 > Enterprise incident response policy aligned with NIST SP 800-53 Rev. 5 (IR-1 through IR-8) and NIST SP 800-61 Rev. 3 governing security event triage, severity classification, containment, reporting, and post-incident reviews for ShinCore Technologies.
 
@@ -2851,7 +2851,7 @@ The CSIRT executes incident response using a structured five-phase lifecycle:
 
 # Security & Governance
 
-Source: https://t-shikuro.github.io/documentation-site//docs/security-governance
+Source: https://t-shikuro.github.io/documentation-site/docs/security-governance
 
 > NIST-aligned enterprise security policies, systems risk assessments, AI/RAG retrieval standards, and documentation content strategy frameworks.
 
@@ -2924,7 +2924,7 @@ NIST-aligned enterprise security policies, systems risk assessments, AI/RAG retr
 
 # Structuring Technical Documentation for Enterprise RAG & AI Retrieval
 
-Source: https://t-shikuro.github.io/documentation-site//docs/security-governance/structuring-docs-for-rag-ai-retrieval
+Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/structuring-docs-for-rag-ai-retrieval
 
 > Engineering and editorial standards for structuring Markdown, YAML frontmatter, and semantic chunk boundaries to improve Retrieval-Augmented Generation (RAG) accuracy across ShinCore Technologies.
 
@@ -3022,6 +3022,14 @@ LLMs achieve significantly higher answer accuracy when command blocks include fu
 
 ---
 
+### 3.5 Publish Machine-Readable `/llms.txt` Corpora at Build Time
+Standard HTML documentation pages wrap technical prose in navigation menus, JavaScript bundles, and styling markup that consume context tokens and degrade agentic retrieval. To support AI coding assistants and external RAG ingestion pipelines cleanly, ShinCore publishes two standardized Markdown artifacts at the site root following the `llmstxt.org` specification:
+
+* **`/llms.txt` (Curated Agent Index):** Provides a top-level `H1` project title, summary blockquote, and `H2`-grouped bullet lists pairing each page's canonical URL with its YAML frontmatter `description` for selective, on-demand retrieval.
+* **`/llms-full.txt` (Complete Plain-Text Corpus):** Concatenates all approved documentation pages into a single stripped-Markdown file—removing MDX `import` statements, JSX component tags, and HTML comments at build time via `scripts/generate-llms-txt.js` so downstream vector pipelines ingest clean prose and code blocks directly.
+
+---
+
 ## 4. Before & After: Refactoring a Section for RAG Precision
 
 ### Before (Fragmented Context & Pronoun Drift)
@@ -3033,7 +3041,7 @@ If it is confirmed as critical, isolate it right away using the CLI tool from St
 *Why this fails in RAG:* If retrieved alone, the LLM does not know what *"it"* refers to, what *"critical"* means (`SEV-1`), which CLI binary to run, or how to preserve SSH access.
 
 ### After (Self-Contained Semantic Chunk)
-```markdown
+````markdown
 ### Step 4: Isolate a Compromised Linux Host (`SEV-1` & `SEV-2`)
 
 For confirmed `SEV-1` or `SEV-2` incidents, isolate the compromised host from lateral network traffic using `shincore-sec` while preserving encrypted SSH access from `bastion.shincore.internal`:
@@ -3041,7 +3049,8 @@ For confirmed `SEV-1` or `SEV-2` incidents, isolate the compromised host from la
 ```bash
 shincore-sec isolate --host <hostname> --policy quarantine-strict --ticket <INC-ID>
 ```
-```
+````
+
 *Why this succeeds in RAG:* Every entity (`SEV-1`, `shincore-sec`, `quarantine-strict`, `bastion.shincore.internal`) is co-located inside a single `H3` chunk.
 
 ---
@@ -3057,7 +3066,7 @@ ShinCore validates AI-readiness continuously using two automated feedback loops:
 
 # Systems Security Assessment Report — Core Identity & Telemetry Cluster
 
-Source: https://t-shikuro.github.io/documentation-site//docs/security-governance/systems-security-assessment-report
+Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/systems-security-assessment-report
 
 > Technical security assessment, risk findings, and prioritized remediation roadmap for the ShinCore Technologies Core Identity & Telemetry Cluster.
 

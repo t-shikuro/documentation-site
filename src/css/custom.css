@@ -96,6 +96,28 @@
   --portfolio-radius-pill: 999px;
   --portfolio-radius-circle: 50%;
 
+  /* Enhance Scalar API Reference contrast and HTTP method pills */
+.scalar-api-reference {
+  --scalar-background-1: #0d1117;
+  --scalar-background-2: #161b22;
+  --scalar-background-3: #1f242c;
+  --scalar-border-color: rgba(255, 255, 255, 0.08);
+}
+
+.scalar-api-reference .sidebar-group-item__method {
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.7rem;
+}
+
+.scalar-api-reference .sidebar-group-item__method {
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.7rem;
+}
+
   /* === Shadows === */
   --portfolio-shadow-btn: 0 6px 16px rgba(0, 0, 0, 0.18);
   --portfolio-shadow-btn-hover: 0 8px 18px rgba(0, 0, 0, 0.18);
@@ -805,6 +827,62 @@ div[class*='expandButton'] {
     color 0.15s ease !important;
 }
 
+/* ==========================================================================
+   Clean Continuous TOC Rail + Active Teal Bar (Stripe / Cloudflare Style)
+   ========================================================================== */
+.table-of-contents.table-of-contents__left-border {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  padding-left: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.table-of-contents.table-of-contents__left-border li {
+  margin: 0;
+}
+
+.table-of-contents.table-of-contents__left-border .table-of-contents__link {
+  display: block;
+  padding: 0.32rem 0 0.32rem 1rem;
+  margin-left: -1.5px;
+  border-left: 2px solid transparent;
+  color: var(--ifm-color-emphasis-600);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Clean indentation for nested H3 items */
+.table-of-contents.table-of-contents__left-border ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+.table-of-contents.table-of-contents__left-border ul .table-of-contents__link {
+  padding-left: 1.85rem;
+  font-size: 0.79rem;
+}
+
+/* Hover & Active Indicator */
+.table-of-contents.table-of-contents__left-border .table-of-contents__link:hover {
+  color: #f8fafc;
+  text-decoration: none;
+}
+
+.table-of-contents.table-of-contents__left-border .table-of-contents__link--active {
+  color: #f8fafc;
+  font-weight: 600;
+  border-left-color: #2dd4bf;
+}
+
+html[data-theme='light'] .table-of-contents.table-of-contents__left-border {
+  border-left-color: rgba(31, 35, 40, 0.14);
+}
+
+html[data-theme='light'] .table-of-contents.table-of-contents__left-border .table-of-contents__link--active {
+  color: #0f172a;
+  border-left-color: #0d9488;
+}
+
 /* Hover states */
 button[class*='collapseSidebarButton']:hover,
 div[class*='expandButton']:hover {
@@ -1023,6 +1101,12 @@ html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .flowc
 html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .messageLine0,
 html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .messageLine1 {
   stroke: #25a7c1 !important;
+}
+
+/* Remove solid black JPEG bounding box on navbar logo in dark mode */
+html[data-theme='dark'] .navbar__logo img {
+  mix-blend-mode: lighten;
+  border-radius: 6px;
 }
 
 /* Navbar GitHub & LinkedIn SVG Icons */
