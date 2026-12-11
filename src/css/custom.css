@@ -1151,3 +1151,35 @@ html[data-theme='dark'] .navbar__logo img {
   display: inline-flex;
   align-items: center;
 }
+
+/* ==========================================================================
+   Secondary Accent Preview: Electric Indigo CTAs + Warm Amber Metadata Tags
+   ========================================================================== */
+:root {
+  --shincore-accent-cta: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+  --shincore-accent-cta-hover: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  --shincore-accent-amber: #fbbf24;
+}
+
+/* 1. Primary Action Buttons (Hero CTA, Resume Download, Journey Stepper Next) */
+html[data-theme='dark'] a[class*='primaryButton'],
+html[data-theme='dark'] a[class*='downloadBtn'],
+html[data-theme='dark'] nav[aria-label='Guided onboarding progress'] a[style*='linear-gradient'] {
+  background: var(--shincore-accent-cta) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+}
+
+html[data-theme='dark'] a[class*='primaryButton']:hover,
+html[data-theme='dark'] a[class*='downloadBtn']:hover {
+  background: var(--shincore-accent-cta-hover) !important;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+/* 2. Warm Amber Pop on Category Card Tags & Step Badges */
+html[data-theme='dark'] .docs-card span[class*='tag'],
+html[data-theme='dark'] span[class*='stepNumber'] {
+  color: var(--shincore-accent-amber) !important;
+  background: rgba(245, 158, 11, 0.12) !important;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+}

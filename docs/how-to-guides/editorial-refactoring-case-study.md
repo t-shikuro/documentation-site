@@ -4,8 +4,11 @@ title: "Case Study: Refactoring Dense Engineering Notes into Task-Oriented Docs"
 sidebar_label: Content Refactoring Case Study
 sidebar_position: 3
 description: Before-and-after technical editing case study demonstrating information architecture, active voice, controlled vocabulary, and cognitive-load reduction.
+doc_type: how-to-guide
+system_scope: platform-engineering
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Case Study: Refactoring Dense Engineering Notes into Task-Oriented Docs
 
 Senior and Staff Technical Writers frequently inherit raw engineering notes, wiki dumps, or incident postmortems written quickly during system rollouts. While technically accurate, unedited drafts often bury critical safety warnings, rely on passive voice, and mix conceptual background with executable steps.
@@ -23,7 +26,9 @@ Before rewriting the draft, the technical writer evaluates the source text acros
 | **Structure & Chunking** | Single 180-word wall of text combining background, prerequisites, commands, and rollback steps. | Separate into scannable sections: **Prerequisites**, numbered **Procedure**, and **Verification**. |
 | **Voice & Clarity** | Heavy passive voice (*"should be verified"*, *"is executed by"*), obscuring who performs each action. | Rewrite every step in direct, imperative **active voice** (*"Run"*, *"Verify"*, *"Confirm"*). |
 | **Safety & Risk Visibility** | Critical production impact warning is buried at the end of a long paragraph. | Surface high-risk consequences at the top using a Docusaurus `:::warning` admonition. |
+<!-- vale off -->
 | **Controlled Vocabulary** | Uses non-standard terms (*"whitelist"*, *"2FA"*, *"SSL"*, *"click on"*). | Enforce ShinCore Controlled Vocabulary (**allowlist**, **MFA**, **TLS 1.3**, **select**). |
+<!-- vale on -->
 | **Command Formatting** | Inline commands mixed into prose without copyable code blocks or expected output. | Isolate commands in fenced `bash` blocks with annotated flags and verification checks. |
 
 ---

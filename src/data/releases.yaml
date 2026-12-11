@@ -1,3 +1,15 @@
+- version: "2.0.0"
+  date: "2026-12-18"
+  added:
+    - "Published four new non-security platform guides: Modeler Onboarding Manual, Cloud-Native Modeling & Simulation Workloads, Kubernetes Microservice Onboarding, and a 3-part JupyterHub AI Workspaces suite (User Quickstart & FAQ, Admin Provisioning Runbook, and Troubleshooting Workspaces)."
+    - "Launched interactive Role-Based Onboarding Journeys on the landing page (`OnboardingJourneys.js`) covering Modeling & Simulation, Kubernetes Microservices, AI & Data Science, and SecOps & Compliance, paired with a persistent top/bottom `JourneyStepper` progress bar across guide pages."
+    - "Added an `AI / RAG Ready` quick-action toolbar (`src/theme/DocItem/Content/index.js`) to every documentation page for one-click AI prompt copying and direct access to `/llms.txt` and `/llms-full.txt`."
+  changed:
+    - "Standardized 9-field RAG and freshness metadata (`doc_type`, `system_scope`, `status`, `last_reviewed`) across all 29 content documents and enforced the schema in `scripts/validate_docs.py`."
+    - "Refined dark-mode visual hierarchy with a continuous right-pane Table of Contents scroll-spy rail, electric indigo primary CTAs, and warm amber step badges."
+  fixed:
+    - "Excluded local development hosts (`localhost` / `127.0.0.1`) and owner browser sessions from GoatCounter telemetry in `src/theme/Root.js`."
+    - "Resolved `markdownlint` `MD025` duplicate `H1` and `MD031` fenced code spacing warnings across newly added documentation files."
 - version: "1.9.0"
   date: "2026-12-17"
   added:

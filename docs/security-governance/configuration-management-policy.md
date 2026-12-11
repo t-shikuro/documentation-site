@@ -3,8 +3,11 @@ title: Enterprise Configuration Management Policy
 sidebar_label: Configuration Management Policy
 sidebar_position: 2
 description: Enterprise configuration management policy aligned with NIST SP 800-53 Rev. 5 (CM-1 through CM-11) governing secure baselines, change control, configuration drift, and software inventories for ShinCore Technologies.
+doc_type: governance-policy
+system_scope: security-governance
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Enterprise Configuration Management Policy
 
 ## Document Control

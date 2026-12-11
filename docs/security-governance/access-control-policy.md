@@ -3,8 +3,11 @@ title: Enterprise Access Control Policy
 sidebar_label: Access Control Policy
 sidebar_position: 1
 description: Enterprise access control policy aligned with NIST SP 800-53 Rev. 5 (AC-1 through AC-17) governing identity lifecycle, least privilege, and privileged access for ShinCore Technologies.
+doc_type: governance-policy
+system_scope: security-governance
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Enterprise Access Control Policy
 
 ## Document Control

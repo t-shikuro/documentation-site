@@ -3,8 +3,11 @@ title: "Map Out a Workflow in 5 Simple Steps"
 slug: /map-your-workflow
 sidebar_position: 2
 description: Step-by-step procedural guide for creating an Asana project, defining workflow sections, configuring custom fields, and documenting stage handoffs.
+doc_type: operational-workflow
+system_scope: operations
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 import addsection from '../../../static/img/addsection.png';
 import addfield from '../../../static/img/addfield.png';
 import overview from '../../../static/img/overview.png';

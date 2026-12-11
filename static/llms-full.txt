@@ -27,7 +27,9 @@ Before rewriting the draft, the technical writer evaluates the source text acros
 | **Structure & Chunking** | Single 180-word wall of text combining background, prerequisites, commands, and rollback steps. | Separate into scannable sections: **Prerequisites**, numbered **Procedure**, and **Verification**. |
 | **Voice & Clarity** | Heavy passive voice (*"should be verified"*, *"is executed by"*), obscuring who performs each action. | Rewrite every step in direct, imperative **active voice** (*"Run"*, *"Verify"*, *"Confirm"*). |
 | **Safety & Risk Visibility** | Critical production impact warning is buried at the end of a long paragraph. | Surface high-risk consequences at the top using a Docusaurus `:::warning` admonition. |
+
 | **Controlled Vocabulary** | Uses non-standard terms (*"whitelist"*, *"2FA"*, *"SSL"*, *"click on"*). | Enforce ShinCore Controlled Vocabulary (**allowlist**, **MFA**, **TLS 1.3**, **select**). |
+
 | **Command Formatting** | Inline commands mixed into prose without copyable code blocks or expected output. | Isolate commands in fenced `bash` blocks with annotated flags and verification checks. |
 
 ---
@@ -36,13 +38,9 @@ Before rewriting the draft, the technical writer evaluates the source text acros
 
 Below is the original unedited note submitted by an infrastructure engineer following a certificate rotation update:
 
-
-
 > **Subject:** FW: Updating the internal telemetry gateway certs before Friday
 >
 > Hey team, so when the TLS certs on the telemetry gateways (`tel-gw-01` and `tel-gw-02`) are about to expire, a manual rotation has to be performed by whoever is on call because auto-renewal isn't enabled on the legacy DMZ boxes yet. First make sure your SSH key is added to the bastion whitelist and you have logged in using 2FA. Don't restart the nginx service until the new `.pem` bundle has been copied over to `/etc/ssl/shincore/` and validated, otherwise active agent connections will be dropped immediately and trigger a SEV-2 alert! After copying the files from Vault (`vault kv get -field=bundle secret/tel-gw/prod > /etc/ssl/shincore/bundle.pem`), the config syntax should be tested with `nginx -t` and then `systemctl reload nginx` is executed so zero downtime occurs. Finally, click on the Grafana TLS dashboard or run openssl to verify the new expiration date and that old SSL 1.1 connections are still blocked.
-
-
 
 ---
 
@@ -208,7 +206,6 @@ Create a custom page at `src/pages/release-notes.mdx` that imports `releases.yam
 ---
 title: Release Notes
 ---
-
 
 # Release Notes
 
@@ -467,8 +464,376 @@ Step-by-step, task-oriented walkthroughs designed to help users configure tools,
       description:
         'Authenticate with OAuth 2.0, query open critical threat alerts, trigger automated host quarantine, and troubleshoot common HTTP errors.',
     },
+    {
+      title: 'Deploying a Microservice to the Kubernetes Platform',
+      to: '/docs/how-to-guides/kubernetes-microservice-onboarding',
+      icon: 'terminal',
+      tag: 'Platform DevEx',
+      meta: 'Developer Onboarding',
+      description:
+        'Bootstrap a containerized microservice, configure Helm resource quotas and probes, and deploy to Kubernetes via GitLab CI/CD and ArgoCD.',
+    },
+    {
+      title: 'Modeler Onboarding Manual: Getting Started with ShinCore Simulation',
+      to: '/docs/how-to-guides/modeler-onboarding-quickstart',
+      icon: 'guide',
+      tag: 'M&S Manual',
+      meta: 'Modeler Onboarding',
+      description:
+        'User onboarding manual for systems and physics modelers covering local CLI setup, model packaging, scenario execution, and result inspection.',
+    },
   ]}
 />
+
+---
+
+# Developer Onboarding - Deploying a Microservice to the Kubernetes Platform
+
+Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/kubernetes-microservice-onboarding
+
+> End-to-end developer onboarding guide for bootstrapping a microservice, configuring Helm values, and deploying to ShinCore Kubernetes via GitLab CI/CD.
+
+| Guide Metadata | Details |
+| :--- | :--- |
+| **Document ID** | `SOP-DEVEX-K8S-001` |
+| **Target Platform** | ShinCore Multi-Tenant Kubernetes (`k8s-apps-stage-01`) |
+| **Owner** | Developer Experience & Platform Engineering |
+| **Estimated Time** | 15 minutes |
+| **Last Reviewed** | December 11, 2026 |
+
+This guide walks application developers through bootstrapping a new microservice, configuring standardized Helm deployment values, and shipping a containerized service to the **ShinCore Kubernetes Platform** via automated GitLab CI/CD pipelines.
+
+---
+
+## 1. Platform Deployment Workflow
+
+```mermaid
+flowchart LR
+    DEV["Developer Workstation<br/>(shincore-cli + Docker)"] -->|1. Merge Request| GITLAB["GitLab Repository<br/>(CI Lint, Build & Scan)"]
+    GITLAB -->|2. Push Signed Image| REG["ShinCore Container Registry<br/>(registry.shincore.internal)"]
+    GITLAB -->|3. Update Image Tag| GITOPS["GitOps Environment Repo<br/>(values-stage.yaml)"]
+    GITOPS -->|4. Auto-Sync| ARGO["ArgoCD Controller<br/>(k8s-apps-stage-01)"]
+    ARGO --> POD["Running Microservice Pod<br/>(TLS 1.3 Mesh + Metrics)"]
+```
+
+All services deploy declaratively through **GitOps**: developers push application changes to GitLab, CI builds and signs the container image, and **ArgoCD** reconciles the target namespace automatically.
+
+---
+
+## 2. Prerequisites
+
+Before bootstrapping your service repository, confirm that:
+
+1. You belong to your product team's GitLab **SSO** group with phishing-resistant **MFA** active.
+2. You have installed **Docker**, **`kubectl`**, **`helm`**, and **`shincore-cli`** (`v2.4+`) on your workstation.
+3. You have requested a staging namespace (`team-<service>-stage`) through the internal Platform Service Catalog.
+
+---
+
+## 3. Step 1: Bootstrap the Service Repository
+
+Use `shincore-cli` to generate a compliant microservice repository pre-configured with a multi-stage `Dockerfile`, health endpoints, and a `.gitlab-ci.yml` pipeline:
+
+1. Authenticate your local CLI session against the ShinCore platform gateway:
+
+   ```bash
+   shincore-cli auth login --sso
+   ```
+
+2. Scaffold a new service project from the approved platform template:
+
+   ```bash
+   shincore-cli service init \
+     --name telemetry-enricher \
+     --team platform-core \
+     --runtime python-3.12
+   cd telemetry-enricher
+   ```
+
+   The generator creates the following standard directory layout:
+
+   ```text
+   telemetry-enricher/
+   ├── .gitlab-ci.yml          # Automated build, unit test, Trivy scan, and tag promotion
+   ├── Dockerfile              # Non-root distroless runtime image
+   ├── helm/
+   │   ├── Chart.yaml
+   │   └── values-stage.yaml   # Staging resource limits, probes, and ingress route
+   └── src/
+       └── main.py             # Exposes /healthz, /readyz, and /metrics endpoints
+   ```
+
+---
+
+## 4. Step 2: Configure Helm Values and Resource Quotas
+
+Every microservice deployed to `k8s-apps-stage-01` must declare explicit CPU/memory limits and liveness probes so Kubernetes can route traffic and recover unresponsive pods automatically.
+
+:::caution Define Explicit Memory Limits Before Merging
+Admission webhooks on `k8s-apps-stage-01` reject pods that omit `resources.limits.memory`. Keep default staging requests conservative (`256Mi`–`512Mi`) unless your service processes in-memory streaming workloads.
+:::
+
+1. Open `helm/values-stage.yaml` and verify your ingress hostname, replica count, and resource bounds:
+
+   ```yaml
+   replicaCount: 2
+
+   image:
+     repository: registry.shincore.internal/platform-core/telemetry-enricher
+     tag: "0.1.0"
+
+   service:
+     port: 8080
+
+   ingress:
+     enabled: true
+     host: telemetry-enricher.stage.shincore.internal
+     tls: true
+
+   resources:
+     requests:
+       cpu: 100m
+       memory: 256Mi
+     limits:
+       cpu: 500m
+       memory: 512Mi
+
+   probes:
+     livenessPath: /healthz
+     readinessPath: /readyz
+   ```
+
+2. Validate the Helm chart locally before committing:
+
+   ```bash
+   helm lint helm/
+   helm template telemetry-enricher helm/ -f helm/values-stage.yaml > /dev/null
+   ```
+
+---
+
+## 5. Step 3: Trigger CI/CD Build and Staging Deployment
+
+1. Create a feature branch, commit your scaffolded configuration, and push to GitLab:
+
+   ```bash
+   git checkout -b feat/initial-service-setup
+   git add .
+   git commit -m "feat: bootstrap telemetry-enricher microservice"
+   git push -u origin feat/initial-service-setup
+   ```
+
+2. Open a Merge Request against `main` in GitLab and verify that all four required CI stages pass:
+   * **`test`:** Executes unit tests and enforces minimum coverage thresholds.
+   * **`package`:** Builds the non-root container image and pushes it to `registry.shincore.internal`.
+   * **`security-scan`:** Verifies zero critical vulnerabilities (`CVE` severity `CRITICAL`).
+   * **`promote-stage`:** Updates the image digest in the GitOps environment repository upon merge.
+
+---
+
+## 6. Verification: Confirm Pod Readiness and Telemetry
+
+Within **2 minutes** of merging to `main`, ArgoCD syncs `telemetry-enricher` into your staging namespace.
+
+1. Confirm both replicas report `Running` status with `1/1` ready containers:
+
+   ```bash
+   kubectl get pods -n team-telemetry-enricher-stage
+   ```
+
+   Expected output:
+
+   ```text
+   NAME                                  READY   STATUS    RESTARTS   AGE
+   telemetry-enricher-7c8d9f6b54-4k9lm   1/1     Running   0          68s
+   telemetry-enricher-7c8d9f6b54-9p2vx   1/1     Running   0          68s
+   ```
+
+2. Query the live staging health endpoint over **TLS 1.3** to verify ingress routing:
+
+   ```bash
+   curl -s https://shincore.internal
+   ```
+
+   Expected JSON response:
+
+   ```json
+   {
+     "status": "healthy",
+     "service": "telemetry-enricher",
+     "version": "0.1.0"
+   }
+   ```
+
+---
+
+## 7. Troubleshooting Onboarding Failures
+
+| Symptom | Root Cause | Resolution |
+| :--- | :--- | :--- |
+| **`ImagePullBackOff` in staging** | Namespace lacks pull secret permissions for `registry.shincore.internal`. | Run `shincore-cli namespace sync-secrets --env stage` and restart the rollout (`kubectl rollout restart deployment/telemetry-enricher`). |
+| **`502 Bad Gateway` on ingress URL** | Container listens on port `80` or `3000` instead of `service.port` (`8080`). | Align `APP_PORT` in your container environment with `service.port` in `helm/values-stage.yaml`. |
+| **Pod restarts every 30 seconds** | `/healthz` endpoint returns non-`200` status or exceeds `initialDelaySeconds`. | Inspect startup logs with `kubectl logs -l app=telemetry-enricher -n team-telemetry-enricher-stage --tail=50`. |
+
+---
+
+# Modeler Onboarding Manual - Getting Started with ShinCore Simulation
+
+Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/modeler-onboarding-quickstart
+
+> User onboarding manual for systems and physics modelers covering local CLI setup, model packaging, scenario execution, and result inspection.
+
+| Manual Metadata | Details |
+| :--- | :--- |
+| **Document ID** | `UM-MS-SIM-001` |
+| **Target Platform** | ShinCore Simulation & Analytics Workbench (`v4.2`) |
+| **Audience** | Systems Modelers, Simulation Engineers, Operations Analysts |
+| **Estimated Time** | 15 minutes |
+| **Last Reviewed** | December 11, 2026 |
+
+Welcome to the **ShinCore Simulation & Analytics Workbench**. This onboarding manual helps new modelers configure their local workstation, package a simulation model, run a baseline scenario, and inspect output telemetry using simple CLI commands.
+
+---
+
+## 1. Platform Concepts for Modelers
+
+Before running your first scenario, review how the four core simulation building blocks fit together:
+
+* **Model Container (`image`):** A version-pinned Docker container holding your compiled physics, kinematic, or discrete-event simulation binary and deterministic runtime libraries.
+* **Scenario Manifest (`scenario.yaml`):** A declarative YAML configuration file defining initial boundary conditions, timestep resolution, random seed values, and compute limits.
+* **Simulation Batch (`SimulationBatch`):** A managed execution run that fans out multiple random-seed trials in parallel across Kubernetes compute nodes.
+* **Telemetry Output (`Parquet`):** Columnar output datasets streamed automatically to object storage and mounted read-only inside **ShinCore JupyterHub** for post-run analysis.
+
+---
+
+## 2. Step 1: Install and Authenticate the Simulation CLI
+
+1. Sign in to your workstation and verify that you have **Docker** (`v24+`) and **Python** (`v3.11+`) installed locally.
+2. Install the **ShinCore CLI** (`shincore-cli`) from the internal package index:
+
+   ```bash
+   pip install --index-url https://shincore.internal shincore-cli
+   ```
+
+3. Authenticate your CLI session using your **ShinCore SSO** credentials and phishing-resistant **MFA**:
+
+   ```bash
+   shincore-cli auth login --sso
+   ```
+
+4. Verify your account permissions and default simulation workspace:
+
+   ```bash
+   shincore-cli sim whoami
+   ```
+
+   Expected output:
+
+   ```text
+   User:      alex.rivera@shincore.internal
+   Namespace: sim-analytics-prod
+   Quota:     128 vCPU | 512 GiB RAM | Artifact Bucket: s3://shincore-sim-artifacts/
+   ```
+
+---
+
+## 3. Step 2: Scaffold and Test a Baseline Model Locally
+
+Use the CLI starter template to generate a working model project and execute a single-trial smoke test on your laptop before submitting large batches to the cluster.
+
+1. Initialize a new model workspace from the standard Python/C++ starter template:
+
+   ```bash
+   shincore-cli sim init --name sensor-coverage-model --template discrete-event-py
+   cd sensor-coverage-model
+   ```
+
+   The generator creates the following project structure:
+
+   ```text
+   sensor-coverage-model/
+   ├── Dockerfile             # Reproducible runtime container definition
+   ├── scenario-local.yaml    # Single-trial local smoke-test configuration
+   ├── scenario-batch.yaml    # Multi-trial cluster execution manifest
+   └── model/
+       ├── entrypoint.py      # Reads scenario inputs and writes Parquet telemetry
+       └── physics.py         # Core state-transition equations
+   ```
+
+2. Run a local single-seed validation test inside Docker:
+
+   ```bash
+   shincore-cli sim run-local --manifest scenario-local.yaml
+   ```
+
+   Confirm the terminal outputs `✓ Trial 0 completed in 3.4s -> ./output/trial_0000.parquet`.
+
+---
+
+## 4. Step 3: Publish Your Model Image and Run a Cluster Batch
+
+Once your local smoke test passes, publish an immutable version tag and submit a multi-trial Monte Carlo batch to the cluster.
+
+:::caution Always Use Explicit Semantic Version Tags
+Never tag production or shared simulation runs with `:latest`. Explicit version tags (`1.0.0`) guarantee that every scenario manifest reproduces identical numerical results during peer audits.
+:::
+
+1. Build and push your versioned model container to the ShinCore registry:
+
+   ```bash
+   shincore-cli sim publish --tag 1.0.0
+   ```
+
+2. Open `scenario-batch.yaml` and verify the trial count and seed range:
+
+   ```yaml
+   apiVersion: sim.shincore.internal/v1alpha1
+   kind: SimulationBatch
+   metadata:
+     name: sensor-coverage-baseline-v1
+     namespace: sim-analytics-prod
+   spec:
+     model:
+       image: registry.shincore.internal/sim-models/sensor-coverage-model:1.0.0
+       timestepSeconds: 0.1
+       durationSeconds: 1800
+     execution:
+       totalTrials: 100
+       parallelism: 20
+       baseSeed: 10000
+       activeDeadlineSeconds: 3600
+     output:
+       format: parquet
+       bucketUri: s3://shincore-sim-artifacts/sensor-coverage-baseline-v1/
+   ```
+
+3. Validate and submit the batch to the cluster:
+
+   ```bash
+   shincore-cli sim validate --file scenario-batch.yaml
+   shincore-cli sim submit --file scenario-batch.yaml
+   ```
+
+---
+
+## 5. Essential Daily Commands for Modelers
+
+Keep this quick-reference table handy for day-to-day simulation workflows:
+
+| Task | Command | Description |
+| :--- | :--- | :--- |
+| **Validate manifest syntax** | `shincore-cli sim validate --file scenario-batch.yaml` | Checks YAML schema, image tag availability, and quota limits before submission. |
+| **Monitor active batch** | `shincore-cli sim status <batch-name> --watch` | Streams live trial completion counts, active workers, and failure alerts. |
+| **Inspect trial logs** | `shincore-cli sim logs <batch-name> --trial 0` | Prints standard output and solver warnings for a specific random-seed trial. |
+| **Cancel a running batch** | `shincore-cli sim cancel <batch-name>` | Terminates remaining worker pods cleanly while preserving completed trial outputs. |
+| **Download results locally** | `shincore-cli sim fetch <batch-name> --out ./results/` | Downloads partitioned Parquet files and `_manifest.json` to your workstation. |
+
+---
+
+## 6. Next Steps
+
+* **Analyze Results at Scale:** Open **ShinCore JupyterHub** (`https://shincore.internal`) and load `/home/jovyan/shared-data/sim-artifacts/sensor-coverage-baseline-v1/` to aggregate Parquet partitions without downloading large files locally.
+* **Scale Large Production Runs:** Review [Configuring & Scaling Cloud-Native Modeling & Simulation Workloads](../operational-workflows/cloud-native-simulation-workloads.md) for memory tuning, high-parallelism caps, and failure troubleshooting.
 
 ---
 
@@ -1323,13 +1688,173 @@ Confirm the node transmits encrypted detections to the central **ShinCore Threat
 
 ---
 
-# Security Incident Triage & Escalation Runbook
+# Configuring & Scaling Cloud-Native Modeling & Simulation Workloads
+
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/cloud-native-simulation-workloads
+
+> Operational guide for defining scenario manifests in YAML, scaling distributed container simulation workers on Kubernetes, and exporting telemetry artifacts.
+
+| Guide Metadata | Details |
+| :--- | :--- |
+| **Document ID** | `SOP-MS-SIM-002` |
+| **Target Platform** | ShinCore Distributed Simulation Engine (`sim-engine-prod-01`) |
+| **Owner** | Modeling, Simulation & Analytics Engineering |
+| **Estimated Time** | 20 minutes |
+| **Last Reviewed** | December 11, 2026 |
+
+The **ShinCore Distributed Simulation Engine** executes physics-based and Monte Carlo scenario runs across horizontally scaled Kubernetes worker nodes. This operational guide walks simulation engineers and systems analysts through authoring deterministic scenario manifests in YAML, launching parallel container batch jobs, and exporting structured telemetry artifacts for downstream analysis.
+
+---
+
+## 1. Distributed Simulation Execution Pipeline
+
+```mermaid
+flowchart LR
+    MANIFEST["Scenario Manifest<br/>(scenario-batch.yaml)"] -->|1. Submit Job| ORCH["Simulation Orchestrator<br/>(Argo Workflows Controller)"]
+    ORCH -->|2. Fan-Out Seeds| WORKERS["Ephemeral Worker Pods<br/>(N = 10 to 250 Replicas)"]
+    WORKERS -->|3. Stream Metrics| STORE["Telemetry Object Store<br/>(Parquet / HDF5 Partitions)"]
+    STORE -->|4. Aggregate & Index| ANALYTICS["Analytics & Visualization<br/>(JupyterHub / Grafana)"]
+```
+
+Each simulation batch decomposes a parameterized scenario into independent random-seed trials, distributing compute across isolated worker containers and writing partitioned Parquet results to object storage upon completion.
+
+---
+
+## 2. Prerequisites
+
+Before submitting a batch simulation job to `sim-engine-prod-01`, confirm that:
+
+1. You have signed in to `bastion.shincore.internal` using phishing-resistant **MFA**.
+2. You have installed **`shincore-cli`** (`v2.4+`), **`kubectl`**, and **`argo`** CLI tools on your workstation.
+3. Your target scenario container image is published and scanned in `registry.shincore.internal/sim-models/`.
+4. Your team namespace (`sim-analytics-prod`) has an active object-storage bucket (`s3://shincore-sim-artifacts/`).
+
+---
+
+## 3. Step 1: Author the Scenario Manifest (`scenario-batch.yaml`)
+
+Define deterministic random seeds, environment boundary parameters, and worker resource bounds inside a version-controlled YAML manifest so every simulation run remains reproducible and auditable.
+
+:::warning Set Explicit Pod Timeouts and Parallelism Caps
+Always configure `activeDeadlineSeconds` and `parallelism` in your batch manifest. Unbounded Monte Carlo fan-out jobs can saturate cluster compute quotas and delay scheduled production analytics pipelines.
+:::
+
+1. Create a working directory for your experiment and initialize `scenario-batch.yaml`:
+
+   ```bash
+   mkdir -p ~/sim-runs/orbital-link-v4 && cd ~/sim-runs/orbital-link-v4
+   ```
+
+2. Configure the scenario parameters, container image digest, and worker scaling bounds:
+
+   ```yaml
+   apiVersion: sim.shincore.internal/v1alpha1
+   kind: SimulationBatch
+   metadata:
+     name: orbital-link-monte-carlo-v4
+     namespace: sim-analytics-prod
+   spec:
+     model:
+       image: registry.shincore.internal/sim-models/rf-propagation:4.2.1
+       timestepSeconds: 0.05
+       durationSeconds: 3600
+     execution:
+       totalTrials: 500
+       parallelism: 50
+       baseSeed: 42000
+       activeDeadlineSeconds: 7200
+     resources:
+       requests:
+         cpu: "2"
+         memory: "4Gi"
+       limits:
+         cpu: "4"
+         memory: "8Gi"
+     output:
+       format: parquet
+       bucketUri: s3://shincore-sim-artifacts/orbital-link-v4/
+       compressCodec: zstd
+   ```
+
+3. Validate the manifest schema locally before submitting to the cluster:
+
+   ```bash
+   shincore-cli sim validate --file scenario-batch.yaml
+   ```
+
+   Confirm the CLI reports `✓ Schema valid: 500 trials across 50 parallel workers`.
+
+---
+
+## 4. Step 2: Launch and Monitor the Distributed Batch
+
+1. Submit the validated manifest to the simulation orchestrator:
+
+   ```bash
+   shincore-cli sim submit --file scenario-batch.yaml
+   ```
+
+2. Monitor real-time trial completion, worker pod throughput, and queue depth:
+
+   ```bash
+   shincore-cli sim status orbital-link-monte-carlo-v4 --watch
+   ```
+
+   Expected progress output:
+
+   ```text
+   BATCH: orbital-link-monte-carlo-v4   STATE: Running   ELAPSED: 04m18s
+   TRIALS: 320 / 500 Completed (64.0%) | Active Workers: 50 | Failed: 0
+   ```
+
+3. *(Optional)* Scale worker concurrency mid-run if cluster headroom permits:
+
+   ```bash
+   shincore-cli sim scale orbital-link-monte-carlo-v4 --parallelism 80
+   ```
+
+---
+
+## 5. Verification: Inspect Partitioned Telemetry Artifacts
+
+Once all **500** trials reach `Succeeded` status, verify that the aggregated Parquet partitions and run manifest are written to object storage:
+
+1. Generate the consolidated summary index and verify artifact checksums:
+
+   ```bash
+   shincore-cli sim export-index \
+     --batch orbital-link-monte-carlo-v4 \
+     --verify-checksums
+   ```
+
+   Expected output:
+
+   ```text
+   ✓ Verified 500 / 500 Parquet partitions (SHA-256 checksums matched)
+   ✓ Wrote summary manifest: s3://shincore-sim-artifacts/orbital-link-v4/_manifest.json
+   ```
+
+2. Load the output dataset directly inside **ShinCore JupyterHub** (`/home/jovyan/shared-data/sim-artifacts/orbital-link-v4/`) to run statistical aggregation and confidence-interval plots.
+
+---
+
+## 6. Troubleshooting Simulation Batch Failures
+
+| Failure Mode | Diagnostic Command | Root Cause & Resolution |
+| :--- | :--- | :--- |
+| **Individual trial exits with code `137`** | `kubectl logs <worker-pod> -n sim-analytics-prod --previous` | Worker container exceeded its `8Gi` memory limit during high-resolution state logging. Increase `timestepSeconds` or raise `resources.limits.memory` to `16Gi`. |
+| **Non-deterministic metric drift across reruns** | `shincore-cli sim diff-manifest <run-a> <run-b>` | Model image used `:latest` tag instead of an immutable version (`4.2.1`), or `baseSeed` was omitted. Pin exact container digests and explicit integer seeds. |
+| **Artifact upload fails with `403 AccessDenied`** | `kubectl describe sa sim-worker-sa -n sim-analytics-prod` | Namespace service account lacks IAM write policy for the target `bucketUri`. Verify `output.bucketUri` matches your team's provisioned prefix (`s3://shincore-sim-artifacts/`). |
+
+---
+
+# Security Incident Triage & Escalation playbook
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/incident-triage-escalation-runbook
 
 > Standard operating procedure for initial alert validation, severity classification, containment, and escalation within ShinCore Technologies.
 
-# Security Incident Triage & Escalation Runbook
+# Security Incident Triage & Escalation playbook
 
 | Document Control | Details |
 | :--- | :--- |
@@ -1340,7 +1865,7 @@ Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflow
 
 ## Purpose & Scope
 
-This runbook defines the standardized workflow for triaging, classifying, and escalating security alerts within the **ShinCore Technologies** hybrid-cloud environment. Following this procedure ensures consistent initial evidence preservation, prevents alert fatigue delays, and establishes clear escalation timelines during active security events.
+This playbook defines the standardized workflow for triaging, classifying, and escalating security alerts within the **ShinCore Technologies** hybrid-cloud environment. Following this procedure ensures consistent initial evidence preservation, prevents alert fatigue delays, and establishes clear escalation timelines during active security events.
 
 :::warning Evidence Preservation First
 Never reboot a compromised host or terminate active malicious processes before capturing volatile memory and active network connection states, unless directed by an Incident Commander to prevent imminent data destruction.
@@ -1501,8 +2026,428 @@ Standard operating procedures (SOPs), incident runbooks, and repeatable handoff 
       description:
         'Field deployment, RF/optical safety verification, K3s edge provisioning, geofence calibration, and telemetry validation for autonomous sensor nodes.',
     },
+    {
+      title: 'Configuring & Scaling Cloud-Native Modeling & Simulation Workloads',
+      to: '/docs/operational-workflows/cloud-native-simulation-workloads',
+      icon: 'workflow',
+      tag: 'SOP-MS-SIM-002',
+      meta: 'Distributed M&S',
+      description:
+        'Operational guide for defining scenario manifests in YAML, scaling parallel Kubernetes simulation workers, and verifying Parquet telemetry artifacts.',
+    },
+    {
+      title: 'JupyterHub AI Workspaces Series',
+      to: '/docs/category/jupyterhub-ai-workspaces',
+      icon: 'terminal',
+      tag: '3-Part Series',
+      meta: 'AI Infrastructure',
+      description:
+        'User quickstart/FAQ, GPU workspace provisioning runbook, and symptom-based troubleshooting for multi-tenant JupyterHub on Kubernetes.',
+    },
   ]}
 />
+
+---
+
+# operational-workflows/jupyterhub/jupyterhub-ai-workspace-runbook
+
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/jupyterhub-ai-workspace-runbook
+
+---
+id: jupyterhub-ai-workspace-runbook
+title: Provisioning & Troubleshooting Multi-Tenant JupyterHub AI Workspaces
+sidebar_label: Admin Provisioning Runbook
+sidebar_position: 2
+description: Operational runbook for provisioning multi-tenant JupyterHub workspaces on Kubernetes, configuring GPU resource quotas, and resolving pod startup failures.
+doc_type: runbook
+system_scope: ai-infrastructure
+status: approved
+last_reviewed: 2026-12-11
+---
+
+| Runbook Metadata | Details |
+| :--- | :--- |
+| **Document ID** | `SOP-INFRA-AI-004` |
+| **Target Platform** | ShinCore Kubernetes Analytics Cluster (`k8s-ml-prod-01`) |
+| **Owner** | Platform & Data Science Infrastructure Team |
+| **Required Access** | `cluster-admin` or `ml-platform-ops` RBAC role |
+| **Last Reviewed** | December 11, 2026 |
+
+ShinCore Technologies hosts multi-tenant **JupyterHub** and **JupyterLab** environments on Kubernetes so data scientists and machine learning engineers can train models, run vector embeddings, and analyze telemetry inside isolated containers. This runbook defines standard procedures for onboarding workspace profiles, enforcing GPU and Persistent Volume Claim (PVC) quotas, and troubleshooting single-user pod failures.
+
+---
+
+## 1. Multi-Tenant Workspace Architecture
+
+```mermaid
+flowchart LR
+    USER["Data Scientist<br/>(Browser / SSO)"] --> PROXY["Configurable HTTP Proxy<br/>(TLS 1.3 Ingress)"]
+    PROXY --> HUB["JupyterHub Core Pod<br/>(KubeSpawner)"]
+    HUB -->|Provisions Pod| WORKSPACE["Single-User JupyterLab Pod<br/>(CPU / GPU Profile)"]
+    WORKSPACE -->|Mounts| PVC["Dedicated User PVC<br/>(/home/jovyan/work)"]
+    WORKSPACE -->|Reads| S3["Shared Feature Store<br/>(Read-Only Object Bucket)"]
+```
+
+Each authenticated user receives an isolated Kubernetes pod spawned in the `jupyter-workspaces` namespace, paired with a persistent storage volume (`ReadWriteOnce`) and role-scoped access to shared datasets.
+
+---
+
+## 2. Prerequisites
+
+Before modifying workspace profiles or diagnosing cluster pods, confirm that:
+
+1. You have signed in to `bastion.shincore.internal` using phishing-resistant **MFA**.
+2. Your local `kubectl` and `helm` CLI context points to `k8s-ml-prod-01`:
+
+   ```bash
+   kubectl config use-context k8s-ml-prod-01
+   kubectl get pods -n jupyter-workspaces
+   ```
+
+3. You hold write permissions to the `shincore-ml-platform` GitOps repository.
+
+---
+
+## 3. Procedure: Provision a New GPU Workspace Profile
+
+Follow these steps to add or update a compute profile in the JupyterHub Helm configuration (`values-prod.yaml`) so users can select GPU-backed containers at login.
+
+:::warning Enforce Memory and GPU Limits on Every Profile
+Always define explicit `mem_limit` and `https://nvidia.com` resource limits in `profileList`. Unbounded JupyterLab containers can exhaust node memory and trigger kernel out-of-memory (`OOMKilled`) evictions across neighboring tenant workspaces.
+:::
+
+1. Open `charts/jupyterhub/values-prod.yaml` in your local Git branch and locate the `singleuser.profileList` block.
+2. Add the GPU profile definition with explicit CPU, memory, and storage bounds:
+
+   ```yaml
+   singleuser:
+     storage:
+       capacity: 50Gi
+       dynamic:
+         storageClass: gp3-encrypted
+     profileList:
+       - display_name: "Standard Data Science (4 vCPU, 16 GB RAM)"
+         description: "Python 3.11, pandas, scikit-learn, and PyTorch CPU runtime."
+         default: true
+         kubespawner_override:
+           cpu_limit: 4
+           mem_limit: "16G"
+       - display_name: "AI & Embedding Compute (8 vCPU, 32 GB RAM, 1x NVIDIA T4)"
+         description: "CUDA 12.4 runtime for transformer fine-tuning and vector indexing."
+         kubespawner_override:
+           cpu_limit: 8
+           mem_limit: "32G"
+           extra_resource_limits:
+             https://nvidia.com: "1"
+   ```
+
+3. Validate the rendered Helm manifest before committing changes:
+
+   ```bash
+   helm template jupyterhub charts/jupyterhub -f charts/jupyterhub/values-prod.yaml > /dev/null
+   ```
+
+4. Open a pull request against `main` in GitLab. After CI checks pass and a platform peer approves the merge request, ArgoCD reconciles the updated `hub` deployment within **3 minutes**.
+
+---
+
+## 4. Verification: Confirm Profile Availability & Pod Health
+
+After ArgoCD syncs the updated Helm release, verify that the JupyterHub controller restarts cleanly and spawns healthy workspace pods:
+
+1. Confirm the `hub` and `proxy` pods report `Running` status with zero restarts:
+
+   ```bash
+   kubectl get pods -n jupyter-workspaces -l component=hub
+   ```
+
+   Expected output:
+
+   ```text
+   NAME                   READY   STATUS    RESTARTS   AGE
+   hub-6d9f8c7b4d-x92kp   1/1     Running   0          2m14s
+   ```
+
+2. Sign in to `https://shincore.internal` using a test analyst account, select **AI & Embedding Compute (8 vCPU, 32 GB RAM, 1x NVIDIA T4)**, and run `nvidia-smi` inside a JupyterLab terminal to verify GPU allocation.
+
+---
+
+## 5. Troubleshooting Common Workspace Failures
+
+Use the following diagnostic procedures when a user reports that their JupyterLab server hangs during startup or disconnects unexpectedly.
+
+### 5.1 Resolve `Pending` Pods Caused by GPU Node Exhaustion
+
+If a user pod remains in `Pending` state for more than **90 seconds**, inspect the pod scheduler events:
+
+```bash
+kubectl describe pod jupyter-<username> -n jupyter-workspaces | grep -A 8 "Events:"
+```
+
+* **Symptom:** `0/6 nodes are available: 6 Insufficient https://nvidia.com.`
+* **Resolution:** Confirm that the Kubernetes Cluster Autoscaler is scaling the `gpu-worker-pool` node group (`kubectl get nodes -l workload=gpu`). If all GPU nodes are occupied by idle sessions, verify that the `cull` idle-timeout service in `values-prod.yaml` is active (`timeout: 3600` seconds) so inactive kernels release GPU allocations automatically.
+
+### 5.2 Resolve `CrashLoopBackOff` Caused by Corrupt Conda Environments
+
+If a user installs conflicting packages into their persistent `/home/jovyan` Conda prefix, the single-user container can fail its startup health check.
+
+1. Inspect the terminated container logs to confirm a Python or library import error:
+
+   ```bash
+   kubectl logs jupyter-<username> -n jupyter-workspaces --previous --tail=40
+   ```
+
+2. Spawn a temporary recovery pod or instruct the user to select **Safe Mode (Clean Environment)** on the JupyterHub spawn page, which mounts their PVC at `/home/jovyan/work-recovery` without executing broken `.bashrc` or custom Conda hooks.
+3. Move the conflicting environment directory aside so the standard image kernel boots cleanly:
+
+   ```bash
+   mv /home/jovyan/work-recovery/.conda /home/jovyan/work-recovery/.conda.bak
+   ```
+
+### 5.3 Resolve `Multi-Attach Error` on User Persistent Volumes
+
+When a user forces a server restart while a previous pod is still terminating, Kubernetes may block the new pod from mounting the user's `ReadWriteOnce` EBS volume.
+
+1. Check for terminating pods holding the PVC lock:
+
+   ```bash
+   kubectl get pods -n jupyter-workspaces | grep <username>
+   ```
+
+2. Force-delete only the stuck `Terminating` pod (never delete the user's `claim-<username>` PVC):
+
+   ```bash
+   kubectl delete pod jupyter-<username> -n jupyter-workspaces --grace-period=0 --force
+   ```
+
+3. Instruct the user to select **Start My Server** in JupyterHub; the new pod attaches the volume cleanly within **15 seconds**.
+
+---
+
+# operational-workflows/jupyterhub/troubleshooting-workspaces
+
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/troubleshooting-workspaces
+
+---
+id: troubleshooting-jupyterhub-workspaces
+title: Troubleshooting JupyterHub Workspace & Kernel Errors
+sidebar_label: Troubleshooting Workspaces
+sidebar_position: 3
+description: Symptom-based troubleshooting guide for resolving JupyterHub server startup timeouts, `OOMKilled` kernels, Conda environment conflicts, and full storage volumes.
+doc_type: troubleshooting
+system_scope: ai-infrastructure
+status: approved
+last_reviewed: 2026-12-11
+---
+
+| Guide Metadata | Details |
+| :--- | :--- |
+| **Document ID** | `TSG-INFRA-AI-005` |
+| **Target Platform** | ShinCore Kubernetes Analytics Cluster (`k8s-ml-prod-01`) |
+| **Audience** | Data Scientists, ML Engineers, Platform Support |
+| **Last Reviewed** | December 11, 2026 |
+
+Use this guide to diagnose and resolve common workspace startup, kernel crash, GPU detection, and persistent storage issues in **ShinCore JupyterHub** (`https://shincore.internal`).
+
+---
+
+## Quick Symptom Lookup
+
+| Error Message or Symptom | Likely Cause | Jump to Resolution |
+| :--- | :--- | :--- |
+| `Spawn failed: Timeout waiting for server` | GPU node pool scaling delay or cluster quota exhaustion. | [Server Startup Timeout](#1-server-startup-timeout-pending-pod) |
+| `The kernel appears to have died. It will restart automatically.` | Python process exceeded container `mem_limit` (`OOMKilled`). | [Kernel Memory Exhaustion](#2-kernel-died-unexpectedly-oomkilled) |
+| `RuntimeError: Found no NVIDIA driver on your system` | Workspace spawned using a CPU-only profile instead of a GPU profile. | [GPU Not Detected](#3-gpu-not-detected-inside-jupyterlab) |
+| `OSError: [Errno 28] No space left on device` | User Persistent Volume Claim (`50Gi`) reached capacity. | [Full Persistent Volume](#4-no-space-left-on-device-pvc-full) |
+| `500: Internal Server Error` immediately after login | Corrupt `.bashrc` or custom Conda environment hook in `/home/jovyan`. | [Corrupt Conda Environment](#5-500-internal-server-error-after-login) |
+
+---
+
+## 1. Server Startup Timeout (`Pending` Pod)
+
+### Symptom
+The JupyterHub progress bar stalls at *"Server requested"* and fails after **120 seconds** with `Spawn failed: Timeout`.
+
+### Root Cause
+All nodes in the `gpu-worker-pool` are currently allocated to active workspaces, and the Kubernetes Cluster Autoscaler requires 2–3 minutes to provision a new GPU instance.
+
+### Resolution
+1. Wait **3 minutes** for the autoscaler to register a new GPU node, then select **Start My Server** again.
+2. If you do not require CUDA acceleration for your current task, select **Standard Data Science (4 vCPU, 16 GB RAM)** on the spawn options page—CPU workspaces schedule immediately across general compute nodes.
+3. *(Platform Admins)* Verify autoscaler node provisioning events:
+
+   ```bash
+   kubectl get events -n jupyter-workspaces --sort-by='.lastTimestamp' | tail -n 15
+   ```
+
+---
+
+## 2. Kernel Died Unexpectedly (`OOMKilled`)
+
+### Symptom
+JupyterLab displays a pop-up banner stating *"The kernel appears to have died. It will restart automatically"* while loading large Parquet files, pandas DataFrames, or transformer weights.
+
+### Root Cause
+The Linux kernel terminated the Python process because total container memory usage exceeded the profile's `mem_limit` (`16G` on standard profiles, `32G` on GPU profiles).
+
+### Resolution
+1. Stop your current server from **File -> Hub Control Panel -> Stop My Server**.
+2. Relaunch your workspace using a higher-memory profile (such as **AI & Embedding Compute — 32 GB RAM**).
+3. Optimize memory usage in your notebook before reloading datasets:
+   * Load specific columns instead of full tables (`pd.read_parquet("dataset.parquet", columns=["id", "embedding"])`).
+   * Delete intermediate DataFrames (`del df_raw`) and trigger garbage collection (`import gc; gc.collect()`).
+
+---
+
+## 3. GPU Not Detected Inside JupyterLab
+
+### Symptom
+Running `torch.cuda.is_available()` returns `False`, or `nvidia-smi` fails with `NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver`.
+
+### Root Cause
+The workspace was started with the default CPU profile, which does not attach an `https://nvidia.com` device resource.
+
+### Resolution
+1. Open a JupyterLab terminal and verify whether a GPU device is attached to your pod:
+
+   ```bash
+   nvidia-smi
+   ```
+
+2. If the command is not found, select **File -> Hub Control Panel -> Stop My Server**.
+3. Select **Start My Server** and choose **AI & Embedding Compute (8 vCPU, 32 GB RAM, 1x NVIDIA T4)** from the server options menu.
+
+---
+
+## 4. `No space left on device` (PVC Full)
+
+### Symptom
+Notebook saves, `pip install` commands, or model checkpoints fail with `OSError: [Errno 28] No space left on device`.
+
+### Root Cause
+Your dedicated Persistent Volume Claim (`/home/jovyan`) has reached its **50 GiB** quota, typically due to cached Hugging Face models or uncompressed datasets.
+
+### Resolution
+1. Open a JupyterLab terminal and identify the largest directories in your home volume:
+
+   ```bash
+   du -h --max-depth=2 /home/jovyan | sort -hr | head -n 10
+   ```
+
+2. Clear unused pip and Hugging Face cache files:
+
+   ```bash
+   rm -rf ~/.cache/pip/* ~/.cache/huggingface/hub/*
+   ```
+
+3. Move large static datasets (`> 5 GB`) to the shared read-only object store rather than storing copies inside `/home/jovyan/work`.
+
+---
+
+## 5. `500: Internal Server Error` After Login
+
+### Symptom
+JupyterHub authenticates your **SSO** session successfully, then redirects to `500: Internal Server Error`.
+
+### Root Cause
+A custom package installation or modified `~/.bashrc` file inside your persistent volume broke the `jupyterhub-singleuser` startup script.
+
+### Resolution
+1. Navigate to `https://shincore.internal` and select **Stop My Server**.
+2. Select **Start My Server**, choose **Safe Mode (Clean Environment)**, and start the workspace. Safe Mode mounts your persistent volume at `/home/jovyan/work-recovery` without executing user startup scripts.
+3. Open a terminal and rename your custom Conda directory so the default system kernel loads cleanly:
+
+   ```bash
+   mv /home/jovyan/work-recovery/.conda /home/jovyan/work-recovery/.conda.bak
+   ```
+
+4. Restart your workspace using your normal compute profile.
+
+---
+
+# operational-workflows/jupyterhub/user-quickstart-faq
+
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/user-quickstart-faq
+
+---
+id: jupyterhub-user-quickstart-faq
+title: Getting Started with ShinCore JupyterHub & Compute Workspaces
+sidebar_label: User Quickstart & FAQ
+sidebar_position: 1
+description: User onboarding guide and FAQ for launching JupyterLab compute workspaces, installing persistent Python packages, and accessing shared datasets.
+doc_type: how-to-guide
+system_scope: ai-infrastructure
+status: approved
+last_reviewed: 2026-12-11
+---
+
+| Guide Metadata | Details |
+| :--- | :--- |
+| **Document ID** | `QSG-INFRA-AI-001` |
+| **Portal URL** | `https://shincore.internal` |
+| **Audience** | Data Scientists, ML Engineers, Research Analysts |
+| **Estimated Time** | 5 minutes |
+| **Last Reviewed** | December 11, 2026 |
+
+**ShinCore JupyterHub** provides on-demand, containerized **JupyterLab** workspaces backed by Kubernetes compute nodes and persistent storage. This guide walks you through launching your first workspace, persisting Python packages across server restarts, and answering common usage questions.
+
+---
+
+## 1. Launch Your First JupyterLab Workspace
+
+1. Navigate to `https://shincore.internal` and sign in using your **ShinCore SSO** credentials and phishing-resistant **MFA**.
+2. On the **Server Options** screen, select the compute profile that matches your workload:
+   * **Standard Data Science (`4 vCPU, 16 GB RAM`):** Recommended for exploratory data analysis, SQL/Parquet queries, and CPU-based scikit-learn models. Starts in under **15 seconds**.
+   * **AI & Embedding Compute (`8 vCPU, 32 GB RAM, 1x NVIDIA T4`):** Recommended for transformer fine-tuning, vector embedding generation, and PyTorch GPU workloads. May take up to **3 minutes** if the cluster scales a new GPU node.
+3. Select **Start** to provision your workspace. Once JupyterLab loads, open a **Terminal** or **Python 3 (ipykernel)** notebook from the Launcher tab.
+
+---
+
+## 2. Store Files and Custom Packages Safely
+
+Your workspace mounts a dedicated **50 GiB** Persistent Volume Claim (PVC) at `/home/jovyan`, which survives server stops and container image updates.
+
+:::caution Save All Notebooks Inside `/home/jovyan/work`
+Files written outside `/home/jovyan` (such as `/tmp` or system `/opt` directories) reside on the ephemeral container filesystem and are permanently erased whenever your server stops or restarts.
+:::
+
+### Install Persistent Python Packages
+Packages installed with standard `pip install` into the system environment reset when your workspace restarts. To persist custom libraries across sessions, create a dedicated Conda environment inside `/home/jovyan`:
+
+```bash
+conda create --prefix /home/jovyan/.conda/envs/nlp-project python=3.11 ipykernel -y
+/home/jovyan/.conda/envs/nlp-project/bin/python -m ipykernel install --user --name nlp-project --display-name "Python (nlp-project)"
+```
+
+Refresh your browser tab—**Python (nlp-project)** now appears as a selectable kernel in the JupyterLab Launcher.
+
+---
+
+## 3. Connect to Shared Datasets and Git Repositories
+
+* **Shared Read-Only Data:** Query shared Parquet tables and reference datasets directly from `/home/jovyan/shared-data` (mounted read-only from the central feature store).
+* **Version Control:** Clone project repositories into `/home/jovyan/work/` using SSH keys or scoped GitLab personal access tokens:
+
+  ```bash
+  cd /home/jovyan/work
+  git clone https://shincore.internal
+  ```
+
+---
+
+## 4. Frequently Asked Questions (FAQ)
+
+### How long does my workspace stay running when I close my browser?
+Your JupyterLab server continues running background training jobs and notebook cells even after you close your browser tab. To conserve cluster GPU and memory capacity, an automated idle-culler stops workspaces after **60 minutes** of zero kernel activity and zero open browser connections.
+
+### Will stopping my server delete my notebooks or data?
+No. Selecting **File -> Hub Control Panel -> Stop My Server** terminates only the compute container while preserving your `/home/jovyan` persistent volume intact. When you start your server again, all files and custom Conda environments inside `/home/jovyan` remain available.
+
+### How do I switch from a CPU profile to a GPU profile?
+You cannot resize compute resources on an active pod. Stop your current server from **File -> Hub Control Panel -> Stop My Server**, return to the **Server Options** menu, and start a new workspace using the **AI & Embedding Compute** profile.
+
+### Where can I get help if my workspace fails to start or my kernel crashes?
+Review the [Troubleshooting JupyterHub Workspace & Kernel Errors](./troubleshooting-workspaces.md) guide for step-by-step resolutions to `Pending` GPU timeouts, `OOMKilled` kernel restarts, and full storage volumes.
 
 ---
 
@@ -2279,8 +3224,6 @@ Use Docusaurus admonitions (`:::`) sparingly to prevent alert fatigue. Never sta
 
 Use the approved term on the left across all ShinCore guides, runbooks, and UI copy to maintain terminology consistency and improve search accuracy.
 
-
-
 | Approved Term | Avoid | Usage Rule |
 | :--- | :--- | :--- |
 | **allowlist / blocklist** | whitelist / blacklist | Use inclusive, descriptive security terminology across all policies and code comments. |
@@ -2293,7 +3236,6 @@ Use the approved term on the left across all ShinCore guides, runbooks, and UI c
 | **Transport Layer Security (TLS)** | SSL | Always refer to **TLS** (specifically TLS 1.2 or TLS 1.3), even when legacy tools name flags `ssl`. |
 
 ---
-
 
 ## 5. Heading & File Naming Conventions
 
@@ -2512,7 +3454,6 @@ This policy applies to:
 * `STD-SEC-CM-001`: *Enterprise Hardening Standards (Linux, Windows, and Cloud)*
 * `SOP-SEC-CM-002`: *Production Change Control & Rollback Procedure*
 * `SOP-SEC-VM-001`: *Critical Vulnerability & Emergency Patching Procedure*
-
 
 ---
 

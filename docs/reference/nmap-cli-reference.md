@@ -4,8 +4,11 @@ title: Nmap Command & Flag Quick Reference
 sidebar_label: Nmap CLI Reference
 sidebar_position: 3
 description: Fast-lookup reference for Nmap host discovery, port scanning, service enumeration, NSE scripts, timing templates, and output flags used in ShinCore Technologies.
+doc_type: reference
+system_scope: network-operations
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Nmap Command & Flag Quick Reference
 
 This quick reference lists approved **Nmap** command syntax, scan flags, timing templates, and output options used by **ShinCore Technologies** security engineers during authorized network assessments.

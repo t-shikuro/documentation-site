@@ -4,8 +4,11 @@ title: "Quickstart: Query Alerts & Quarantine Hosts via API"
 sidebar_label: API Quickstart & Troubleshooting
 sidebar_position: 4
 description: Authenticate with OAuth 2.0, query active SIEM alerts, and isolate compromised hosts in under five minutes.
+doc_type: how-to-guide
+system_scope: developer-api
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Quickstart: Query Alerts & Quarantine Hosts via API
 
 | Guide Metadata | Details |

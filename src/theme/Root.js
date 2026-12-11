@@ -1,15 +1,29 @@
 import React, { useEffect } from 'react';
 import { useLocation } from '@docusaurus/router';
 
+function isTrackingBlocked() {
+  if (typeof window === 'undefined') return true;
+  const host = window.location.hostname;
+  if (host === 'localhost' || host === '127.0.0.1') return true;
+  try {
+    if (window.localStorage?.getItem('skipgc') === 't') return true;
+  } catch {
+    // Ignore storage access errors in strict privacy modes
+  }
+  return false;
+}
+
 export default function Root({ children }) {
   const location = useLocation();
 
   // Track initial load and client-side Docusaurus route transitions
   useEffect(() => {
+    if (isTrackingBlocked()) return;
+
     const path = location.pathname + location.search;
 
     const sendCount = () => {
-      if (typeof window !== 'undefined' && window.goatcounter?.count) {
+      if (window.goatcounter?.count) {
         window.goatcounter.count({ path });
         return true;
       }
@@ -30,6 +44,8 @@ export default function Root({ children }) {
 
   // Track PDF downloads, OpenAPI spec downloads, API Playground opens, and outbound links
   useEffect(() => {
+    if (isTrackingBlocked()) return;
+
     const handleDocumentClick = (e) => {
       const anchor = e.target.closest('a');
       if (!anchor || !window.goatcounter?.count) return;

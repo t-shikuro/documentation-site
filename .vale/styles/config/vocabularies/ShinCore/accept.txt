@@ -29,6 +29,8 @@ SSH
 STIGs
 ShinCore
 TCP
+TED
+SHIN
 TLS
 TOTP
 UDP
@@ -51,3 +53,10 @@ sidebar_position
 smartcards
 unassessed
 timestamping
+doc_type
+system_scope
+last_reviewedOOMKilled
+Findability
+timestep
+ipykernel
+recertifications

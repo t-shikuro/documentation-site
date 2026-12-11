@@ -7,6 +7,7 @@ import React from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ShincorePromo from '@site/src/components/ShincorePromo';
 import BadgesBar from '@site/src/components/BadgesBar';
+import OnboardingJourneys from '@site/src/components/OnboardingJourneys';
 import styles from './index.module.css';
 
 function HomepageHeader() {
@@ -25,11 +26,11 @@ function HomepageHeader() {
           </Heading>
 
           <p className={styles.heroSubtitle}>
-            Enterprise Information Security &amp; Technical Documentation
+            Cloud-Native Platform, AI Infrastructure &amp; Technical Documentation
           </p>
 
           <p className={styles.heroDescription}>
-            ShinCore is a simulated enterprise environment showcasing content strategy, user-intent information architecture, taxonomy, and Docs-as-Code publishing workflows. Combining SEO discoverability, usability metrics, AI-assisted content development, and automated CI/CD governance, this site demonstrates how structured content streamlines engineering workflows and drives measurable operational impact.
+            ShinCore is a simulated enterprise platform showcasing user-intent information architecture, developer onboarding, modeling &amp; simulation workflows, and Docs-as-Code engineering. Combining interactive OpenAPI 3.1 sandboxes, AI/RAG retrieval corpora, and automated CI/CD governance, this portal demonstrates how structured content scales across engineering teams.
           </p>
 
           <div className={styles.heroLinks}>
@@ -54,14 +55,14 @@ function HomepageHeader() {
                 textDecoration: 'none',
               }}
             >
-              View on Github
+              View on GitHub
             </a>
           </div>
         </div>
 
         <img
           src={require('/static/img/raw-logo.png').default}
-          alt="Cybersecurity documentation portfolio hero graphic"
+          alt="ShinCore enterprise platform documentation hero graphic"
           className={styles.heroImage}
         />
       </div>
@@ -76,8 +77,8 @@ function PortfolioOverview() {
         <div className={styles.pageHeader}>
           <Heading as="h2">Documentation in Practice</Heading>
           <p>
-            Explore six core domains demonstrating user-intent taxonomy, live API sandboxes,
-            incident runbooks, AI/RAG retrieval standards, and automated Docs-as-Code pipelines.
+            Explore six core domains demonstrating developer onboarding, distributed simulation
+            workflows, live API sandboxes, AI/RAG retrieval standards, and automated Docs-as-Code pipelines.
           </p>
         </div>
 
@@ -86,10 +87,10 @@ function PortfolioOverview() {
             to="/docs/operational-workflows"
             className="docs-card docs-featured-card docs-fade-in"
           >
-            <h3>Operational Workflow Documentation</h3>
+            <h3>Operational &amp; Simulation Workflows</h3>
             <p>
-              Standardized incident triage runbooks, Mermaid escalation flowcharts, and repeatable
-              team handoffs structured to reduce MTTR and support escalations.
+              Distributed Modeling &amp; Simulation batch guides, multi-tenant JupyterHub GPU workspace
+              runbooks, and incident triage playbooks structured to reduce MTTR.
             </p>
           </Link>
 
@@ -97,10 +98,10 @@ function PortfolioOverview() {
             to="/docs/how-to-guides"
             className="docs-card docs-featured-card docs-fade-in"
           >
-            <h3>Docs-as-Code &amp; Tool Guidance</h3>
+            <h3>Developer &amp; Modeler Onboarding</h3>
             <p>
-              Task-based developer tutorials, CLI walkthroughs, and editorial refactoring case
-              studies integrated into containerized Git and CI/CD publishing workflows.
+              Task-based Kubernetes microservice deployment guides, modeler CLI manuals, and
+              containerized Docs-as-Code tutorials integrated into Git CI/CD workflows.
             </p>
           </Link>
 
@@ -119,10 +120,10 @@ function PortfolioOverview() {
             to="/docs/security-governance"
             className="docs-card docs-featured-card docs-fade-in"
           >
-            <h3>AI Governance &amp; Security Policies</h3>
+            <h3>AI / RAG Readiness &amp; Governance</h3>
             <p>
-              "Enterprise RAG chunking standards, build-time llms.txt / llms-full.txt AI corpora, and
-               NIST SP 800-53 / 800-63B security policies backed by automated CI validation gates."
+              Semantic H2/H3 chunking standards, build-time <code>llms.txt</code> / <code>llms-full.txt</code> AI corpora, and
+              NIST SP 800-53 / 800-63B security policies backed by automated CI validation gates.
             </p>
           </Link>
 
@@ -143,8 +144,8 @@ function PortfolioOverview() {
           >
             <h3>Reference, APIs &amp; Controlled Vocabulary</h3>
             <p>
-              OpenAPI 3.1 REST API references, searchable JSON enterprise glossary, CLI flag
-              lookups, and Vale-enforced style guides for editorial and translation consistency.
+              OpenAPI 3.1 REST API references, interactive API Playground, searchable JSON glossary,
+              and Vale-enforced style guides for editorial consistency.
             </p>
           </Link>
         </div>
@@ -158,14 +159,16 @@ export default function Home() {
   return (
     <Layout
       title={siteConfig.title}
-      description="Enterprise Information Security, Content Strategy & Docs-as-Code Portfolio"
+      description="Cloud-Native Platform, AI Infrastructure, Modeling & Simulation, and Docs-as-Code Portfolio"
     >
       <BadgesBar />
       <HomepageHeader />
       <main>
         <ShincorePromo />
+        <OnboardingJourneys />
         <PortfolioOverview />
       </main>
     </Layout>
   );
 }
+

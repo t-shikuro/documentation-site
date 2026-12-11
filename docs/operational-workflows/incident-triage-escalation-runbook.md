@@ -1,13 +1,16 @@
 ---
 id: incident-triage-escalation-runbook
-title: Security Incident Triage & Escalation Runbook
-sidebar_label: Incident Triage Runbook
+title: Security Incident Triage & Escalation playbook
+sidebar_label: Incident Triage playbook
 sidebar_position: 1
 description: Standard operating procedure for initial alert validation, severity classification, containment, and escalation within ShinCore Technologies.
 slug: /operational-workflows/incident-triage-escalation-runbook
+doc_type: operational-workflow
+system_scope: security-operations
+status: approved
+last_reviewed: 2026-12-11
 ---
-
-# Security Incident Triage & Escalation Runbook
+# Security Incident Triage & Escalation playbook
 
 | Document Control | Details |
 | :--- | :--- |
@@ -18,7 +21,7 @@ slug: /operational-workflows/incident-triage-escalation-runbook
 
 ## Purpose & Scope
 
-This runbook defines the standardized workflow for triaging, classifying, and escalating security alerts within the **ShinCore Technologies** hybrid-cloud environment. Following this procedure ensures consistent initial evidence preservation, prevents alert fatigue delays, and establishes clear escalation timelines during active security events.
+This playbook defines the standardized workflow for triaging, classifying, and escalating security alerts within the **ShinCore Technologies** hybrid-cloud environment. Following this procedure ensures consistent initial evidence preservation, prevents alert fatigue delays, and establishes clear escalation timelines during active security events.
 
 :::warning Evidence Preservation First
 Never reboot a compromised host or terminate active malicious processes before capturing volatile memory and active network connection states, unless directed by an Incident Commander to prevent imminent data destruction.

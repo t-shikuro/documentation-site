@@ -4,8 +4,11 @@ title: "Getting Started: Running the ShinCore Docs-as-Code Architecture Locally"
 sidebar_label: Local Docs-as-Code Tutorial
 sidebar_position: 1
 description: Step-by-step contributor onboarding tutorial for cloning, running, and validating the ShinCore Technologies Docusaurus portal locally using Docker Compose.
+doc_type: how-to-guide
+system_scope: platform-engineering
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Getting Started: Running the ShinCore Docs-as-Code Architecture Locally
 
 Welcome to the **ShinCore Technologies** documentation repository. Instead of editing pages in a legacy wiki, ShinCore manages all documentation as version-controlled Markdown, MDX, YAML, and JSON files inside Git.

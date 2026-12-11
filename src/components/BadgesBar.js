@@ -1,16 +1,17 @@
 import React from 'react';
 
 const PILLARS = [
-  'Docs-as-Code',
-  'Docusaurus v3',
-  'React & MDX',
-  'YAML & JSON Pipelines',
-  'Vale Style Linting',
-  'Technical Editing',
-  'API Playground',
-  'llms.txt & RAG Ready',
-  'Docker & GitHub Actions',
-  'Information Architecture',
+  { label: 'Docs-as-Code', highlight: false },
+  { label: 'Docusaurus v3', highlight: false },
+  { label: 'React & MDX', highlight: false },
+  { label: 'YAML & JSON Pipelines', highlight: false },
+  { label: 'Vale Style Linting', highlight: false },
+  { label: 'API Playground', highlight: true },
+  { label: 'llms.txt & RAG Ready', highlight: true },
+  { label: 'Kubernetes & JupyterHub', highlight: true },
+  { label: 'Modeling & Simulation', highlight: true },
+  { label: 'Docker & GitHub Actions', highlight: false },
+  { label: 'Information Architecture', highlight: false },
 ];
 
 export default function BadgesBar() {
@@ -20,29 +21,33 @@ export default function BadgesBar() {
         display: 'flex',
         justifyContent: 'center',
         flexWrap: 'wrap',
-        gap: '0.6rem',
-        padding: '0.85rem 1rem',
+        gap: '0.45rem',
+        padding: '0.75rem 1rem',
         backgroundColor: 'rgba(15, 23, 42, 0.85)',
         borderBottom: '1px solid rgba(56, 189, 248, 0.2)',
       }}
       aria-label="Core technologies and documentation standards"
     >
-      {PILLARS.map((item) => (
+      {PILLARS.map(({ label, highlight }) => (
         <span
-          key={item}
+          key={label}
           style={{
-            fontSize: '0.78rem',
+            fontSize: '0.74rem',
             fontWeight: 600,
-            letterSpacing: '0.03em',
-            padding: '0.3rem 0.85rem',
+            letterSpacing: '0.02em',
+            padding: '0.25rem 0.62rem',
             borderRadius: '9999px',
-            backgroundColor: 'rgba(56, 189, 248, 0.1)',
-            color: '#e2e8f0',
-            border: '1px solid rgba(56, 189, 248, 0.35)',
+            backgroundColor: highlight
+              ? 'rgba(45, 212, 191, 0.14)'
+              : 'rgba(56, 189, 248, 0.08)',
+            color: highlight ? '#99f6e4' : '#e2e8f0',
+            border: highlight
+              ? '1px solid rgba(45, 212, 191, 0.5)'
+              : '1px solid rgba(56, 189, 248, 0.3)',
             whiteSpace: 'nowrap',
           }}
         >
-          {item}
+          {label}
         </span>
       ))}
     </div>

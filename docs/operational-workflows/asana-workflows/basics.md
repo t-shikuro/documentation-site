@@ -3,8 +3,11 @@ title: "Workflow Basics"
 slug: /basics
 sidebar_position: 1
 description: Core Asana workflow concepts, automation building blocks, and fixed-deadline project characteristics.
+doc_type: operational-workflow
+system_scope: operations
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';

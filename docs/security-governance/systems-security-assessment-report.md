@@ -4,8 +4,11 @@ title: Systems Security Assessment Report — Core Identity & Telemetry Cluster
 sidebar_label: Systems Security Assessment
 sidebar_position: 5
 description: Technical security assessment, risk findings, and prioritized remediation roadmap for the ShinCore Technologies Core Identity & Telemetry Cluster.
+doc_type: governance-policy
+system_scope: security-governance
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Systems Security Assessment Report
 
 | Assessment Metadata | Details |

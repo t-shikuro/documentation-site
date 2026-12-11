@@ -106,15 +106,22 @@ const config = {
         },
       };
     },
-    function readTimesPlugin() {
+        function readTimesPlugin() {
       return {
         name: 'generate-read-times-plugin',
         async loadContent() {
+          const fs = require('fs');
           execFileSync('node', ['scripts/generate-read-times.js'], { stdio: 'inherit' });
           execFileSync('node', ['scripts/generate-llms-txt.js'], { stdio: 'inherit' });
+          const md = fs.readFileSync(path.join(__dirname, 'src/data/resume.md'), 'utf8');
+          fs.writeFileSync(
+            path.join(__dirname, 'src/data/resumeRaw.json'),
+            JSON.stringify({ markdown: md }),
+            'utf8'
+          );
         },
         getPathsToWatch() {
-          return ['docs/**/*.{md,mdx}'];
+          return ['docs/**/*.{md,mdx}', 'src/data/resume.md'];
         },
       };
     },

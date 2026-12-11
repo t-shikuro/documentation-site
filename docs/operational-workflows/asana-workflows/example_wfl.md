@@ -3,8 +3,11 @@ title: "A Simple Example of a Workflow"
 slug: /example-workflow
 sidebar_position: 4
 description: End-to-end example of an automated Asana content production and approval workflow driven by custom Status field rules.
+doc_type: operational-workflow
+system_scope: operations
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 import corepro from '../../../static/img/corepro.png';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

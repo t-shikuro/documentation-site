@@ -4,8 +4,11 @@ title: "Autonomous Edge Sensor Deployment & Safety Runbook"
 sidebar_label: Autonomous Edge Sensor Deployment
 sidebar_position: 3
 description: Field deployment, safety verification, edge compute provisioning, and telemetry validation runbook for ShinCore autonomous perimeter sensor nodes.
+doc_type: operational-workflow
+system_scope: operations
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Autonomous Edge Sensor Deployment & Safety Runbook
 
 | Runbook Metadata | Details |

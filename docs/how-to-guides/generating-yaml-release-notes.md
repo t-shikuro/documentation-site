@@ -4,8 +4,11 @@ title: Generating Automated Release Notes from YAML in Docusaurus
 sidebar_label: Generating YAML Release Notes
 sidebar_position: 2
 description: Learn how to store release notes as structured YAML data and render them automatically in a containerized Docusaurus site.
+doc_type: how-to-guide
+system_scope: platform-engineering
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Generating Automated Release Notes from YAML in Docusaurus
 
 Maintaining release notes directly inside long Markdown files often leads to inconsistent formatting, broken headings, and manual copy-paste errors. By separating **release data** (stored in a structured YAML file) from **presentation** (an MDX React template), you create a single source of truth that updates automatically every time your documentation site builds.

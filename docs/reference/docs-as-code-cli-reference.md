@@ -4,8 +4,11 @@ title: Docs-as-Code CLI Automation Reference
 sidebar_label: Docs-as-Code CLI Reference
 sidebar_position: 5
 description: Command syntax, CLI flags, exit codes, and CI/CD usage examples for ShinCore's doc_migrator.py and validate_docs.py automation utilities.
+doc_type: reference
+system_scope: developer-reference
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Docs-as-Code CLI Automation Reference
 
 | Tool Metadata | Details |

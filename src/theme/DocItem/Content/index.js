@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Content from '@theme-original/DocItem/Content';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import JourneyStepper from '@site/src/components/JourneyStepper';
 
 export default function ContentWrapper(props) {
   const [copied, setCopied] = useState(false);
@@ -74,7 +75,10 @@ export default function ContentWrapper(props) {
           llms-full.txt ↗
         </a>
       </div>
+
+      <JourneyStepper position="top" />
       <Content {...props} />
+      <JourneyStepper position="bottom" />
     </>
   );
 }

@@ -23,19 +23,19 @@ const SCENES = [
       'Zero-dependency Python CLI utilities validate YAML frontmatter and internal anchors on every build while compiling single-source Markdown into a print-ready PDF resume.',
     code: '$ python3 scripts/validate_docs.py && npm run build:resume\n✓ Structural Validation Passed (0 broken links) | PDF Compiled',
   },
-  {
+    {
     kicker: 'Interactive OpenAPI 3.1 & AI/RAG Readiness',
     headline: 'Live API Sandbox & Machine-Readable Corpora',
     subtext:
       'Test live REST endpoints in the browser via our OpenAPI 3.1 API Playground, or ingest stripped-Markdown /llms.txt and /llms-full.txt corpora built automatically for AI coding agents.',
-    code: '$ node scripts/generate-llms-txt.js\n✓ Generated static/llms.txt & static/llms-full.txt (29 documents)',
+    code: '$ node scripts/generate-llms-txt.js\n✓ Generated static/llms.txt & static/llms-full.txt (35 documents)',
   },
   {
     kicker: 'Explore the Portfolio',
     headline: 'Built for Clarity at Enterprise Scale',
     subtext:
-      'Browse the six documentation domains below—or launch the API Playground—to inspect operational runbooks, OpenAPI specs, AI/RAG governance, and content strategy briefs.',
-    code: '→ Ready: Select any domain below or open /api-explorer to test live requests.',
+      'Choose a role-based onboarding path or browse the six domains below to inspect Modeling & Simulation manuals, Kubernetes guides, OpenAPI specs, and AI/RAG governance.',
+    code: '→ Ready: Select an onboarding journey below or open /api-explorer to test live requests.',
   },
 ];
 

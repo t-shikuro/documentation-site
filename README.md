@@ -68,7 +68,9 @@ documentation-site/
 │   ├── css/custom.css                # Design tokens, responsive 3x2 grid layout, & theme-aware Mermaid styling
 │   ├── data/                         # Single-source releases.yaml, glossary_terms.json, resume.md, & md-to-pdf.config.js
 │   ├── pages/                        # Custom React landing page, Release Notes view, Resume view, & Contact page
-│   └── theme/Root.js                 # Client-side router & conversion event listener for GoatCounter telemetry
+│   └── theme
+│       ├── Root.js                   # Client-side router & conversion event listener for GoatCounter telemetry\n"
+│       └── DocItem/Content/index.js  # Per-page AI/RAG quick-action bar (Copy AI Prompt, llms.txt, llms-full.txt)"                 
 ├── static/
 │   ├── api/shincore-openapi.yaml     # Machine-readable OpenAPI 3.1.0 specification
 │   ├── img/                          # Brand assets, SVG badges, & social preview cards

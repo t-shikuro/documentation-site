@@ -3,8 +3,11 @@ title: "Quick Start Guide: Creating Rules in Asana"
 slug: /quickstart-rules
 sidebar_position: 3
 description: Step-by-step quick-start guide for building custom Trigger-Condition-Action automation rules in Asana projects.
+doc_type: operational-workflow
+system_scope: operations
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 import asana_rules from '../../../static/img/asana_rules.gif';
 import DocCardList from '@theme/DocCardList';
 

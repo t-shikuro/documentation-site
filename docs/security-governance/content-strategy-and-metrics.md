@@ -4,8 +4,11 @@ title: Documentation Content Strategy & Success Metrics
 sidebar_label: Content Strategy & Metrics
 sidebar_position: 7
 description: Strategic framework for documentation taxonomy, SEO discoverability, AI-assisted authoring, governance workflows, and usability metrics across ShinCore Technologies.
+doc_type: governance-policy
+system_scope: security-governance
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Documentation Content Strategy & Success Metrics
 
 | Strategy Metadata | Details |

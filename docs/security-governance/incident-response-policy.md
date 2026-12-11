@@ -3,8 +3,11 @@ title: Enterprise Incident Response Policy
 sidebar_label: Incident Response Policy
 sidebar_position: 3
 description: Enterprise incident response policy aligned with NIST SP 800-53 Rev. 5 (IR-1 through IR-8) and NIST SP 800-61 Rev. 3 governing security event triage, severity classification, containment, reporting, and post-incident reviews for ShinCore Technologies.
+doc_type: governance-policy
+system_scope: security-operations
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Enterprise Incident Response Policy
 
 ## Document Control

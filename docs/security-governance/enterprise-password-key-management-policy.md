@@ -4,8 +4,11 @@ title: Enterprise Password & Cryptographic Key Management Policy
 sidebar_label: Password & Key Management Policy
 sidebar_position: 4
 description: Mandatory authentication, password complexity, multi-factor authentication (MFA), and cryptographic key lifecycle standards for ShinCore Technologies.
+doc_type: governance-policy
+system_scope: security-governance
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Enterprise Password & Cryptographic Key Management Policy
 
 | Policy Metadata | Details |

@@ -1,0 +1,9 @@
+{
+  "label": "JupyterHub AI Workspaces",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "title": "JupyterHub AI Workspaces",
+    "description": "User quickstart, admin provisioning runbook, and troubleshooting guides for multi-tenant JupyterHub and GPU workspaces."
+  }
+}

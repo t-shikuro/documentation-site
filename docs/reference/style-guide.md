@@ -4,8 +4,11 @@ title: ShinCore Documentation Style Guide & Controlled Vocabulary
 sidebar_label: Style Guide & Vocabulary
 sidebar_position: 2
 description: Editorial standards, formatting conventions, voice guidelines, and approved terminology for ShinCore Technologies documentation.
+doc_type: reference
+system_scope: developer-reference
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # ShinCore Documentation Style Guide & Controlled Vocabulary
 
 This reference defines the editorial standards, formatting rules, and approved terminology used across all **ShinCore Technologies** documentation. Following these conventions ensures consistency across contributors, reduces translation and maintenance overhead, and improves scannability for technical and operational readers.

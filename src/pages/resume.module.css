@@ -1,0 +1,275 @@
+.pageWrapper {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+
+.topMetaBar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.resumeCard {
+  background: #111827;
+  border: 1px solid rgba(45, 212, 191, 0.18);
+  border-radius: 16px;
+  padding: 2.25rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.headerBanner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.name {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.35rem;
+  color: #f8fafc;
+}
+
+.headline {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #2dd4bf;
+  margin: 0 0 0.65rem;
+}
+
+.contactRow {
+  font-size: 0.88rem;
+  color: #94a3b8;
+}
+
+.contactRow a {
+  color: #cbd5e1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contactRow a:hover {
+  color: #2dd4bf;
+}
+
+.downloadBtn {
+  background: linear-gradient(135deg, #2dd4bf 0%, #0ea5e9 100%);
+  color: #0f172a !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.downloadBtn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.summaryBox {
+  padding: 1.25rem 0 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.summaryBox p:last-child {
+  margin-bottom: 0;
+}
+
+.twoColumnGrid {
+  display: grid;
+  grid-template-columns: 2.15fr 1fr;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  margin: 0 0 1rem;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #2dd4bf;
+  display: inline-block;
+}
+
+.jobCard,
+.sideCard {
+  background: #172033;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.jobHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.jobRole {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.jobCompany {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-top: 0.15rem;
+}
+
+.dateBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #2dd4bf;
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.bulletList {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.bulletList li {
+  margin-bottom: 0.5rem;
+}
+
+.sideList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.sideList li {
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sideList li:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.skillGroup {
+  margin-bottom: 1.1rem;
+}
+
+.skillGroup:last-child {
+  margin-bottom: 0;
+}
+
+.skillCategory {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin-bottom: 0.45rem;
+}
+
+.pillWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.skillPill {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(45, 212, 191, 0.22);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+}
+
+/* Light mode support */
+html[data-theme='light'] .resumeCard {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme='light'] .name,
+html[data-theme='light'] .jobRole {
+  color: #0f172a;
+}
+
+html[data-theme='light'] .headline {
+  color: #0d9488;
+}
+
+html[data-theme='light'] .summaryBox,
+html[data-theme='light'] .bulletList,
+html[data-theme='light'] .sideList {
+  color: #334155;
+}
+
+html[data-theme='light'] .jobCard,
+html[data-theme='light'] .sideCard {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme='light'] .skillPill {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(13, 148, 136, 0.3);
+}
+
+@media (max-width: 900px) {
+  .twoColumnGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .resumeCard {
+    padding: 1.35rem;
+  }
+}
+
+.headerBanner > div {
+  flex: 1;
+  min-width: 280px;
+}

@@ -4,8 +4,11 @@ title: Running Authorized Network Discovery Scans with Nmap
 sidebar_label: Running Nmap Discovery Scans
 sidebar_position: 3
 description: Step-by-step guide for executing authorized host discovery, service enumeration, and TLS cipher audits with Nmap in ShinCore Technologies.
+doc_type: how-to-guide
+system_scope: network-operations
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Running Authorized Network Discovery Scans with Nmap
 
 Security engineers and network administrators use **Nmap** (Network Mapper) to inventory active hosts, verify open ports, and detect unauthorized services across internal subnets. Running consistent, well-scoped scans ensures accurate asset visibility without disrupting production traffic or triggering false-positive intrusion alerts.

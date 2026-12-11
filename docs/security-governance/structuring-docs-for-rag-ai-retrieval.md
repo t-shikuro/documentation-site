@@ -4,8 +4,11 @@ title: Structuring Technical Documentation for Enterprise RAG & AI Retrieval
 sidebar_label: AI & RAG Content Architecture
 sidebar_position: 8
 description: Engineering and editorial standards for structuring Markdown, YAML frontmatter, and semantic chunk boundaries to improve Retrieval-Augmented Generation (RAG) accuracy across ShinCore Technologies.
+doc_type: governance-policy
+system_scope: ai-governance
+status: approved
+last_reviewed: 2026-12-11
 ---
-
 # Structuring Technical Documentation for Enterprise RAG & AI Retrieval
 
 | Standard Metadata | Details |
