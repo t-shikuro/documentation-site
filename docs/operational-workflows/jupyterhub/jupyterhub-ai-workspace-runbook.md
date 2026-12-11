@@ -1,6 +1,5 @@
-<!-- vale off -->
 ---
-id: jupyterhub-ai-workspace-runbook
+id: ai-workspace-runbook
 title: Provisioning & Troubleshooting Multi-Tenant JupyterHub AI Workspaces
 sidebar_label: Admin Provisioning Runbook
 sidebar_position: 2
@@ -10,8 +9,6 @@ system_scope: ai-infrastructure
 status: approved
 last_reviewed: 2026-12-11
 ---
-<!-- vale on -->
-
 | Runbook Metadata | Details |
 | :--- | :--- |
 | **Document ID** | `SOP-INFRA-AI-004` |

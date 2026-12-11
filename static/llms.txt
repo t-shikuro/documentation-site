@@ -32,9 +32,9 @@
 - [Configuring & Scaling Cloud-Native Modeling & Simulation Workloads](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/cloud-native-simulation-workloads): Operational guide for defining scenario manifests in YAML, scaling distributed container simulation workers on Kubernetes, and exporting telemetry artifacts.
 - [Security Incident Triage & Escalation playbook](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/incident-triage-escalation-runbook): Standard operating procedure for initial alert validation, severity classification, containment, and escalation within ShinCore Technologies.
 - [Operational Workflows](https://t-shikuro.github.io/documentation-site/docs/operational-workflows): Standard operating procedures (SOPs), incident runbooks, and repeatable handoff checklists designed for operational consistency across ShinCore Technologies.
-- [operational-workflows/jupyterhub/jupyterhub-ai-workspace-runbook](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/jupyterhub-ai-workspace-runbook)
-- [operational-workflows/jupyterhub/troubleshooting-workspaces](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/troubleshooting-workspaces)
-- [operational-workflows/jupyterhub/user-quickstart-faq](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/user-quickstart-faq)
+- [Provisioning & Troubleshooting Multi-Tenant JupyterHub AI Workspaces](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/jupyterhub-ai-workspace-runbook): Operational runbook for provisioning multi-tenant JupyterHub workspaces on Kubernetes, configuring GPU resource quotas, and resolving pod startup failures.
+- [Troubleshooting JupyterHub Workspace & Kernel Errors](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/troubleshooting-workspaces): Symptom-based troubleshooting guide for resolving JupyterHub server startup timeouts, `OOMKilled` kernels, Conda environment conflicts, and full storage volumes.
+- [Getting Started with ShinCore JupyterHub & Compute Workspaces](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/user-quickstart-faq): User onboarding guide and FAQ for launching JupyterLab compute workspaces, installing persistent Python packages, and accessing shared datasets.
 
 ## Reference
 

@@ -2049,21 +2049,11 @@ Standard operating procedures (SOPs), incident runbooks, and repeatable handoff 
 
 ---
 
-# operational-workflows/jupyterhub/jupyterhub-ai-workspace-runbook
+# Provisioning & Troubleshooting Multi-Tenant JupyterHub AI Workspaces
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/jupyterhub-ai-workspace-runbook
 
----
-id: jupyterhub-ai-workspace-runbook
-title: Provisioning & Troubleshooting Multi-Tenant JupyterHub AI Workspaces
-sidebar_label: Admin Provisioning Runbook
-sidebar_position: 2
-description: Operational runbook for provisioning multi-tenant JupyterHub workspaces on Kubernetes, configuring GPU resource quotas, and resolving pod startup failures.
-doc_type: runbook
-system_scope: ai-infrastructure
-status: approved
-last_reviewed: 2026-12-11
----
+> Operational runbook for provisioning multi-tenant JupyterHub workspaces on Kubernetes, configuring GPU resource quotas, and resolving pod startup failures.
 
 | Runbook Metadata | Details |
 | :--- | :--- |
@@ -2224,21 +2214,11 @@ When a user forces a server restart while a previous pod is still terminating, K
 
 ---
 
-# operational-workflows/jupyterhub/troubleshooting-workspaces
+# Troubleshooting JupyterHub Workspace & Kernel Errors
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/troubleshooting-workspaces
 
----
-id: troubleshooting-jupyterhub-workspaces
-title: Troubleshooting JupyterHub Workspace & Kernel Errors
-sidebar_label: Troubleshooting Workspaces
-sidebar_position: 3
-description: Symptom-based troubleshooting guide for resolving JupyterHub server startup timeouts, `OOMKilled` kernels, Conda environment conflicts, and full storage volumes.
-doc_type: troubleshooting
-system_scope: ai-infrastructure
-status: approved
-last_reviewed: 2026-12-11
----
+> Symptom-based troubleshooting guide for resolving JupyterHub server startup timeouts, `OOMKilled` kernels, Conda environment conflicts, and full storage volumes.
 
 | Guide Metadata | Details |
 | :--- | :--- |
@@ -2365,21 +2345,11 @@ A custom package installation or modified `~/.bashrc` file inside your persisten
 
 ---
 
-# operational-workflows/jupyterhub/user-quickstart-faq
+# Getting Started with ShinCore JupyterHub & Compute Workspaces
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/user-quickstart-faq
 
----
-id: jupyterhub-user-quickstart-faq
-title: Getting Started with ShinCore JupyterHub & Compute Workspaces
-sidebar_label: User Quickstart & FAQ
-sidebar_position: 1
-description: User onboarding guide and FAQ for launching JupyterLab compute workspaces, installing persistent Python packages, and accessing shared datasets.
-doc_type: how-to-guide
-system_scope: ai-infrastructure
-status: approved
-last_reviewed: 2026-12-11
----
+> User onboarding guide and FAQ for launching JupyterLab compute workspaces, installing persistent Python packages, and accessing shared datasets.
 
 | Guide Metadata | Details |
 | :--- | :--- |

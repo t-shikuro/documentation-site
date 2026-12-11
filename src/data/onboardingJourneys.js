@@ -28,7 +28,7 @@ export const JOURNEYS = {
         label: 'Post-Run Analytics & AI',
         title: 'JupyterHub Compute Workspaces',
         desc: 'Launch CPU/GPU JupyterLab workspaces, persist Conda environments, and aggregate simulation outputs at scale.',
-        to: '/docs/operational-workflows/jupyterhub/jupyterhub-user-quickstart-faq',
+        to: '/docs/operational-workflows/jupyterhub/user-quickstart-faq',
         cta: 'Launch Workspace Guide →',
       },
     ],
@@ -80,7 +80,7 @@ export const JOURNEYS = {
         label: 'Workspace Launch & Conda',
         title: 'JupyterHub User Quickstart & FAQ',
         desc: 'Select CPU or NVIDIA GPU profiles, persist custom Conda kernels on PVCs, and mount shared feature-store datasets.',
-        to: '/docs/operational-workflows/jupyterhub/jupyterhub-user-quickstart-faq',
+        to: '/docs/operational-workflows/jupyterhub/user-quickstart-faq',
         cta: 'Start Quickstart →',
       },
       {
@@ -88,7 +88,7 @@ export const JOURNEYS = {
         label: 'Cluster Quotas & Recovery',
         title: 'Admin Provisioning & Troubleshooting',
         desc: 'Configure Helm GPU profile limits, diagnose Pending pod scheduling, and recover OOMKilled or Conda environments.',
-        to: '/docs/operational-workflows/jupyterhub/jupyterhub-ai-workspace-runbook',
+        to: '/docs/operational-workflows/jupyterhub/ai-workspace-runbook',
         cta: 'View Admin Runbook →',
       },
       {

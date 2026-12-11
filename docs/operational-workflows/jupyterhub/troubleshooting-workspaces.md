@@ -1,6 +1,5 @@
-<!-- vale off -->
 ---
-id: troubleshooting-jupyterhub-workspaces
+id: troubleshooting-workspaces
 title: Troubleshooting JupyterHub Workspace & Kernel Errors
 sidebar_label: Troubleshooting Workspaces
 sidebar_position: 3
@@ -10,8 +9,6 @@ system_scope: ai-infrastructure
 status: approved
 last_reviewed: 2026-12-11
 ---
-<!-- vale on -->
-
 | Guide Metadata | Details |
 | :--- | :--- |
 | **Document ID** | `TSG-INFRA-AI-005` |

@@ -1,6 +1,5 @@
-<!-- vale off -->
 ---
-id: jupyterhub-user-quickstart-faq
+id: user-quickstart-faq
 title: Getting Started with ShinCore JupyterHub & Compute Workspaces
 sidebar_label: User Quickstart & FAQ
 sidebar_position: 1
@@ -10,8 +9,6 @@ system_scope: ai-infrastructure
 status: approved
 last_reviewed: 2026-12-11
 ---
-<!-- vale on -->
-
 | Guide Metadata | Details |
 | :--- | :--- |
 | **Document ID** | `QSG-INFRA-AI-001` |
