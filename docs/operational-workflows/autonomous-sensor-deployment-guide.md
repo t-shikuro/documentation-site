@@ -82,7 +82,7 @@ If the `SYS` LED flashes red, cut power immediately and inspect the LiDAR therma
    sudo shincore-edgectl enroll \
      --node-id "EDGE-PERIM-07" \
      --site "SECTOR-NORTH" \
-     --vault-addr "https://shincore.internal" \
+     --vault-addr "https://vault.shincore.internal" \
      --enforce-tls13
    ```
 
@@ -127,7 +127,7 @@ Confirm the node transmits encrypted detections to the central **ShinCore Threat
 1. Query the telemetry endpoint for the node's initial heartbeat alert (see the [ShinCore REST API Reference](/docs/reference/shincore-rest-api-reference)):
 
    ```bash
-   curl -sS -X GET "https://shincore.internal" \
+   curl -sS -X GET "https://sensors.shincore.internal/v1/nodes/edge-node-01" \
      -H "Authorization: Bearer \${SHINCORE_API_TOKEN}" \
      -H "Accept: application/json"
    ```

@@ -1,6 +1,6 @@
 # ShinCore Technologies Documentation
 
-> Enterprise information security architecture, REST API references, operational runbooks, and Docs-as-Code governance guides by Ted Shin.
+> Cloud-native platform, AI/JupyterHub infrastructure, modeling & simulation workflows, REST API references, and Docs-as-Code governance guides by Ted Shin.
 
 - Full Corpus: [llms-full.txt](https://t-shikuro.github.io/documentation-site/llms-full.txt)
 - OpenAPI 3.1 Specification: [shincore-openapi.yaml](https://t-shikuro.github.io/documentation-site/api/shincore-openapi.yaml)
@@ -16,6 +16,7 @@
 - [Modeler Onboarding Manual - Getting Started with ShinCore Simulation](https://t-shikuro.github.io/documentation-site/docs/how-to-guides/modeler-onboarding-quickstart): User onboarding manual for systems and physics modelers covering local CLI setup, model packaging, scenario execution, and result inspection.
 - [Quickstart: Query Alerts & Quarantine Hosts via API](https://t-shikuro.github.io/documentation-site/docs/how-to-guides/quickstart-threat-telemetry-api): Authenticate with OAuth 2.0, query active SIEM alerts, and isolate compromised hosts in under five minutes.
 - [Running Authorized Network Discovery Scans with Nmap](https://t-shikuro.github.io/documentation-site/docs/how-to-guides/running-nmap-network-discovery): Step-by-step guide for executing authorized host discovery, service enumeration, and TLS cipher audits with Nmap in ShinCore Technologies.
+- [Configuring Zero-Trust Mesh Networking & JSON Access Policies](https://t-shikuro.github.io/documentation-site/docs/how-to-guides/zero-trust-mesh-access-policies): Step-by-step developer guide for enrolling nodes into the ShinCore encrypted mesh network, assigning identity tags, and enforcing declarative JSON access control policies.
 
 ## Overview
 
@@ -30,7 +31,7 @@
 - [Quick Start Guide: Creating Rules in Asana](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows/quickstart_rules): Step-by-step quick-start guide for building custom Trigger-Condition-Action automation rules in Asana projects.
 - [Autonomous Edge Sensor Deployment & Safety Runbook](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/autonomous-sensor-deployment-guide): Field deployment, safety verification, edge compute provisioning, and telemetry validation runbook for ShinCore autonomous perimeter sensor nodes.
 - [Configuring & Scaling Cloud-Native Modeling & Simulation Workloads](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/cloud-native-simulation-workloads): Operational guide for defining scenario manifests in YAML, scaling distributed container simulation workers on Kubernetes, and exporting telemetry artifacts.
-- [Security Incident Triage & Escalation playbook](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/incident-triage-escalation-runbook): Standard operating procedure for initial alert validation, severity classification, containment, and escalation within ShinCore Technologies.
+- [Security Incident Triage & Escalation Runbook](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/incident-triage-escalation-runbook): Standard operating procedure for initial alert validation, severity classification, containment, and escalation within ShinCore Technologies.
 - [Operational Workflows](https://t-shikuro.github.io/documentation-site/docs/operational-workflows): Standard operating procedures (SOPs), incident runbooks, and repeatable handoff checklists designed for operational consistency across ShinCore Technologies.
 - [Provisioning & Troubleshooting Multi-Tenant JupyterHub AI Workspaces](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/jupyterhub-ai-workspace-runbook): Operational runbook for provisioning multi-tenant JupyterHub workspaces on Kubernetes, configuring GPU resource quotas, and resolving pod startup failures.
 - [Troubleshooting JupyterHub Workspace & Kernel Errors](https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/troubleshooting-workspaces): Symptom-based troubleshooting guide for resolving JupyterHub server startup timeouts, `OOMKilled` kernels, Conda environment conflicts, and full storage volumes.
@@ -38,7 +39,7 @@
 
 ## Reference
 
-- [Docs-as-Code CLI Automation Reference](https://t-shikuro.github.io/documentation-site/docs/reference/docs-as-code-cli-reference): Command syntax, CLI flags, exit codes, and CI/CD usage examples for ShinCore's doc_migrator.py and validate_docs.py automation utilities.
+- [Docs-as-Code CLI Automation Reference](https://t-shikuro.github.io/documentation-site/docs/reference/docs-as-code-cli-reference): Command syntax, CLI flags, exit codes, and CI/CD usage examples for ShinCore's doc_migrator.py, validate_docs.py, and generate-llms-txt.js automation utilities.
 - [Glossary](https://t-shikuro.github.io/documentation-site/docs/reference/glossary): Searchable definitions for technical writing, information architecture, and security operations.
 - [Reference & Standards](https://t-shikuro.github.io/documentation-site/docs/reference): Developer API references, CLI quick references, searchable enterprise glossary, and controlled vocabulary standards for ShinCore Technologies.
 - [Nmap Command & Flag Quick Reference](https://t-shikuro.github.io/documentation-site/docs/reference/nmap-cli-reference): Fast-lookup reference for Nmap host discovery, port scanning, service enumeration, NSE scripts, timing templates, and output flags used in ShinCore Technologies.
@@ -49,7 +50,7 @@
 
 - [Enterprise Access Control Policy](https://t-shikuro.github.io/documentation-site/docs/security-governance/access-control-policy): Enterprise access control policy aligned with NIST SP 800-53 Rev. 5 (AC-1 through AC-17) governing identity lifecycle, least privilege, and privileged access for ShinCore Technologies.
 - [Enterprise Configuration Management Policy](https://t-shikuro.github.io/documentation-site/docs/security-governance/configuration-management-policy): Enterprise configuration management policy aligned with NIST SP 800-53 Rev. 5 (CM-1 through CM-11) governing secure baselines, change control, configuration drift, and software inventories for ShinCore Technologies.
-- [Documentation Content Strategy & Success Metrics](https://t-shikuro.github.io/documentation-site/docs/security-governance/content-strategy-and-metrics): Strategic framework for documentation taxonomy, SEO discoverability, AI-assisted authoring, governance workflows, and usability metrics across ShinCore Technologies.
+- [Documentation Content Strategy & Success Metrics](https://t-shikuro.github.io/documentation-site/docs/security-governance/content-strategy-and-metrics): Strategic framework for documentation taxonomy, SEO discoverability, AI/RAG authoring workflows, governance gates, and usability metrics across ShinCore Technologies.
 - [Enterprise Password & Cryptographic Key Management Policy](https://t-shikuro.github.io/documentation-site/docs/security-governance/enterprise-password-key-management-policy): Mandatory authentication, password complexity, multi-factor authentication (MFA), and cryptographic key lifecycle standards for ShinCore Technologies.
 - [Enterprise Incident Response Policy](https://t-shikuro.github.io/documentation-site/docs/security-governance/incident-response-policy): Enterprise incident response policy aligned with NIST SP 800-53 Rev. 5 (IR-1 through IR-8) and NIST SP 800-61 Rev. 3 governing security event triage, severity classification, containment, reporting, and post-incident reviews for ShinCore Technologies.
 - [Security & Governance](https://t-shikuro.github.io/documentation-site/docs/security-governance): NIST-aligned enterprise security policies, systems risk assessments, AI/RAG retrieval standards, and documentation content strategy frameworks.

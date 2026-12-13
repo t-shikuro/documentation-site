@@ -10,6 +10,8 @@ status: approved
 last_reviewed: 2026-12-11
 ---
 
+# Modeler Onboarding Manual - Getting Started with ShinCore Simulation
+
 | Manual Metadata | Details |
 | :--- | :--- |
 | **Document ID** | `UM-MS-SIM-001` |
@@ -33,22 +35,34 @@ Before running your first scenario, review how the four core simulation building
 
 ---
 
-## 2. Step 1: Install and Authenticate the Simulation CLI
+## 2. Workstation Setup
 
-1. Sign in to your workstation and verify that you have **Docker** (`v24+`) and **Python** (`v3.11+`) installed locally.
-2. Install the **ShinCore CLI** (`shincore-cli`) from the internal package index:
+Before scaffolding a model or deploying workloads to Kubernetes, configure your local container/cluster toolchain and authenticate `shincore-cli`.
+
+### Install Core CLI Dependencies
+
+1. Install [Docker Desktop](https://docker.com) (`v24+`), [kubectl](https://kubernetes.io) (`v1.29+`), [Helm](https://helm.sh) (`v3.14+`), and **Python** (`v3.11+`) on your workstation.
+2. Install the **ShinCore CLI** (`shincore-cli` `v2.4+`) from the internal package index:
 
    ```bash
-   pip install --index-url https://shincore.internal shincore-cli
+   pip install --index-url https://pypi.shincore.internal/simple shincore-cli
    ```
 
-3. Authenticate your CLI session using your **ShinCore SSO** credentials and phishing-resistant **MFA**:
+3. Verify your local toolchain versions:
+
+   ```bash
+   docker --version && kubectl version --client && helm version --short && shincore-cli --version
+   ```
+
+### Authenticate via GitLab SSO and MFA
+
+1. Run `shincore-cli auth login --sso` to launch the browser-based OAuth 2.0 / OIDC login flow and complete authentication using a phishing-resistant hardware FIDO2 key (see [Password and Cryptographic Key Policies](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)):
 
    ```bash
    shincore-cli auth login --sso
    ```
 
-4. Verify your account permissions and default simulation workspace:
+2. Verify your active session token, RBAC permissions, and default simulation workspace:
 
    ```bash
    shincore-cli sim whoami
@@ -64,7 +78,7 @@ Before running your first scenario, review how the four core simulation building
 
 ---
 
-## 3. Step 2: Scaffold and Test a Baseline Model Locally
+## 3. Scaffold and Test a Baseline Model Locally
 
 Use the CLI starter template to generate a working model project and execute a single-trial smoke test on your laptop before submitting large batches to the cluster.
 
@@ -97,7 +111,7 @@ Use the CLI starter template to generate a working model project and execute a s
 
 ---
 
-## 4. Step 3: Publish Your Model Image and Run a Cluster Batch
+## 4. Publish Your Model Image and Run a Cluster Batch
 
 Once your local smoke test passes, publish an immutable version tag and submit a multi-trial Monte Carlo batch to the cluster.
 
@@ -159,5 +173,5 @@ Keep this quick-reference table handy for day-to-day simulation workflows:
 
 ## 6. Next Steps
 
-* **Analyze Results at Scale:** Open **ShinCore JupyterHub** (`https://shincore.internal`) and load `/home/jovyan/shared-data/sim-artifacts/sensor-coverage-baseline-v1/` to aggregate Parquet partitions without downloading large files locally.
-* **Scale Large Production Runs:** Review [Configuring & Scaling Cloud-Native Modeling & Simulation Workloads](../operational-workflows/cloud-native-simulation-workloads.md) for memory tuning, high-parallelism caps, and failure troubleshooting.
+* **Analyze Results at Scale:** Open **ShinCore JupyterHub** (`https://jupyterhub.shincore.internal`) and load `/home/jovyan/shared-data/sim-artifacts/sensor-coverage-baseline-v1/` to aggregate Parquet partitions without downloading large files locally.
+* **Scale Large Production Runs:** Review [Configuring & Scaling Cloud-Native Modeling & Simulation Workloads](../operational-workflows/cloud-native-simulation-workloads.md) for memory tuning, spot-node tolerations, and object-storage throughput.

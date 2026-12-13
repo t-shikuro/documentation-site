@@ -118,6 +118,16 @@
   gap: 1.15rem;
 }
 
+.stepsGridFour {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 768px) {
+  .stepsGridFour {
+    grid-template-columns: 1fr;
+  }
+}
+
 .stepCard {
   display: flex;
   flex-direction: column;
@@ -228,4 +238,3 @@ html[data-theme='light'] .stepDesc {
   padding: 4px;
   gap: 4px;
 }
-

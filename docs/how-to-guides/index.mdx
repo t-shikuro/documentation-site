@@ -3,6 +3,10 @@ id: index
 title: How-To Guides
 slug: /how-to-guides
 description: Step-by-step, task-oriented walkthroughs designed to help users configure tools, execute technical workflows, and troubleshoot common issues with confidence.
+doc_type: overview
+system_scope: developer-guides
+status: approved
+last_reviewed: 2026-12-11
 ---
 
 import DocCards from '@site/src/components/DocCards';
@@ -11,10 +15,68 @@ import DocCards from '@site/src/components/DocCards';
 
 Step-by-step, task-oriented walkthroughs designed to help users configure tools, execute technical workflows, and troubleshoot common issues with confidence.
 
+## Platform, Cloud & Security Guides
+
+Task-oriented onboarding and configuration walkthroughs for zero-trust networking, Kubernetes microservices, modeling & simulation, and API integrations.
+
 <DocCards
   items={[
     {
-      title: 'Running the ShinCore Docs-as-Code Architecture Locally',
+      title: 'Zero-Trust Mesh & ACL Policies',
+      to: '/docs/how-to-guides/zero-trust-mesh-access-policies',
+      icon: 'shield',
+      tag: 'Security & Networking',
+      meta: 'Network Policy',
+      description:
+        'Configure WireGuard mesh routing and declarative JSON ACL policies.',
+    },
+    {
+      title: 'Kubernetes Microservice Onboarding',
+      to: '/docs/how-to-guides/kubernetes-microservice-onboarding',
+      icon: 'workflow',
+      tag: 'Cloud-Native',
+      meta: 'Developer Guide',
+      description:
+        'Deploy, configure, and observe containerized workloads on Kubernetes.',
+    },
+    {
+      title: 'Modeler Onboarding Manual',
+      to: '/docs/how-to-guides/modeler-onboarding-quickstart',
+      icon: 'terminal',
+      tag: 'Modeling & Simulation',
+      meta: 'Modeler Guide',
+      description:
+        'Set up local simulation toolchains and run validated model baselines.',
+    },
+    {
+      title: 'API Quickstart & Troubleshooting',
+      to: '/docs/how-to-guides/quickstart-threat-telemetry-api',
+      icon: 'code',
+      tag: 'API & Integration',
+      meta: 'REST API',
+      description:
+        'Authenticate against REST endpoints and resolve common HTTP errors.',
+    },
+    {
+      title: 'Running Nmap Discovery Scans',
+      to: '/docs/how-to-guides/running-nmap-network-discovery',
+      icon: 'terminal',
+      tag: 'SecOps',
+      meta: 'Discovery Scan',
+      description:
+        'Execute host discovery, port scanning, and service enumeration safely.',
+    },
+  ]}
+/>
+
+## Docs-as-Code & Editorial Workflows
+
+Guides and case studies demonstrating containerized documentation builds, single-source YAML publishing, and structured technical editing.
+
+<DocCards
+  items={[
+    {
+      title: 'Local Docs-as-Code Tutorial',
       to: '/docs/how-to-guides/getting-started-docs-as-code-docker',
       icon: 'terminal',
       tag: 'Docker Onboarding',
@@ -23,7 +85,7 @@ Step-by-step, task-oriented walkthroughs designed to help users configure tools,
         'Step-by-step tutorial for cloning, running, and validating the containerized ShinCore Docusaurus portal locally using Docker Compose.',
     },
     {
-      title: 'Generating Automated Release Notes from YAML',
+      title: 'Generating YAML Release Notes',
       to: '/docs/how-to-guides/generating-yaml-release-notes',
       icon: 'workflow',
       tag: 'YAML Pipeline',
@@ -32,49 +94,13 @@ Step-by-step, task-oriented walkthroughs designed to help users configure tools,
         'Learn how to store release notes as structured YAML data and render them automatically in a containerized Docusaurus site.',
     },
     {
-      title: 'Running Authorized Network Discovery Scans with Nmap',
-      to: '/docs/how-to-guides/running-nmap-network-discovery',
-      icon: 'security',
-      tag: 'SecOps Tutorial',
-      meta: 'Network Discovery',
-      description:
-        'Step-by-step guide for executing authorized host discovery, service enumeration, and TLS cipher audits with Nmap.',
-    },
-    {
-      title: 'Refactoring Dense Engineering Notes into Task-Oriented Docs',
+      title: 'Content Refactoring Case Study',
       to: '/docs/how-to-guides/editorial-refactoring-case-study',
       icon: 'guide',
       tag: 'Case Study',
       meta: 'Before & After',
       description:
         'Before-and-after technical editing case study demonstrating information architecture, active voice, controlled vocabulary, and cognitive-load reduction.',
-    },
-    {
-      title: 'API Quickstart & Troubleshooting',
-      to: '/docs/how-to-guides/quickstart-threat-telemetry-api',
-      icon: 'api',
-      tag: 'Developer Quickstart',
-      meta: '5 Min Read',
-      description:
-        'Authenticate with OAuth 2.0, query open critical threat alerts, trigger automated host quarantine, and troubleshoot common HTTP errors.',
-    },
-    {
-      title: 'Deploying a Microservice to the Kubernetes Platform',
-      to: '/docs/how-to-guides/kubernetes-microservice-onboarding',
-      icon: 'terminal',
-      tag: 'Platform DevEx',
-      meta: 'Developer Onboarding',
-      description:
-        'Bootstrap a containerized microservice, configure Helm resource quotas and probes, and deploy to Kubernetes via GitLab CI/CD and ArgoCD.',
-    },
-    {
-      title: 'Modeler Onboarding Manual: Getting Started with ShinCore Simulation',
-      to: '/docs/how-to-guides/modeler-onboarding-quickstart',
-      icon: 'guide',
-      tag: 'M&S Manual',
-      meta: 'Modeler Onboarding',
-      description:
-        'User onboarding manual for systems and physics modelers covering local CLI setup, model packaging, scenario execution, and result inspection.',
     },
   ]}
 />

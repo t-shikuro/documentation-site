@@ -1103,6 +1103,13 @@ html[data-theme='dark'] .docusaurus-mermaid-container svg[id^="mermaid-"] .messa
   stroke: #25a7c1 !important;
 }
 
+/* Prevent Mermaid SVGs from shrinking text on narrow viewports */
+.docusaurus-mermaid-container svg {
+  max-width: 100%;
+  height: auto;
+  font-size: 15px !important;
+}
+
 /* Remove solid black JPEG bounding box on navbar logo in dark mode */
 html[data-theme='dark'] .navbar__logo img {
   mix-blend-mode: lighten;

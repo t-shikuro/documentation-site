@@ -9,10 +9,13 @@ system_scope: ai-infrastructure
 status: approved
 last_reviewed: 2026-12-11
 ---
+
+# Getting Started with ShinCore JupyterHub & Compute Workspaces
+
 | Guide Metadata | Details |
 | :--- | :--- |
 | **Document ID** | `QSG-INFRA-AI-001` |
-| **Portal URL** | `https://shincore.internal` |
+| **Portal URL** | `https://jupyterhub.shincore.internal` |
 | **Audience** | Data Scientists, ML Engineers, Research Analysts |
 | **Estimated Time** | 5 minutes |
 | **Last Reviewed** | December 11, 2026 |
@@ -23,7 +26,7 @@ last_reviewed: 2026-12-11
 
 ## 1. Launch Your First JupyterLab Workspace
 
-1. Navigate to `https://shincore.internal` and sign in using your **ShinCore SSO** credentials and phishing-resistant **MFA**.
+1. Navigate to `https://jupyterhub.shincore.internal` and sign in using your **ShinCore SSO** credentials and phishing-resistant **MFA** (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
 2. On the **Server Options** screen, select the compute profile that matches your workload:
    * **Standard Data Science (`4 vCPU, 16 GB RAM`):** Recommended for exploratory data analysis, SQL/Parquet queries, and CPU-based scikit-learn models. Starts in under **15 seconds**.
    * **AI & Embedding Compute (`8 vCPU, 32 GB RAM, 1x NVIDIA T4`):** Recommended for transformer fine-tuning, vector embedding generation, and PyTorch GPU workloads. May take up to **3 minutes** if the cluster scales a new GPU node.
@@ -58,10 +61,21 @@ Refresh your browser tab—**Python (nlp-project)** now appears as a selectable 
 
   ```bash
   cd /home/jovyan/work
-  git clone https://shincore.internal
+  git clone https://gitlab.shincore.internal/ml-research/rag-evaluation.git
   ```
 
+### Run Parameterized Notebooks via CLI (`papermill`)
+To execute a reproducible experiment or batch evaluation notebook headlessly inside your workspace terminal:
+
+```bash
+papermill /home/jovyan/work/eval_rag.ipynb /home/jovyan/work/output/eval_run_01.ipynb \
+  -p top_k 5 \
+  -p embedding_model "bge-large-en-v1.5"
+```
+
 ---
+
+
 
 ## 4. Frequently Asked Questions (FAQ)
 

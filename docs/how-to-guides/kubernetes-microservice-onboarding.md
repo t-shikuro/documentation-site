@@ -39,15 +39,22 @@ All services deploy declaratively through **GitOps**: developers push applicatio
 
 ## 2. Prerequisites
 
-Before bootstrapping your service repository, confirm that:
+Before bootstrapping your service repository, complete the following setup steps and verify your local toolchain:
 
-1. You belong to your product team's GitLab **SSO** group with phishing-resistant **MFA** active.
-2. You have installed **Docker**, **`kubectl`**, **`helm`**, and **`shincore-cli`** (`v2.4+`) on your workstation.
-3. You have requested a staging namespace (`team-<service>-stage`) through the internal Platform Service Catalog.
+* **Identity & Access:** Ensure your account belongs to your product team's GitLab SSO group with phishing-resistant MFA active (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
+* **Workstation CLI Toolchain:** Install [Docker](https://docker.com), [kubectl](https://kubernetes.io), [Helm](https://helm.sh), and `shincore-cli` (`v2.4+`, see [Modeler Onboarding Manual](/docs/how-to-guides/modeler-onboarding-quickstart#2-workstation-setup)).
+* **Staging Namespace:** Request a `team-<service>-stage` namespace through the internal Platform Service Catalog.
+
+Verify your local toolchain versions before continuing:
+
+```bash
+docker --version && kubectl version --client && helm version --short && shincore-cli --version
+```
+
 
 ---
 
-## 3. Step 1: Bootstrap the Service Repository
+## 3. Bootstrap the Service Repository
 
 Use `shincore-cli` to generate a compliant microservice repository pre-configured with a multi-stage `Dockerfile`, health endpoints, and a `.gitlab-ci.yml` pipeline:
 
@@ -82,7 +89,7 @@ Use `shincore-cli` to generate a compliant microservice repository pre-configure
 
 ---
 
-## 4. Step 2: Configure Helm Values and Resource Quotas
+## 4. Configure Helm Values and Resource Quotas
 
 Every microservice deployed to `k8s-apps-stage-01` must declare explicit CPU/memory limits and liveness probes so Kubernetes can route traffic and recover unresponsive pods automatically.
 
@@ -129,7 +136,7 @@ Admission webhooks on `k8s-apps-stage-01` reject pods that omit `resources.limit
 
 ---
 
-## 5. Step 3: Trigger CI/CD Build and Staging Deployment
+## 5. Trigger CI/CD Build and Staging Deployment
 
 1. Create a feature branch, commit your scaffolded configuration, and push to GitLab:
 
@@ -169,7 +176,7 @@ Within **2 minutes** of merging to `main`, ArgoCD syncs `telemetry-enricher` int
 2. Query the live staging health endpoint over **TLS 1.3** to verify ingress routing:
 
    ```bash
-   curl -s https://shincore.internal
+   curl -s https://telemetry-enricher.stage.shincore.internal/healthz
    ```
 
    Expected JSON response:

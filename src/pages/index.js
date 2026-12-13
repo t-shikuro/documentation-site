@@ -30,8 +30,9 @@ function HomepageHeader() {
           </p>
 
           <p className={styles.heroDescription}>
-            ShinCore is a simulated enterprise platform showcasing user-intent information architecture, developer onboarding, modeling &amp; simulation workflows, and Docs-as-Code engineering. Combining interactive OpenAPI 3.1 sandboxes, AI/RAG retrieval corpora, and automated CI/CD governance, this portal demonstrates how structured content scales across engineering teams.
+            A simulated enterprise platform showcasing user-intent information architecture, developer onboarding, and Docs-as-Code pipelines—complete with live OpenAPI 3.1 sandboxes and agent-ready <code>llms.txt</code> corpora.
           </p>
+
 
           <div className={styles.heroLinks}>
             <Link className={styles.primaryButton} to="/docs/">

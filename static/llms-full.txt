@@ -8,6 +8,8 @@
 
 Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/editorial-refactoring-case-study
 
+Metadata: doc_type: how-to-guide | system_scope: platform-engineering | status: approved | last_reviewed: 2026-12-11
+
 > Before-and-after technical editing case study demonstrating information architecture, active voice, controlled vocabulary, and cognitive-load reduction.
 
 # Case Study: Refactoring Dense Engineering Notes into Task-Oriented Docs
@@ -99,6 +101,8 @@ Here is the refactored procedure published to the **ShinCore Operational Workflo
 # Generating Automated Release Notes from YAML in Docusaurus
 
 Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/generating-yaml-release-notes
+
+Metadata: doc_type: how-to-guide | system_scope: platform-engineering | status: approved | last_reviewed: 2026-12-11
 
 > Learn how to store release notes as structured YAML data and render them automatically in a containerized Docusaurus site.
 
@@ -282,6 +286,8 @@ docker compose up -d --build
 
 Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/getting-started-docs-as-code-docker
 
+Metadata: doc_type: how-to-guide | system_scope: platform-engineering | status: approved | last_reviewed: 2026-12-11
+
 > Step-by-step contributor onboarding tutorial for cloning, running, and validating the ShinCore Technologies Docusaurus portal locally using Docker Compose.
 
 # Getting Started: Running the ShinCore Docs-as-Code Architecture Locally
@@ -297,11 +303,12 @@ In this tutorial, you will launch a live local preview of the documentation port
 
 ## Prerequisites
 
-Before starting, confirm your workstation has these three tools installed:
+Before starting, confirm your workstation has the following access and tools configured:
 
-* **Git** (`2.40+`) for version control
-* **Docker Desktop** or **Docker Engine** with the **Docker Compose** plugin (`v2.20+`)
-* A code editor such as **Visual Studio Code**
+* **Identity & Access:** Ensure your GitLab/GitHub account has phishing-resistant MFA enabled (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
+* **Git (`2.40+`):** Installed and configured with SSH commit signing (see [Key Separation & Revocation](/docs/security-governance/enterprise-password-key-management-policy#42-key-separation--revocation)).
+* **Container Runtime:** [Docker Desktop](https://docker.com) or Docker Engine with the Docker Compose plugin (`v2.20+`, see [Workstation Setup](/docs/how-to-guides/modeler-onboarding-quickstart#2-workstation-setup)).
+* **Code Editor:** [Visual Studio Code](https://visualstudio.com) (or your preferred Markdown-capable editor).
 
 ---
 
@@ -310,7 +317,7 @@ Before starting, confirm your workstation has these three tools installed:
 1. Open your terminal and clone the `documentation-site` repository:
 
    ```bash
-   git clone https://github.com
+   git clone git@github.com:t-shikuro/documentation-site.git
    cd documentation-site
    ```
 
@@ -347,7 +354,7 @@ Running Docusaurus inside Docker eliminates host Node.js version conflicts and m
 
    Wait until the terminal displays `[SUCCESS] Docusaurus website is running at: http://localhost:3000/documentation-site/`.
 
-3. Open **`http://localhost:3000/documentation-site/`** in your browser. Changes you save locally hot-reload automatically.
+3. Open `http://localhost:3000/documentation-site/` in your browser. Changes you save locally hot-reload automatically—if cached styles or build-time JSON data do not update immediately, press `Cmd+Shift+R` (macOS) or `Ctrl+Shift+R` (Windows/Linux) to hard-reload the page.
 
 ---
 
@@ -359,10 +366,10 @@ ShinCore decouples recurring release notes from React layout code so writers can
 2. Add a temporary test entry at the top of the file:
 
    ```yaml
-   - version: "1.8.1-preview"
-     date: "2026-12-08"
-     added:
-       - "Verified local Docs-as-Code hot reloading using Docker Compose."
+   - version: "x.y.z-preview" #substitute x.y.z for next release
+      date: "2026-12-11"
+      added:
+         - "Verified local Docs-as-Code hot reloading using Docker Compose."
    ```
 
 3. Save the file (`Ctrl + S` or `Cmd + S`) and navigate to **`http://localhost:3000/documentation-site/release-notes`** in your browser. Confirm your new release card renders automatically at the top of the changelog.
@@ -378,10 +385,9 @@ ShinCore decouples recurring release notes from React layout code so writers can
 
 Every pull request and push to `main` runs three automated checks in `.github/workflows/deploy.yml` before publishing to GitHub Pages:
 
-1. **Prose & Controlled Vocabulary Linting (`Vale`):** Scans all files in `docs/` against `.vale/styles/ShinCore/ControlledVocabulary.yml` (blocking deprecated terms such as `whitelist` or `2FA`) and `AvoidPassiveVoice.yml` (highlighting passive phrasing).
-
-2. **Metadata & Internal Link Validation (`scripts/validate_docs.py`):** Runs a zero-dependency Python CLI check verifying required YAML frontmatter (`title`, `description`), relative links, `/docs/` routes, JSX `` targets, and `#heading` anchor slugs.
-3. **Production Build & Single-Source Artifacts (`npm run build`):** Regenerates reading-time badges, compiles `src/data/resume.md` into `static/resume/Ted_Shin_Resume.pdf`, and builds all MDX components and Mermaid diagrams (`onBrokenLinks: 'throw'`).
+* **Prose & Controlled Vocabulary Linting (Vale):** Scans all files in `docs/` against `.vale/styles/ShinCore/ControlledVocabulary.yml` (blocking deprecated terms such as `whitelist` or `2FA`) and `AvoidPassiveVoice.yml` (highlighting passive phrasing).
+* **Metadata & Internal Link Validation (`scripts/validate_docs.py`):** Runs a zero-dependency Python CLI check verifying standardized 9-field RAG YAML frontmatter (`title`, `description`, `doc_type`, `system_scope`, `status`, `last_reviewed`), relative links, `/docs/` routes, JSX `` targets, and `#heading` anchor slugs.
+* **Production Build & Single-Source Artifacts (`npm run build`):** Regenerates reading-time badges and `llms.txt` / `llms-full.txt` AI retrieval corpora, and builds all MDX components and Mermaid diagrams (`onBrokenLinks: 'throw'`).
 
 :::tip Skip Intentional Anti-Pattern Examples in Vale
 When documenting prohibited terms inside style guides or before-and-after editing case studies, wrap those lines in `` and `` HTML comments so Vale ignores intentional examples while linting the rest of the file.
@@ -411,85 +417,29 @@ docker compose down
 
 Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides
 
+Metadata: doc_type: overview | system_scope: developer-guides | status: approved | last_reviewed: 2026-12-11
+
 > Step-by-step, task-oriented walkthroughs designed to help users configure tools, execute technical workflows, and troubleshoot common issues with confidence.
 
 # How-To Guides
 
 Step-by-step, task-oriented walkthroughs designed to help users configure tools, execute technical workflows, and troubleshoot common issues with confidence.
 
-<DocCards
-  items={[
-    {
-      title: 'Running the ShinCore Docs-as-Code Architecture Locally',
-      to: '/docs/how-to-guides/getting-started-docs-as-code-docker',
-      icon: 'terminal',
-      tag: 'Docker Onboarding',
-      meta: 'Contributor Guide',
-      description:
-        'Step-by-step tutorial for cloning, running, and validating the containerized ShinCore Docusaurus portal locally using Docker Compose.',
-    },
-    {
-      title: 'Generating Automated Release Notes from YAML',
-      to: '/docs/how-to-guides/generating-yaml-release-notes',
-      icon: 'workflow',
-      tag: 'YAML Pipeline',
-      meta: 'Single-Source Docs',
-      description:
-        'Learn how to store release notes as structured YAML data and render them automatically in a containerized Docusaurus site.',
-    },
-    {
-      title: 'Running Authorized Network Discovery Scans with Nmap',
-      to: '/docs/how-to-guides/running-nmap-network-discovery',
-      icon: 'security',
-      tag: 'SecOps Tutorial',
-      meta: 'Network Discovery',
-      description:
-        'Step-by-step guide for executing authorized host discovery, service enumeration, and TLS cipher audits with Nmap.',
-    },
-    {
-      title: 'Refactoring Dense Engineering Notes into Task-Oriented Docs',
-      to: '/docs/how-to-guides/editorial-refactoring-case-study',
-      icon: 'guide',
-      tag: 'Case Study',
-      meta: 'Before & After',
-      description:
-        'Before-and-after technical editing case study demonstrating information architecture, active voice, controlled vocabulary, and cognitive-load reduction.',
-    },
-    {
-      title: 'API Quickstart & Troubleshooting',
-      to: '/docs/how-to-guides/quickstart-threat-telemetry-api',
-      icon: 'api',
-      tag: 'Developer Quickstart',
-      meta: '5 Min Read',
-      description:
-        'Authenticate with OAuth 2.0, query open critical threat alerts, trigger automated host quarantine, and troubleshoot common HTTP errors.',
-    },
-    {
-      title: 'Deploying a Microservice to the Kubernetes Platform',
-      to: '/docs/how-to-guides/kubernetes-microservice-onboarding',
-      icon: 'terminal',
-      tag: 'Platform DevEx',
-      meta: 'Developer Onboarding',
-      description:
-        'Bootstrap a containerized microservice, configure Helm resource quotas and probes, and deploy to Kubernetes via GitLab CI/CD and ArgoCD.',
-    },
-    {
-      title: 'Modeler Onboarding Manual: Getting Started with ShinCore Simulation',
-      to: '/docs/how-to-guides/modeler-onboarding-quickstart',
-      icon: 'guide',
-      tag: 'M&S Manual',
-      meta: 'Modeler Onboarding',
-      description:
-        'User onboarding manual for systems and physics modelers covering local CLI setup, model packaging, scenario execution, and result inspection.',
-    },
-  ]}
-/>
+## Platform, Cloud & Security Guides
+
+Task-oriented onboarding and configuration walkthroughs for zero-trust networking, Kubernetes microservices, modeling & simulation, and API integrations.
+
+## Docs-as-Code & Editorial Workflows
+
+Guides and case studies demonstrating containerized documentation builds, single-source YAML publishing, and structured technical editing.
 
 ---
 
 # Developer Onboarding - Deploying a Microservice to the Kubernetes Platform
 
 Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/kubernetes-microservice-onboarding
+
+Metadata: doc_type: how-to-guide | system_scope: platform-engineering | status: approved | last_reviewed: 2026-12-11
 
 > End-to-end developer onboarding guide for bootstrapping a microservice, configuring Helm values, and deploying to ShinCore Kubernetes via GitLab CI/CD.
 
@@ -522,15 +472,21 @@ All services deploy declaratively through **GitOps**: developers push applicatio
 
 ## 2. Prerequisites
 
-Before bootstrapping your service repository, confirm that:
+Before bootstrapping your service repository, complete the following setup steps and verify your local toolchain:
 
-1. You belong to your product team's GitLab **SSO** group with phishing-resistant **MFA** active.
-2. You have installed **Docker**, **`kubectl`**, **`helm`**, and **`shincore-cli`** (`v2.4+`) on your workstation.
-3. You have requested a staging namespace (`team-<service>-stage`) through the internal Platform Service Catalog.
+* **Identity & Access:** Ensure your account belongs to your product team's GitLab SSO group with phishing-resistant MFA active (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
+* **Workstation CLI Toolchain:** Install [Docker](https://docker.com), [kubectl](https://kubernetes.io), [Helm](https://helm.sh), and `shincore-cli` (`v2.4+`, see [Modeler Onboarding Manual](/docs/how-to-guides/modeler-onboarding-quickstart#2-workstation-setup)).
+* **Staging Namespace:** Request a `team-<service>-stage` namespace through the internal Platform Service Catalog.
+
+Verify your local toolchain versions before continuing:
+
+```bash
+docker --version && kubectl version --client && helm version --short && shincore-cli --version
+```
 
 ---
 
-## 3. Step 1: Bootstrap the Service Repository
+## 3. Bootstrap the Service Repository
 
 Use `shincore-cli` to generate a compliant microservice repository pre-configured with a multi-stage `Dockerfile`, health endpoints, and a `.gitlab-ci.yml` pipeline:
 
@@ -565,7 +521,7 @@ Use `shincore-cli` to generate a compliant microservice repository pre-configure
 
 ---
 
-## 4. Step 2: Configure Helm Values and Resource Quotas
+## 4. Configure Helm Values and Resource Quotas
 
 Every microservice deployed to `k8s-apps-stage-01` must declare explicit CPU/memory limits and liveness probes so Kubernetes can route traffic and recover unresponsive pods automatically.
 
@@ -612,7 +568,7 @@ Admission webhooks on `k8s-apps-stage-01` reject pods that omit `resources.limit
 
 ---
 
-## 5. Step 3: Trigger CI/CD Build and Staging Deployment
+## 5. Trigger CI/CD Build and Staging Deployment
 
 1. Create a feature branch, commit your scaffolded configuration, and push to GitLab:
 
@@ -652,7 +608,7 @@ Within **2 minutes** of merging to `main`, ArgoCD syncs `telemetry-enricher` int
 2. Query the live staging health endpoint over **TLS 1.3** to verify ingress routing:
 
    ```bash
-   curl -s https://shincore.internal
+   curl -s https://telemetry-enricher.stage.shincore.internal/healthz
    ```
 
    Expected JSON response:
@@ -681,7 +637,11 @@ Within **2 minutes** of merging to `main`, ArgoCD syncs `telemetry-enricher` int
 
 Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/modeler-onboarding-quickstart
 
+Metadata: doc_type: how-to-guide | system_scope: modeling-simulation | status: approved | last_reviewed: 2026-12-11
+
 > User onboarding manual for systems and physics modelers covering local CLI setup, model packaging, scenario execution, and result inspection.
+
+# Modeler Onboarding Manual - Getting Started with ShinCore Simulation
 
 | Manual Metadata | Details |
 | :--- | :--- |
@@ -706,22 +666,34 @@ Before running your first scenario, review how the four core simulation building
 
 ---
 
-## 2. Step 1: Install and Authenticate the Simulation CLI
+## 2. Workstation Setup
 
-1. Sign in to your workstation and verify that you have **Docker** (`v24+`) and **Python** (`v3.11+`) installed locally.
-2. Install the **ShinCore CLI** (`shincore-cli`) from the internal package index:
+Before scaffolding a model or deploying workloads to Kubernetes, configure your local container/cluster toolchain and authenticate `shincore-cli`.
+
+### Install Core CLI Dependencies
+
+1. Install [Docker Desktop](https://docker.com) (`v24+`), [kubectl](https://kubernetes.io) (`v1.29+`), [Helm](https://helm.sh) (`v3.14+`), and **Python** (`v3.11+`) on your workstation.
+2. Install the **ShinCore CLI** (`shincore-cli` `v2.4+`) from the internal package index:
 
    ```bash
-   pip install --index-url https://shincore.internal shincore-cli
+   pip install --index-url https://pypi.shincore.internal/simple shincore-cli
    ```
 
-3. Authenticate your CLI session using your **ShinCore SSO** credentials and phishing-resistant **MFA**:
+3. Verify your local toolchain versions:
+
+   ```bash
+   docker --version && kubectl version --client && helm version --short && shincore-cli --version
+   ```
+
+### Authenticate via GitLab SSO and MFA
+
+1. Run `shincore-cli auth login --sso` to launch the browser-based OAuth 2.0 / OIDC login flow and complete authentication using a phishing-resistant hardware FIDO2 key (see [Password and Cryptographic Key Policies](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)):
 
    ```bash
    shincore-cli auth login --sso
    ```
 
-4. Verify your account permissions and default simulation workspace:
+2. Verify your active session token, RBAC permissions, and default simulation workspace:
 
    ```bash
    shincore-cli sim whoami
@@ -737,7 +709,7 @@ Before running your first scenario, review how the four core simulation building
 
 ---
 
-## 3. Step 2: Scaffold and Test a Baseline Model Locally
+## 3. Scaffold and Test a Baseline Model Locally
 
 Use the CLI starter template to generate a working model project and execute a single-trial smoke test on your laptop before submitting large batches to the cluster.
 
@@ -770,7 +742,7 @@ Use the CLI starter template to generate a working model project and execute a s
 
 ---
 
-## 4. Step 3: Publish Your Model Image and Run a Cluster Batch
+## 4. Publish Your Model Image and Run a Cluster Batch
 
 Once your local smoke test passes, publish an immutable version tag and submit a multi-trial Monte Carlo batch to the cluster.
 
@@ -832,14 +804,16 @@ Keep this quick-reference table handy for day-to-day simulation workflows:
 
 ## 6. Next Steps
 
-* **Analyze Results at Scale:** Open **ShinCore JupyterHub** (`https://shincore.internal`) and load `/home/jovyan/shared-data/sim-artifacts/sensor-coverage-baseline-v1/` to aggregate Parquet partitions without downloading large files locally.
-* **Scale Large Production Runs:** Review [Configuring & Scaling Cloud-Native Modeling & Simulation Workloads](../operational-workflows/cloud-native-simulation-workloads.md) for memory tuning, high-parallelism caps, and failure troubleshooting.
+* **Analyze Results at Scale:** Open **ShinCore JupyterHub** (`https://jupyterhub.shincore.internal`) and load `/home/jovyan/shared-data/sim-artifacts/sensor-coverage-baseline-v1/` to aggregate Parquet partitions without downloading large files locally.
+* **Scale Large Production Runs:** Review [Configuring & Scaling Cloud-Native Modeling & Simulation Workloads](../operational-workflows/cloud-native-simulation-workloads.md) for memory tuning, spot-node tolerations, and object-storage throughput.
 
 ---
 
 # Quickstart: Query Alerts & Quarantine Hosts via API
 
 Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/quickstart-threat-telemetry-api
+
+Metadata: doc_type: how-to-guide | system_scope: developer-api | status: approved | last_reviewed: 2026-12-11
 
 > Authenticate with OAuth 2.0, query active SIEM alerts, and isolate compromised hosts in under five minutes.
 
@@ -866,16 +840,16 @@ This guide shows you how to authenticate with the **ShinCore Security Operations
 
 * An active ShinCore service account with `alerts:read` and `hosts:isolate` OAuth scopes.
 * `curl` (`7.68+`) or Python `3.10+` with the `requests` library installed.
-* Network access to the ShinCore Security Operations Gateway (`https://shincore.internal`).
+* Network access to the ShinCore Security Operations Gateway (`https://api.shincore.internal/v1`).
 
 ---
 
-## 2. Step 1: Export Environment Variables
+## 2. Export Environment Variables
 
 Retrieve a scoped 24-hour OAuth 2.0 bearer token from `vault.shincore.internal` and store it in shell environment variables:
 
 ```bash
-export SHINCORE_API_URL="https://shincore.internal"
+export SHINCORE_API_URL="https://api.shincore.internal/v1"
 export SHINCORE_API_TOKEN="eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.sandbox_token"
 ```
 
@@ -885,13 +859,13 @@ Never commit bearer tokens to Git repositories. Rotate service tokens every 24 h
 
 ---
 
-## 3. Step 2: Query Open `SEV-1` Alerts
+## 3. Query Open `SEV-1` Alerts
 
 Send a `GET` request to `/alerts` to retrieve active `SEV-1` detections:
 
 ```bash
-curl -sS -X GET "\${SHINCORE_API_URL}/alerts?severity=SEV-1&status=open&limit=10" \
-  -H "Authorization: Bearer \${SHINCORE_API_TOKEN}" \
+curl -sS -X GET "${SHINCORE_API_URL}/alerts?severity=SEV-1&status=open&limit=10" \
+  -H "Authorization: Bearer ${SHINCORE_API_TOKEN}" \
   -H "Accept: application/json"
 ```
 
@@ -917,13 +891,13 @@ curl -sS -X GET "\${SHINCORE_API_URL}/alerts?severity=SEV-1&status=open&limit=10
 
 ---
 
-## 4. Step 3: Trigger Automated Host Quarantine
+## 4. Trigger Automated Host Quarantine
 
-Use the `host_id` returned in Step 2 (`tel-gw-01.shincore.internal`) to isolate the host while preserving jump-host Secure Shell (SSH) access:
+Use the `host_id` returned in Section 3 (`tel-gw-01.shincore.internal`) to isolate the host while preserving jump-host Secure Shell (SSH) access:
 
 ```bash
-curl -sS -X POST "\${SHINCORE_API_URL}/hosts/tel-gw-01.shincore.internal/quarantine" \
-  -H "Authorization: Bearer \${SHINCORE_API_TOKEN}" \
+curl -sS -X POST "${SHINCORE_API_URL}/hosts/tel-gw-01.shincore.internal/quarantine" \
+  -H "Authorization: Bearer ${SHINCORE_API_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
     "incident_id": "INC-2026-0419",
@@ -964,8 +938,8 @@ Use the table below to diagnose and resolve common HTTP error responses returned
 If `curl` fails before returning an HTTP status code, verify DNS resolution and TLS `1.3` negotiation:
 
 ```bash
-curl -Iv --tlsv1.3 "\${SHINCORE_API_URL}/alerts?limit=1" \
-  -H "Authorization: Bearer \${SHINCORE_API_TOKEN}"
+curl -Iv --tlsv1.3 "${SHINCORE_API_URL}/alerts?limit=1" \
+  -H "Authorization: Bearer ${SHINCORE_API_TOKEN}"
 ```
 
 ---
@@ -973,6 +947,8 @@ curl -Iv --tlsv1.3 "\${SHINCORE_API_URL}/alerts?limit=1" \
 # Running Authorized Network Discovery Scans with Nmap
 
 Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/running-nmap-network-discovery
+
+Metadata: doc_type: how-to-guide | system_scope: network-operations | status: approved | last_reviewed: 2026-12-11
 
 > Step-by-step guide for executing authorized host discovery, service enumeration, and TLS cipher audits with Nmap in ShinCore Technologies.
 
@@ -990,7 +966,7 @@ Only execute Nmap scans against subnets listed in your approved change ticket an
 
 Before starting a scan, confirm you have:
 
-* **Nmap v7.95+** installed on an authorized security jump host (`bastion.shincore.internal`).
+* **Nmap v7.95+** installed on an authorized security jump host (`bastion.shincore.internal`) with remote access configured per the [Enterprise Access Control Policy](/docs/security-governance/access-control-policy#35-remote-access-ac-17).
 * `sudo` privileges on the scanning host (required for raw-packet SYN stealth scans and OS fingerprinting).
 * An approved target CIDR range (for example, `10.24.10.0/24`) and an active maintenance ticket ID.
 
@@ -1059,7 +1035,7 @@ Service detection performed. Please report any incorrect results at https://nmap
 
 ## Step 3: Audit TLS Protocols and Cipher Suites
 
-To verify compliance with ShinCore's cryptographic policy (which prohibits **TLS 1.0** and **TLS 1.1**), run Nmap's `ssl-enum-ciphers` NSE script against HTTPS and telemetry endpoints.
+To verify compliance with [ShinCore's cryptographic policy](/docs/security-governance/enterprise-password-key-management-policy#4-cryptographic-key--tls-certificate-lifecycle) (which prohibits **TLS 1.0** and **TLS 1.1**), run Nmap's `ssl-enum-ciphers` NSE script against HTTPS and telemetry endpoints.
 
 1. Execute the cipher audit against port `443` and `8443`:
 
@@ -1093,9 +1069,193 @@ rm -f live_hosts.gnmap targets.txt shincore_service_audit.*
 
 ---
 
+# Configuring Zero-Trust Mesh Networking & JSON Access Policies
+
+Source: https://t-shikuro.github.io/documentation-site/docs/how-to-guides/zero-trust-mesh-access-policies
+
+Metadata: doc_type: how-to-guide | system_scope: network-operations | status: approved | last_reviewed: 2026-12-12
+
+> Step-by-step developer guide for enrolling nodes into the ShinCore encrypted mesh network, assigning identity tags, and enforcing declarative JSON access control policies.
+
+| Guide Metadata | Details |
+| :--- | :--- |
+| **Document ID** | `HTG-NET-ZT-003` |
+| **Target Platform** | ShinCore Zero-Trust Mesh (`mesh.shincore.internal`) |
+| **Audience** | Infrastructure Engineers, Security Practitioners, Platform Developers |
+| **Estimated Time** | 15 minutes |
+| **Last Reviewed** | December 12, 2026 |
+
+Traditional perimeter VPNs route all remote traffic through centralized bastion gateways, creating latency bottlenecks and broad lateral-movement risk. The **ShinCore Zero-Trust Mesh** establishes direct, peer-to-peer **WireGuard** encrypted tunnels between authenticated nodes—enforcing identity-based **Access Control Lists (ACLs)** without exposing inbound firewall ports.
+
+---
+
+## 1. How Identity-Based Mesh Routing Works
+
+```mermaid
+flowchart LR
+    DEV["Developer Laptop<br/>(group:platform-eng)"] <-->|Encrypted WireGuard Tunnel| K8S["Kubernetes API Gateway<br/>(tag:k8s-stage)"]
+    DEV -.->|Blocked by Default Deny| DB["Production Telemetry Store<br/>(tag:prod-db)"]
+    ML["JupyterHub GPU Worker<br/>(tag:ml-worker)"] <-->|Port 443 / TLS 1.3| STORE["Parquet Feature Store<br/>(tag:feature-store)"]
+    CTRL["Mesh Control Plane<br/>(SSO + Key Exchange)"] -.->|Distributes Signed ACLs & Public Keys| DEV
+    CTRL -.->|Distributes Signed ACLs & Public Keys| K8S
+    CTRL -.->|Distributes Signed ACLs & Public Keys| ML
+```
+
+Unlike legacy subnet routing, every node authenticates through **ShinCore SSO** and receives a cryptographic node identity:
+
+* **Control Plane Separation:** The control plane distributes public keys and signed JSON policy rules (`acl-policy.json`), while data packets travel directly between peers over encrypted UDP tunnels.
+* **Default-Deny Posture:** Nodes cannot communicate unless an explicit rule in `acl-policy.json` permits the source identity, destination tag, and destination port.
+* **Zero Open Inbound Ports:** Nodes traverse NAT and corporate firewalls automatically using outbound-initiated state connections.
+
+---
+
+## 2. Prerequisites
+
+Before enrolling a node or modifying network policies, confirm that:
+
+* **Identity & Access:** You belong to an authorized engineering group in ShinCore SSO with phishing-resistant MFA active (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
+* **Workstation CLI Toolchain:** You have installed `shincore-cli` (`v2.4+`) on your workstation or target Linux host (see [Workstation Setup](/docs/how-to-guides/modeler-onboarding-quickstart#2-workstation-setup)).
+* **Repository Permissions:** You have write access to the `platform-network-policies` Git repository to submit ACL pull requests.
+
+---
+
+## 3. Enroll a Node into the Encrypted Mesh
+
+1. Authenticate your local workstation or server and register its cryptographic public key with the mesh control plane:
+
+   ```bash
+   shincore-cli mesh up --sso --hostname dev-workstation-01
+   ```
+
+2. Verify that the node reports `Connected` status and receives a private mesh IPv4/IPv6 address (`100.64.x.x`):
+
+   ```bash
+   shincore-cli mesh status
+   ```
+
+   Expected output:
+
+   ```text
+   NODE                 MESH IP         STATUS      PEER RELAY   LATENCY
+   dev-workstation-01   100.64.12.41    Connected   direct       11ms
+   k8s-stage-gateway    100.64.10.8     Connected   direct       14ms
+   ```
+
+3. For headless infrastructure nodes (such as Kubernetes ingress pods or simulation workers), enroll using a scoped, single-use auth key with an explicit identity tag:
+
+   ```bash
+   shincore-cli mesh up \
+     --auth-key "$SHINCORE_MESH_AUTHKEY" \
+     --advertise-tags tag:k8s-stage \
+     --ssh
+   ```
+
+---
+
+## 4. Author Declarative JSON Access Policies (`acl-policy.json`)
+
+Define network access rules as version-controlled JSON in `platform-network-policies/acl-policy.json`. Use **groups** for human users and **tags** for non-human workloads so rules remain readable and auditable.
+
+:::warning Avoid Wildcard Destination Ports in Production Rules
+Never grant `:*` port access to `tag:prod-*` resources. Scope every production rule to the exact service port (such as `:443` or `:22`) required for the operational workflow.
+:::
+
+1. Open `acl-policy.json` and define identity groups, tag ownership, and least-privilege traffic rules:
+
+   ```json
+   {
+     "groups": {
+       "group:platform-eng": ["alex.rivera@shincore.internal", "sam.chen@shincore.internal"],
+       "group:ml-research": ["priya.patel@shincore.internal"]
+     },
+     "tagOwners": {
+       "tag:k8s-stage": ["group:platform-eng"],
+       "tag:ml-worker": ["group:platform-eng"],
+       "tag:feature-store": ["group:platform-eng"]
+     },
+     "acls": [
+       {
+         "action": "accept",
+         "src": ["group:platform-eng"],
+         "dst": ["tag:k8s-stage:443", "tag:k8s-stage:6443"]
+       },
+       {
+         "action": "accept",
+         "src": ["group:ml-research", "tag:ml-worker"],
+         "dst": ["tag:feature-store:443"]
+       }
+     ],
+     "ssh": [
+       {
+         "action": "check",
+         "src": ["group:platform-eng"],
+         "dst": ["tag:k8s-stage"],
+         "users": ["ubuntu", "deploy"]
+       }
+     ],
+     "tests": [
+       {
+         "src": "group:ml-research",
+         "accept": ["tag:feature-store:443"],
+         "deny": ["tag:k8s-stage:22", "tag:k8s-stage:6443"]
+       }
+     ]
+   }
+   ```
+
+2. Run the policy test suite locally to verify that the `"tests"` assertions pass and no restricted ports (`:22`, `:6443`) are exposed to `group:ml-research`:
+
+   ```bash
+   shincore-cli net test --file acl-policy.json
+   ```
+
+---
+
+## 5. Validate Policy Tests and Deploy via GitOps
+
+1. Run local syntax and unit-test validation against `acl-policy.json`:
+
+   ```bash
+   shincore-cli mesh policy test --file acl-policy.json
+   ```
+
+   Confirm the CLI reports `✓ Policy schema valid | 2 / 2 assertions passed`.
+
+2. Commit your policy update, open a pull request, and merge to `main` after peer review. Within **10 seconds** of merge, the control plane distributes signed policy updates to all connected nodes without dropping active sessions.
+
+---
+
+## 6. Verification & Troubleshooting
+
+1. Verify peer connectivity and confirm whether traffic flows over a direct peer-to-peer tunnel or an encrypted relay:
+
+   ```bash
+   shincore-cli mesh ping k8s-stage-gateway --count 3
+   ```
+
+   Expected output:
+
+   ```text
+   pong from k8s-stage-gateway (100.64.10.8) via direct UDP in 13.8ms
+   pong from k8s-stage-gateway (100.64.10.8) via direct UDP in 12.9ms
+   pong from k8s-stage-gateway (100.64.10.8) via direct UDP in 13.1ms
+   ```
+
+2. Diagnose common mesh enrollment or ACL denials using the table below:
+
+| Symptom | Root Cause | Resolution |
+| :--- | :--- | :--- |
+| **`mesh ping` times out with `connection refused` or drops** | No rule in `acl-policy.json` permits the source identity to reach the target tag and port. | Add an explicit `"accept"` entry in `acl-policy.json` and run `shincore-cli mesh policy test`. |
+| **`unauthorized tag: tag:k8s-stage`** | The user or auth key lacks permission in `"tagOwners"` to advertise the requested tag. | Add your group to `"tagOwners"` in `acl-policy.json` or generate a pre-tagged auth key. |
+| **Traffic routes via `DERP relay` instead of `direct`** | Strict symmetric NAT or corporate firewall blocks inbound UDP hole-punching. | Allow outbound UDP port `41641` on your host firewall or verify `shincore-cli mesh netcheck`. |
+
+---
+
 # Welcome to ShinCore
 
 Source: https://t-shikuro.github.io/documentation-site/docs/
+
+Metadata: doc_type: overview | system_scope: enterprise-portal | status: approved | last_reviewed: 2026-12-11
 
 > Introduction to the ShinCore Technologies technical writing and information architecture portfolio.
 
@@ -1111,61 +1271,13 @@ All documentation on this site is built using a **Docs-as-Code** workflow to sho
 
 ## Quick Navigation
 
-<DocCards
-  items={[
-    {
-      title: 'Operational Workflows',
-      to: '/docs/operational-workflows',
-      icon: 'workflow',
-      tag: 'Runbooks & SOPs',
-      meta: '5 docs',
-      description:
-        'Standard operating procedures, incident triage runbooks, and repeatable team handoff checklists designed for operational consistency.',
-    },
-    {
-      title: 'How-To Guides',
-      to: '/docs/how-to-guides',
-      icon: 'terminal',
-      tag: 'Task Walkthroughs',
-      meta: '4 docs',
-      description:
-        'Step-by-step, task-oriented walkthroughs designed to help users configure tools, execute technical workflows, and troubleshoot common issues with confidence.',
-    },
-    {
-      title: 'Security & Governance',
-      to: '/docs/security-governance',
-      icon: 'secuirty',
-      tag: 'NIST & AI/RAG',
-      meta: '7 docs',
-      description:
-        'NIST-aligned enterprise security policies, systems risk assessments, RAG retrieval standards, and documentation content strategy frameworks.',
-    },
-    {
-      title: 'Reference & Standards',
-      to: '/docs/reference',
-      icon: 'api',
-      tag: 'OpenAPI 3.1 & CLI',
-      meta: '4 docs',
-      description:
-        'Multi-language REST API reference, Nmap CLI quick reference, searchable enterprise glossary, and controlled vocabulary standards.',
-    },
-    {
-      title: 'Site Release Notes',
-      to: '/release-notes',
-      icon: 'guide',
-      tag: 'YAML Pipeline',
-      meta: 'Live Changelog',
-      description:
-        'A structured YAML-driven changelog tracking ongoing site maintenance, new samples, and accessibility updates.',
-    },
-  ]}
-/>
-
 ---
 
 # Workflow Basics
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows/basics
+
+Metadata: doc_type: operational-workflow | system_scope: operations | status: approved | last_reviewed: 2026-12-11
 
 > Core Asana workflow concepts, automation building blocks, and fixed-deadline project characteristics.
 
@@ -1220,13 +1332,13 @@ Fixed-deadline projects follow a linear schedule tied to a non-negotiable launch
 
 ---
 
-<DocCardList />
-
 ---
 
 # A Simple Example of a Workflow
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows/example_wfl
+
+Metadata: doc_type: operational-workflow | system_scope: operations | status: approved | last_reviewed: 2026-12-11
 
 > End-to-end example of an automated Asana content production and approval workflow driven by custom Status field rules.
 
@@ -1355,58 +1467,21 @@ The workflow begins when a PM scopes a new deliverable.
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows
 
+Metadata: doc_type: overview | system_scope: enterprise-operations | status: approved | last_reviewed: 2026-12-11
+
 > End-user SaaS guides for designing, automating, and scaling fixed-deadline project workflows in Asana—demonstrating task-oriented UI documentation, structured visual cues, and cross-functional process mapping.
 
 # Asana Workflows
 
 End-user SaaS guides for designing, automating, and scaling fixed-deadline project workflows in Asana—demonstrating task-oriented UI documentation, structured visual cues, and cross-functional process mapping.
 
-<DocCards
-  items={[
-    {
-      title: 'Workflow Basics',
-      to: '/docs/basics',
-      icon: 'guide',
-      tag: 'Step 1 · Concepts',
-      meta: 'Fundamentals',
-      description:
-        'Core Asana workflow concepts, automation building blocks, sections, and custom fields for repeatable team processes.',
-    },
-    {
-      title: 'Map Out a Workflow in 5 Simple Steps',
-      to: '/docs/map-your-workflow',
-      icon: 'workflow',
-      tag: 'Step 2 · Planning',
-      meta: '5-Step Guide',
-      description:
-        'Step-by-step procedural guide for translating a real-world team process into a structured Asana project.',
-    },
-    {
-      title: 'Quick Start Guide: Creating Rules in Asana',
-      to: '/docs/quickstart-rules',
-      icon: 'terminal',
-      tag: 'Step 3 · Automation',
-      meta: 'Trigger-Action',
-      description:
-        'Step-by-step quick-start guide for building custom trigger-condition-action rules to automate handoffs.',
-    },
-    {
-      title: 'A Simple Example of a Workflow',
-      to: '/docs/example-workflow',
-      icon: 'workflow',
-      tag: 'Step 4 · Case Study',
-      meta: 'End-to-End',
-      description:
-        'End-to-end example of an automated Asana content production pipeline from intake through final approval.',
-    },
-  ]}
-/>
-
 ---
 
 # Map Out a Workflow in 5 Simple Steps
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows/map_your_wfl
+
+Metadata: doc_type: operational-workflow | system_scope: operations | status: approved | last_reviewed: 2026-12-11
 
 > Step-by-step procedural guide for creating an Asana project, defining workflow sections, configuring custom fields, and documenting stage handoffs.
 
@@ -1478,13 +1553,13 @@ Custom fields act as structured triggers for Asana automation rules.
 
 ---
 
-<DocCardList />
-
 ---
 
 # Quick Start Guide: Creating Rules in Asana
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows/quickstart_rules
+
+Metadata: doc_type: operational-workflow | system_scope: operations | status: approved | last_reviewed: 2026-12-11
 
 > Step-by-step quick-start guide for building custom Trigger-Condition-Action automation rules in Asana projects.
 
@@ -1539,13 +1614,13 @@ Name rules using a consistent **`[Stage] → [Outcome]`** pattern (for example, 
 
 ---
 
-<DocCardList />
-
 ---
 
 # Autonomous Edge Sensor Deployment & Safety Runbook
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/autonomous-sensor-deployment-guide
+
+Metadata: doc_type: operational-workflow | system_scope: operations | status: approved | last_reviewed: 2026-12-11
 
 > Field deployment, safety verification, edge compute provisioning, and telemetry validation runbook for ShinCore autonomous perimeter sensor nodes.
 
@@ -1622,7 +1697,7 @@ If the `SYS` LED flashes red, cut power immediately and inspect the LiDAR therma
    sudo shincore-edgectl enroll \
      --node-id "EDGE-PERIM-07" \
      --site "SECTOR-NORTH" \
-     --vault-addr "https://shincore.internal" \
+     --vault-addr "https://vault.shincore.internal" \
      --enforce-tls13
    ```
 
@@ -1667,7 +1742,7 @@ Confirm the node transmits encrypted detections to the central **ShinCore Threat
 1. Query the telemetry endpoint for the node's initial heartbeat alert (see the [ShinCore REST API Reference](/docs/reference/shincore-rest-api-reference)):
 
    ```bash
-   curl -sS -X GET "https://shincore.internal" \
+   curl -sS -X GET "https://sensors.shincore.internal/v1/nodes/edge-node-01" \
      -H "Authorization: Bearer \${SHINCORE_API_TOKEN}" \
      -H "Accept: application/json"
    ```
@@ -1692,7 +1767,11 @@ Confirm the node transmits encrypted detections to the central **ShinCore Threat
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/cloud-native-simulation-workloads
 
+Metadata: doc_type: operational-workflow | system_scope: modeling-simulation | status: approved | last_reviewed: 2026-12-11
+
 > Operational guide for defining scenario manifests in YAML, scaling distributed container simulation workers on Kubernetes, and exporting telemetry artifacts.
+
+# Configuring & Scaling Cloud-Native Modeling & Simulation Workloads
 
 | Guide Metadata | Details |
 | :--- | :--- |
@@ -1710,10 +1789,10 @@ The **ShinCore Distributed Simulation Engine** executes physics-based and Monte 
 
 ```mermaid
 flowchart LR
-    MANIFEST["Scenario Manifest<br/>(scenario-batch.yaml)"] -->|1. Submit Job| ORCH["Simulation Orchestrator<br/>(Argo Workflows Controller)"]
-    ORCH -->|2. Fan-Out Seeds| WORKERS["Ephemeral Worker Pods<br/>(N = 10 to 250 Replicas)"]
-    WORKERS -->|3. Stream Metrics| STORE["Telemetry Object Store<br/>(Parquet / HDF5 Partitions)"]
-    STORE -->|4. Aggregate & Index| ANALYTICS["Analytics & Visualization<br/>(JupyterHub / Grafana)"]
+    MANIFEST["<b>1. Scenario Manifest</b><br/>scenario-batch.yaml"] --> ORCH["<b>2. Orchestrator</b><br/>Argo Workflows"]
+    ORCH --> WORKERS["<b>3. Worker Pods</b><br/>10–250 Parallel Seeds"]
+    WORKERS --> STORE["<b>4. Object Store</b><br/>Parquet / HDF5"]
+    STORE --> ANALYTICS["<b>5. Analytics</b><br/>JupyterHub / Grafana"]
 ```
 
 Each simulation batch decomposes a parameterized scenario into independent random-seed trials, distributing compute across isolated worker containers and writing partitioned Parquet results to object storage upon completion.
@@ -1724,14 +1803,14 @@ Each simulation batch decomposes a parameterized scenario into independent rando
 
 Before submitting a batch simulation job to `sim-engine-prod-01`, confirm that:
 
-1. You have signed in to `bastion.shincore.internal` using phishing-resistant **MFA**.
-2. You have installed **`shincore-cli`** (`v2.4+`), **`kubectl`**, and **`argo`** CLI tools on your workstation.
-3. Your target scenario container image is published and scanned in `registry.shincore.internal/sim-models/`.
-4. Your team namespace (`sim-analytics-prod`) has an active object-storage bucket (`s3://shincore-sim-artifacts/`).
+1. **Identity & Access:** You have signed in to `bastion.shincore.internal` using phishing-resistant **MFA** (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
+2. **Workstation CLI Toolchain:** You have installed **`shincore-cli`** (`v2.4+`), **`kubectl`**, and **`argo`** CLI tools on your workstation (see [Workstation Setup](/docs/how-to-guides/modeler-onboarding-quickstart#2-workstation-setup)).
+3. **Model Container Image:** Your target scenario container image is published and scanned in `registry.shincore.internal/sim-models/`.
+4. **Storage Provisioning:** Your team namespace (`sim-analytics-prod`) has an active object-storage bucket (`s3://shincore-sim-artifacts/`).
 
 ---
 
-## 3. Step 1: Author the Scenario Manifest (`scenario-batch.yaml`)
+## 3. Author the Scenario Manifest (`scenario-batch.yaml`)
 
 Define deterministic random seeds, environment boundary parameters, and worker resource bounds inside a version-controlled YAML manifest so every simulation run remains reproducible and auditable.
 
@@ -1786,7 +1865,7 @@ Always configure `activeDeadlineSeconds` and `parallelism` in your batch manifes
 
 ---
 
-## 4. Step 2: Launch and Monitor the Distributed Batch
+## 4. Launch and Monitor the Distributed Batch
 
 1. Submit the validated manifest to the simulation orchestrator:
 
@@ -1848,13 +1927,15 @@ Once all **500** trials reach `Succeeded` status, verify that the aggregated Par
 
 ---
 
-# Security Incident Triage & Escalation playbook
+# Security Incident Triage & Escalation Runbook
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/incident-triage-escalation-runbook
 
+Metadata: doc_type: operational-workflow | system_scope: security-operations | status: approved | last_reviewed: 2026-12-11
+
 > Standard operating procedure for initial alert validation, severity classification, containment, and escalation within ShinCore Technologies.
 
-# Security Incident Triage & Escalation playbook
+# Security Incident Triage & Escalation Runbook
 
 | Document Control | Details |
 | :--- | :--- |
@@ -1900,16 +1981,16 @@ Assign a severity level (`SEV-1` through `SEV-4`) based on business impact, data
 
 ```mermaid
 flowchart TD
-    A[SIEM Alert Triggered] --> B{Validate Alert<br/>True Positive?}
-    B -- No --> C[Document & Close as Benign Positive]
-    B -- Yes --> D{Assess Blast Radius &<br/>Data Exposure}
-    D -- Active Breach / Domain Compromise --> E[SEV-1: Critical<br/>Page Incident Commander + CISO within 15m]
-    D -- Production Malware / Privileged Creds --> F[SEV-2: High<br/>Escalate to Tier 2 Lead within 30m]
-    D -- Contained EDR / Policy Violation --> G[SEV-3: Medium<br/>Route to Tier 2 Queue within 2h]
-    D -- Unsuccessful Scan / Minor Drift --> H[SEV-4: Low<br/>Log to Backlog within 24h]
-    E --> I[Capture Volatile Forensics &<br/>Quarantine Host]
+    A["<b>SIEM Alert Triggered</b>"] --> B(["Validate Alert: True Positive?"])
+    B -- "No" --> C["Document & Close as Benign Positive"]
+    B -- "Yes" --> D(["Assess Blast Radius & Data Exposure"])
+    D -- "Active Breach / Domain Compromise" --> E["<b>SEV-1: Critical</b><br/>Page IC + CISO (15m)"]
+    D -- "Production Malware / Priv Creds" --> F["<b>SEV-2: High</b><br/>Escalate to Tier 2 Lead (30m)"]
+    D -- "Contained EDR / Policy Violation" --> G["<b>SEV-3: Medium</b><br/>Route to Tier 2 Queue (2h)"]
+    D -- "Unsuccessful Scan / Minor Drift" --> H["<b>SEV-4: Low</b><br/>Log to Backlog (24h)"]
+    E --> I["Capture Volatile Forensics & Quarantine Host"]
     F --> I
-    I --> J[Execute SITREP Handoff &<br/>Schedule 72h RCA]
+    I --> J["Execute SITREP Handoff & Schedule 72h RCA"]
 ```
 
 ---
@@ -1940,16 +2021,16 @@ Before isolating an affected Linux endpoint, gather baseline triage artifacts so
 
 If the incident is classified as **SEV-1** or **SEV-2**, isolate the affected asset from lateral network paths while preserving administrative access for forensics.
 
-1. **Network Quarantine:** Apply the `quarantine-strict` security group via the ShinCore CLI to block outbound internet and east-west internal traffic:
+1. **Network Quarantine:** Apply the `quarantine-strict` security group via the ShinCore CLI (or the [ShinCore REST API Reference](/docs/reference/shincore-rest-api-reference#4-quarantine-a-compromised-host)) to block outbound internet and east-west internal traffic:
 
    ```bash
-   shincore-sec isolate --host <hostname> --policy quarantine-strict --ticket <INC-ID>
+   shincore-sec isolate --host <hostname> --policy quarantine-strict --ticket 
    ```
 
-2. **Identity Containment:** If a user or service account is implicated, revoke active session tokens and force a credential reset:
+2. **Identity Containment:** If a user or service account is implicated, revoke active session tokens and force a credential reset in accordance with the [Enterprise Access Control Policy](/docs/security-governance/access-control-policy#31-account-management-ac-2):
 
    ```bash
-   shincore-iam revoke-sessions --user <username> --reason "<INC-ID> containment"
+   shincore-iam revoke-sessions --user <username> --reason " containment"
    ```
 
 :::caution Service Account Dependencies
@@ -1968,10 +2049,10 @@ For **SEV-1** and **SEV-2** incidents, page the designated escalation lead immed
    ```text
    INCIDENT HANDOFF SUMMARY — [INC-XXXX]
    • Severity: SEV-X
-   • Affected Assets: <Hostname(s) / IP(s) / Accounts>
-   • Attack Vector / Indicator: <Brief summary of initial trigger>
-   • Containment Taken: <Host isolated / Tokens revoked / Pending>
-   • Evidence Location: <Vault path + SHA-256 hash>
+   • Affected Assets: 
+   • Attack Vector / Indicator: 
+   • Containment Taken: 
+   • Evidence Location: 
    • Next Recommended Action: <e.g., Memory dump & root cause trace>
    ```
 
@@ -1991,67 +2072,21 @@ Once the incident is resolved and normal operations are restored:
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows
 
+Metadata: doc_type: overview | system_scope: operational-workflows | status: approved | last_reviewed: 2026-12-11
+
 > Standard operating procedures (SOPs), incident runbooks, and repeatable handoff checklists designed for operational consistency across ShinCore Technologies.
 
 # Operational Workflows
 
 Standard operating procedures (SOPs), incident runbooks, and repeatable handoff checklists designed for operational consistency across ShinCore Technologies.
 
-<DocCards
-  items={[
-    {
-      title: 'Incident Triage & Escalation Runbook',
-      to: '/docs/operational-workflows/incident-triage-escalation-runbook',
-      icon: 'security',
-      tag: 'SOP-SEC-014',
-      meta: 'SEV-1 to SEV-4',
-      description:
-        'Standard operating procedure for initial alert validation, severity classification, containment, and cross-team escalation.',
-    },
-    {
-      title: 'Asana Workflows Series',
-      to: '/docs/operational-workflows/asana-workflows',
-      icon: 'workflow',
-      tag: '4-Part Series',
-      meta: 'Process Automation',
-      description:
-        'End-to-end workflow design guide covering Asana fundamentals, process mapping, automated rules, and real-world templates.',
-    },
-    {
-      title: 'Autonomous Edge Sensor Deployment & Safety Runbook',
-      to: '/docs/operational-workflows/autonomous-sensor-deployment-guide',
-      icon: 'terminal',
-      tag: 'Edge & Robotics',
-      meta: '35 Min Procedure',
-      description:
-        'Field deployment, RF/optical safety verification, K3s edge provisioning, geofence calibration, and telemetry validation for autonomous sensor nodes.',
-    },
-    {
-      title: 'Configuring & Scaling Cloud-Native Modeling & Simulation Workloads',
-      to: '/docs/operational-workflows/cloud-native-simulation-workloads',
-      icon: 'workflow',
-      tag: 'SOP-MS-SIM-002',
-      meta: 'Distributed M&S',
-      description:
-        'Operational guide for defining scenario manifests in YAML, scaling parallel Kubernetes simulation workers, and verifying Parquet telemetry artifacts.',
-    },
-    {
-      title: 'JupyterHub AI Workspaces Series',
-      to: '/docs/category/jupyterhub-ai-workspaces',
-      icon: 'terminal',
-      tag: '3-Part Series',
-      meta: 'AI Infrastructure',
-      description:
-        'User quickstart/FAQ, GPU workspace provisioning runbook, and symptom-based troubleshooting for multi-tenant JupyterHub on Kubernetes.',
-    },
-  ]}
-/>
-
 ---
 
 # Provisioning & Troubleshooting Multi-Tenant JupyterHub AI Workspaces
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/jupyterhub-ai-workspace-runbook
+
+Metadata: doc_type: runbook | system_scope: ai-infrastructure | status: approved | last_reviewed: 2026-12-11
 
 > Operational runbook for provisioning multi-tenant JupyterHub workspaces on Kubernetes, configuring GPU resource quotas, and resolving pod startup failures.
 
@@ -2158,7 +2193,7 @@ After ArgoCD syncs the updated Helm release, verify that the JupyterHub controll
    hub-6d9f8c7b4d-x92kp   1/1     Running   0          2m14s
    ```
 
-2. Sign in to `https://shincore.internal` using a test analyst account, select **AI & Embedding Compute (8 vCPU, 32 GB RAM, 1x NVIDIA T4)**, and run `nvidia-smi` inside a JupyterLab terminal to verify GPU allocation.
+2. Sign in to `https://jupyterhub.shincore.internal` using a test analyst account, select **AI & Embedding Compute (8 vCPU, 32 GB RAM, 1x NVIDIA T4)**, and run `nvidia-smi` inside a JupyterLab terminal to verify GPU allocation.
 
 ---
 
@@ -2218,6 +2253,8 @@ When a user forces a server restart while a previous pod is still terminating, K
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/troubleshooting-workspaces
 
+Metadata: doc_type: troubleshooting | system_scope: ai-infrastructure | status: approved | last_reviewed: 2026-12-11
+
 > Symptom-based troubleshooting guide for resolving JupyterHub server startup timeouts, `OOMKilled` kernels, Conda environment conflicts, and full storage volumes.
 
 | Guide Metadata | Details |
@@ -2227,7 +2264,7 @@ Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflow
 | **Audience** | Data Scientists, ML Engineers, Platform Support |
 | **Last Reviewed** | December 11, 2026 |
 
-Use this guide to diagnose and resolve common workspace startup, kernel crash, GPU detection, and persistent storage issues in **ShinCore JupyterHub** (`https://shincore.internal`).
+Use this guide to diagnose and resolve common workspace startup, kernel crash, GPU detection, and persistent storage issues in **ShinCore JupyterHub** (`https://jupyterhub.shincore.internal`).
 
 ---
 
@@ -2333,7 +2370,7 @@ JupyterHub authenticates your **SSO** session successfully, then redirects to `5
 A custom package installation or modified `~/.bashrc` file inside your persistent volume broke the `jupyterhub-singleuser` startup script.
 
 ### Resolution
-1. Navigate to `https://shincore.internal` and select **Stop My Server**.
+1. Navigate to `https://jupyterhub.shincore.internal` and select **Stop My Server**.
 2. Select **Start My Server**, choose **Safe Mode (Clean Environment)**, and start the workspace. Safe Mode mounts your persistent volume at `/home/jovyan/work-recovery` without executing user startup scripts.
 3. Open a terminal and rename your custom Conda directory so the default system kernel loads cleanly:
 
@@ -2349,12 +2386,16 @@ A custom package installation or modified `~/.bashrc` file inside your persisten
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/user-quickstart-faq
 
+Metadata: doc_type: how-to-guide | system_scope: ai-infrastructure | status: approved | last_reviewed: 2026-12-11
+
 > User onboarding guide and FAQ for launching JupyterLab compute workspaces, installing persistent Python packages, and accessing shared datasets.
+
+# Getting Started with ShinCore JupyterHub & Compute Workspaces
 
 | Guide Metadata | Details |
 | :--- | :--- |
 | **Document ID** | `QSG-INFRA-AI-001` |
-| **Portal URL** | `https://shincore.internal` |
+| **Portal URL** | `https://jupyterhub.shincore.internal` |
 | **Audience** | Data Scientists, ML Engineers, Research Analysts |
 | **Estimated Time** | 5 minutes |
 | **Last Reviewed** | December 11, 2026 |
@@ -2365,7 +2406,7 @@ Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflow
 
 ## 1. Launch Your First JupyterLab Workspace
 
-1. Navigate to `https://shincore.internal` and sign in using your **ShinCore SSO** credentials and phishing-resistant **MFA**.
+1. Navigate to `https://jupyterhub.shincore.internal` and sign in using your **ShinCore SSO** credentials and phishing-resistant **MFA** (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
 2. On the **Server Options** screen, select the compute profile that matches your workload:
    * **Standard Data Science (`4 vCPU, 16 GB RAM`):** Recommended for exploratory data analysis, SQL/Parquet queries, and CPU-based scikit-learn models. Starts in under **15 seconds**.
    * **AI & Embedding Compute (`8 vCPU, 32 GB RAM, 1x NVIDIA T4`):** Recommended for transformer fine-tuning, vector embedding generation, and PyTorch GPU workloads. May take up to **3 minutes** if the cluster scales a new GPU node.
@@ -2400,8 +2441,17 @@ Refresh your browser tab—**Python (nlp-project)** now appears as a selectable 
 
   ```bash
   cd /home/jovyan/work
-  git clone https://shincore.internal
+  git clone https://gitlab.shincore.internal/ml-research/rag-evaluation.git
   ```
+
+### Run Parameterized Notebooks via CLI (`papermill`)
+To execute a reproducible experiment or batch evaluation notebook headlessly inside your workspace terminal:
+
+```bash
+papermill /home/jovyan/work/eval_rag.ipynb /home/jovyan/work/output/eval_run_01.ipynb \
+  -p top_k 5 \
+  -p embedding_model "bge-large-en-v1.5"
+```
 
 ---
 
@@ -2425,25 +2475,28 @@ Review the [Troubleshooting JupyterHub Workspace & Kernel Errors](./troubleshoot
 
 Source: https://t-shikuro.github.io/documentation-site/docs/reference/docs-as-code-cli-reference
 
-> Command syntax, CLI flags, exit codes, and CI/CD usage examples for ShinCore's doc_migrator.py and validate_docs.py automation utilities.
+Metadata: doc_type: reference | system_scope: developer-reference | status: approved | last_reviewed: 2026-12-11
+
+> Command syntax, CLI flags, exit codes, and CI/CD usage examples for ShinCore's doc_migrator.py, validate_docs.py, and generate-llms-txt.js automation utilities.
 
 # Docs-as-Code CLI Automation Reference
 
 | Tool Metadata | Details |
 | :--- | :--- |
 | **Document ID** | `REF-CLI-002` |
-| **Runtime** | Python `3.10+` (Standard Library Only — Zero `pip` Dependencies) |
+| **Runtime** | Python `3.10+` & Node.js `20+` (Standard Library Only — Zero External Dependencies) |
 | **Location** | [`scripts/doc_migrator.py`](https://github.com/t-shikuro/documentation-site/blob/main/scripts/doc_migrator.py), [`scripts/validate_docs.py`](https://github.com/t-shikuro/documentation-site/blob/main/scripts/validate_docs.py) |
-| **CI Integration** | GitHub Actions ([`.github/workflows/deploy.yml`](https://github.com/t-shikuro/documentation-site/blob/main/.github/workflows/deploy.yml)) |
+| **CI Integration** | GitHub Actions ([`.github/workflows/deploy.yml`](https://github.com/t-shikuro/documentation-site/blob/main/.github/workflows/deploy.yml)) & `docusaurus.config.js` |
 
 ---
 
 ## 1. Overview
 
-ShinCore maintains two zero-dependency Python CLI utilities to automate repository-wide refactoring and enforce structural integrity on every pull request:
+ShinCore maintains three zero-dependency automation scripts to automate repository-wide refactoring and enforce structural integrity on every pull request:
 
 * **`doc_migrator.py`:** Executes dry-run-safe literal or regex replacements across Markdown, MDX, and Docusaurus configuration files.
 * **`validate_docs.py`:** Verifies required YAML frontmatter metadata, internal file links, JSX `` targets, and heading anchor fragments before build time.
+* **`generate-llms-txt.js`:** Compiles build-time `llms.txt` and `llms-full.txt` AI/RAG retrieval corpora from `docs/`, stripping MDX/JSX syntax and embedding frontmatter metadata headers.
 
 ---
 
@@ -2452,16 +2505,16 @@ ShinCore maintains two zero-dependency Python CLI utilities to automate reposito
 ### Synopsis
 
 ```bash
-python3 scripts/doc_migrator.py --targets <PATHS...> --find <PATTERN> --replace <STRING> [OPTIONS]
+python3 scripts/doc_migrator.py --targets  --find  --replace  [OPTIONS]
 ```
 
 ### Command Flags
 
 | Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `--targets <PATH...>` | Yes | — | One or more file or directory paths to scan (for example, `docs/` or `docusaurus.config.js`). |
-| `--find <PATTERN>` | Yes | — | Literal string or regular expression pattern to match. |
-| `--replace <STRING>` | Yes | — | Replacement text applied to matched occurrences. |
+| `--targets ` | Yes | — | One or more file or directory paths to scan (for example, `docs/` or `docusaurus.config.js`). |
+| `--find ` | Yes | — | Literal string or regular expression pattern to match. |
+| `--replace ` | Yes | — | Replacement text applied to matched occurrences. |
 | `--regex` | No | `false` | Evaluates `--find` as a Python regular expression instead of an escaped literal string. |
 | `--body-only` | No | `false` | Preserves YAML frontmatter (`---`) and applies replacements only to Markdown body content. |
 | `--apply` | No | `false` | Writes changes to disk. Omitting `--apply` runs a non-destructive dry-run preview. |
@@ -2497,21 +2550,21 @@ python3 scripts/doc_migrator.py \
 ### Synopsis
 
 ```bash
-python3 scripts/validate_docs.py [--docs-dir <DIR>] [--require-keys <KEY...>]
+python3 scripts/validate_docs.py [--docs-dir ] [--require-keys ]
 ```
 
 ### Command Flags
 
 | Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `--docs-dir <DIR>` | No | `docs` | Root directory containing Markdown and MDX documentation files. |
-| `--require-keys <KEY...>` | No | `description title` | Space-separated list of mandatory top-level YAML frontmatter keys. |
+| `--docs-dir ` | No | `docs` | Root directory containing Markdown and MDX documentation files. |
+| `--require-keys ` | No | `description doc_type last_reviewed status system_scope title` | Space-separated list of mandatory top-level YAML frontmatter keys. |
 
 ### Validation Checks & Exit Codes
 
 `validate_docs.py` ignores fenced code blocks (` ``` `) and external `http(s)://` URLs while enforcing three repository-wide rules:
 
-1. **YAML Frontmatter Completeness:** Confirms every `.md` and `.mdx` file defines required SEO metadata keys (`title`, `description`).
+1. **YAML Frontmatter Completeness:** Confirms every `.md` and `.mdx` file defines required metadata keys (`title`, `description`, `doc_type`, `system_scope`, `status`, `last_reviewed`).
 2. **Internal Route Resolution:** Verifies both file-relative links (`./style-guide.md`) and Docusaurus root-relative paths (`/docs/reference/glossary`), including JSX `` components.
 3. **Heading Anchor Verification:** Validates `#section-id` fragments against generated GitHub/Docusaurus heading slugs.
 
@@ -2528,12 +2581,42 @@ python3 scripts/validate_docs.py [--docs-dir <DIR>] [--require-keys <KEY...>]
 python3 scripts/validate_docs.py --docs-dir docs
 ```
 
-**Enforce custom frontmatter keys (`title`, `description`, `sidebar_position`):**
+**Enforce v2.0.0 RAG and governance frontmatter keys (matches `.github/workflows/deploy.yml`):**
 
 ```bash
 python3 scripts/validate_docs.py \
   --docs-dir docs \
-  --require-keys title description sidebar_position
+  --require-keys title description doc_type system_scope status last_reviewed
+```
+
+---
+
+## 4. `generate-llms-txt.js` — AI/RAG Corpus Generator
+
+### Synopsis
+
+```bash
+node scripts/generate-llms-txt.js
+```
+
+*(Invoked automatically during `npm start` and `npm run build` via the custom `readTimesPlugin` hook in `docusaurus.config.js`.)*
+
+### Generated Artifacts
+
+`generate-llms-txt.js` recursively scans `docs/**/*.{md,mdx}`, parses YAML frontmatter, strips HTML/Vale comments, `import` statements, and JSX/React component tags, and writes two static files:
+
+| Output File | Standard / Format | Purpose |
+| :--- | :--- | :--- |
+| `static/llms.txt` | [`llmstxt.org`](https://llmstxt.org) Markdown Index | Provides LLMs and AI coding agents with a structured directory of all guides grouped by top-level category, complete with canonical URLs and descriptions. |
+| `static/llms-full.txt` | Concatenated Markdown Corpus | Packages the full cleaned text of every document into a single RAG ingestion file, prefixed with `Source` URLs and `Metadata` (`doc_type`, `system_scope`, `status`, `last_reviewed`) headers. |
+
+### Local Verification
+
+Run the generator standalone and inspect the generated index header:
+
+```bash
+node scripts/generate-llms-txt.js
+head -n 20 static/llms.txt
 ```
 
 ---
@@ -2542,9 +2625,11 @@ python3 scripts/validate_docs.py \
 
 Source: https://t-shikuro.github.io/documentation-site/docs/reference/glossary
 
+Metadata: doc_type: reference | system_scope: developer-reference | status: approved | last_reviewed: 2026-12-11
+
 > Searchable definitions for technical writing, information architecture, and security operations.
 
-<Glossary />
+
 
 ---
 
@@ -2552,67 +2637,21 @@ Source: https://t-shikuro.github.io/documentation-site/docs/reference/glossary
 
 Source: https://t-shikuro.github.io/documentation-site/docs/reference
 
+Metadata: doc_type: overview | system_scope: developer-reference | status: approved | last_reviewed: 2026-12-11
+
 > Developer API references, CLI quick references, searchable enterprise glossary, and controlled vocabulary standards for ShinCore Technologies.
 
 # Reference & Standards
 
 Developer API references, CLI quick references, searchable enterprise glossary, and controlled vocabulary standards for ShinCore Technologies.
 
-<DocCards
-  items={[
-    {
-      title: 'Enterprise Glossary',
-      to: '/docs/reference/glossary',
-      icon: 'guide',
-      tag: 'Interactive Search',
-      meta: 'Controlled Terms',
-      description:
-        'Searchable definitions for technical writing, information architecture, and security operations terminology.',
-    },
-    {
-      title: 'Documentation Style Guide & Controlled Vocabulary',
-      to: '/docs/reference/style-guide',
-      icon: 'guide',
-      tag: 'Editorial Standards',
-      meta: 'Vale Enforced',
-      description:
-        'Editorial standards, formatting conventions, active-voice guidelines, and approved terminology enforced via Vale CI/CD.',
-    },
-    {
-      title: 'Nmap Command & Flag Quick Reference',
-      to: '/docs/reference/nmap-cli-reference',
-      icon: 'terminal',
-      tag: 'CLI Reference',
-      meta: 'Fast Lookup',
-      description:
-        'Fast-lookup reference for Nmap host discovery, port scanning, service enumeration, NSE scripts, timing templates, and output flags.',
-    },
-    {
-      title: 'ShinCore Threat Telemetry & Quarantine REST API',
-      to: '/docs/reference/shincore-rest-api-reference',
-      icon: 'api',
-      tag: 'OpenAPI 3.1',
-      meta: 'cURL · Python · JS',
-      description:
-        'Developer reference for the ShinCore Security Operations REST API, covering authentication, alert queries, automated host quarantine, and token revocation.',
-    },
-    {
-      title: 'Docs-as-Code CLI Automation Reference',
-      to: '/docs/reference/docs-as-code-cli-reference',
-      icon: 'terminal',
-      tag: 'Python CLI',
-      meta: 'CI/CD Automation',
-      description:
-        'Command syntax, CLI flags, exit codes, and CI/CD usage examples for the doc_migrator.py refactoring tool and validate_docs.py link validator.',
-    },
-  ]}
-/>
-
 ---
 
 # Nmap Command & Flag Quick Reference
 
 Source: https://t-shikuro.github.io/documentation-site/docs/reference/nmap-cli-reference
+
+Metadata: doc_type: reference | system_scope: network-operations | status: approved | last_reviewed: 2026-12-11
 
 > Fast-lookup reference for Nmap host discovery, port scanning, service enumeration, NSE scripts, timing templates, and output flags used in ShinCore Technologies.
 
@@ -2634,9 +2673,9 @@ For procedural instructions, authorization rules, and evidence handling, see [Ru
 
 | Syntax | Description | Example |
 | :--- | :--- | :--- |
-| `<IP>` or `<hostname>` | Scans a single IPv4/IPv6 address or fully qualified domain name. | `nmap tel-gw-01.shincore.internal` |
-| `<CIDR>` | Scans an entire subnet range using CIDR notation. | `nmap 10.24.10.0/24` |
-| `<IP1> <IP2>` | Scans multiple space-separated targets in one execution. | `nmap 10.24.10.14 10.24.10.22` |
+| `` or `<hostname>` | Scans a single IPv4/IPv6 address or fully qualified domain name. | `nmap tel-gw-01.shincore.internal` |
+| `` | Scans an entire subnet range using CIDR notation. | `nmap 10.24.10.0/24` |
+| ` ` | Scans multiple space-separated targets in one execution. | `nmap 10.24.10.14 10.24.10.22` |
 | `<octet-range>` | Scans a contiguous range of octets. | `nmap 10.24.10.1-50` |
 | `-iL <file>` | Reads target IPs or hostnames from a newline-delimited file. | `nmap -iL targets.txt` |
 | `--exclude <targets>` | Excludes specific IPs or ranges from a broader subnet scan. | `nmap 10.24.10.0/24 --exclude 10.24.10.1` |
@@ -2732,6 +2771,8 @@ For procedural instructions, authorization rules, and evidence handling, see [Ru
 
 Source: https://t-shikuro.github.io/documentation-site/docs/reference/shincore-rest-api-reference
 
+Metadata: doc_type: reference | system_scope: developer-api | status: approved | last_reviewed: 2026-12-11
+
 > Developer reference for the ShinCore Security Operations REST API, including authentication, alert queries, automated host quarantine, and token revocation endpoints.
 
 # ShinCore Threat Telemetry & Quarantine REST API Reference
@@ -2747,7 +2788,7 @@ Want to execute live mock requests directly in your browser? Open the **[Interac
 
 The **ShinCore Security Operations API (`v1`)** enables security engineers and automated SOAR playbooks to query active SIEM alerts, isolate compromised hosts from production networks, and revoke exposed service tokens programmatically.
 
-* **Base URL:** `https://shincore.internal`
+* **Base URL:** `https://api.shincore.internal/v1`
 * **Protocol:** HTTPS only (**TLS 1.3** required)
 * **Data Format:** `application/json` (UTF-8)
 
@@ -2759,7 +2800,7 @@ The **ShinCore Security Operations API (`v1`)** enables security engineers and a
 All API endpoints require a scoped OAuth 2.0 `Bearer` token passed in the `Authorization` HTTP header.
 
 ```http
-Authorization: Bearer <SHINCORE_API_TOKEN>
+Authorization: Bearer 
 Content-Type: application/json
 ```
 
@@ -2807,7 +2848,7 @@ Returns a paginated list of security alerts ingested by the ShinCore SIEM correl
   
 
 ```bash
-curl -X GET "https://shincore.internal/alerts?severity=SEV-1&status=open&limit=10" \
+curl -X GET "https://api.shincore.internal/v1/alerts?severity=SEV-1&status=open&limit=10" \
   -H "Authorization: Bearer $SHINCORE_API_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -2817,7 +2858,7 @@ curl -X GET "https://shincore.internal/alerts?severity=SEV-1&status=open&limit=1
 
 ```python
 
-url = "https://shincore.internal/alerts"
+url = "https://api.shincore.internal/v1/alerts"
 headers = {
     "Authorization": f"Bearer {os.environ['SHINCORE_API_TOKEN']}",
     "Accept": "application/json",
@@ -2843,7 +2884,7 @@ const params = new URLSearchParams({
   limit: '10',
 });
 
-const response = await fetch(`https://shincore.internal/alerts?${params}`, {
+const response = await fetch(`https://api.shincore.internal/v1/alerts?${params}`, {
   method: 'GET',
   headers: {
     Authorization: `Bearer ${process.env.SHINCORE_API_TOKEN}`,
@@ -2920,7 +2961,7 @@ sequenceDiagram
   
 
 ```bash
-curl -X POST "https://shincore.internal/hosts/tel-gw-01.shincore.internal/quarantine" \
+curl -X POST "https://api.shincore.internal/v1/hosts/tel-gw-01.shincore.internal/quarantine" \
   -H "Authorization: Bearer $SHINCORE_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -2936,7 +2977,7 @@ curl -X POST "https://shincore.internal/hosts/tel-gw-01.shincore.internal/quaran
 ```python
 
 host_id = "tel-gw-01.shincore.internal"
-url = f"https://shincore.internal/hosts/{host_id}/quarantine"
+url = f"https://api.shincore.internal/v1/hosts/{host_id}/quarantine"
 headers = {
     "Authorization": f"Bearer {os.environ['SHINCORE_API_TOKEN']}",
     "Content-Type": "application/json",
@@ -2959,7 +3000,7 @@ print(response.json())
 const hostId = 'tel-gw-01.shincore.internal';
 
 const response = await fetch(
-  `https://shincore.internal/hosts/${encodeURIComponent(hostId)}/quarantine`,
+  `https://api.shincore.internal/v1/hosts/${encodeURIComponent(hostId)}/quarantine`,
   {
     method: 'POST',
     headers: {
@@ -3016,7 +3057,7 @@ Immediately invalidates an OAuth access token or static service credential acros
   
 
 ```bash
-curl -X POST "https://shincore.internal/tokens/revoke" \
+curl -X POST "https://api.shincore.internal/v1/tokens/revoke" \
   -H "Authorization: Bearer $SHINCORE_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -3031,7 +3072,7 @@ curl -X POST "https://shincore.internal/tokens/revoke" \
 
 ```python
 
-url = "https://shincore.internal/tokens/revoke"
+url = "https://api.shincore.internal/v1/tokens/revoke"
 headers = {
     "Authorization": f"Bearer {os.environ['SHINCORE_API_TOKEN']}",
     "Content-Type": "application/json",
@@ -3051,7 +3092,7 @@ print(response.json())
   
 
 ```javascript
-const response = await fetch('https://shincore.internal', {
+const response = await fetch('https://api.shincore.internal/v1/tokens/revoke', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.SHINCORE_API_TOKEN}`,
@@ -3142,6 +3183,8 @@ All errors return a standard JSON problem payload alongside an HTTP status code.
 
 Source: https://t-shikuro.github.io/documentation-site/docs/reference/style-guide
 
+Metadata: doc_type: reference | system_scope: developer-reference | status: approved | last_reviewed: 2026-12-11
+
 > Editorial standards, formatting conventions, voice guidelines, and approved terminology for ShinCore Technologies documentation.
 
 # ShinCore Documentation Style Guide & Controlled Vocabulary
@@ -3153,10 +3196,11 @@ This reference defines the editorial standards, formatting rules, and approved t
 ## 1. Voice, Tone, and Grammar
 
 * **Use active voice:** Place the actor before the action so instructions are direct and unambiguous.
-  * *Preferred:* "Run the validation script before deploying."
-  * *Avoid:* "The validation script should be run before deployment occurs."
-* **Write in second person ("you"):** Address the reader directly in procedural guides and runbooks. Reserve first-person plural ("we") only for release announcements or policy statements.
-* **Use imperative verbs for procedural steps:** Start numbered action steps with a strong command verb (*Select*, *Configure*, *Verify*, *Run*).
+  * **Preferred:** "Run the validation script before deploying."
+  * **Avoid:** "The validation script should be run before deployment occurs."
+* **Write in second person ("you"):** Address the reader directly in procedural guides, tutorials, and runbooks. Reserve first-person plural ("we") for release announcements or policy statements, and keep error descriptions blameless (*"The bearer token is invalid"* rather than *"You entered an invalid token"*).
+* **Use imperative verbs for procedural steps:** Start numbered action steps with a strong command verb (`Select`, `Configure`, `Verify`, `Run`) where *"you"* is implied.
+* **Use objective, system-focused phrasing in reference docs:** Describe API endpoints, schemas, and CLI flags by what the system does (*"Returns a `200 OK` JSON payload"*) rather than addressing the reader.
 * **Keep sentences focused:** Target 15–20 words per sentence. Break complex conditions into bulleted lists or tables rather than multi-clause paragraphs.
 
 ---
@@ -3167,7 +3211,7 @@ Apply consistent inline styling so readers can distinguish interface controls, c
 
 | Element Type | Formatting Rule | Example |
 | :--- | :--- | :--- |
-| **UI Labels & Buttons** | **Bold** using exact interface capitalization | Select **Generate Release Notes**, then click **Save**. |
+| **UI Labels & Buttons** | **Bold** using exact interface capitalization | Select **Generate Release Notes**, then select **Save**. |
 | **CLI Commands & Flags** | Inline `monospace` code | Run `shincore-sec audit --policy=zero-trust`. |
 | **File Paths & Extensions** | Inline `monospace` code | Edit `src/data/releases.yaml` in the root directory. |
 | **Environment Variables** | `UPPER_SNAKE_CASE` in `monospace` | Set `SESSION_SIGNING_KEY` before starting the container. |
@@ -3216,9 +3260,22 @@ Use the approved term on the left across all ShinCore guides, runbooks, and UI c
 
 ---
 
+## 6. AI/RAG Retrieval & Chunking Standards
+
+Structure every page so both human readers and Retrieval-Augmented Generation (RAG) pipelines can extract complete, accurate answers:
+
+* **Write self-contained headings (`H2` / `H3`):** Name sections after the specific concept, task, or error being addressed (for example, *Troubleshooting Kubernetes Pod ImagePullBackOff Errors* rather than *Troubleshooting*) so vector chunks retain context when retrieved in isolation.
+* **Eliminate cross-section pronouns:** Name the target CLI tool, resource, or file explicitly inside each section rather than relying on ambiguous references like *"it"* or *"the previous step"* that lose meaning outside the full page.
+* **Enforce standardized YAML frontmatter:** Include all required governance fields (`title`, `description`, `doc_type`, `system_scope`, `status`, `last_reviewed`) in every Markdown file so `scripts/validate_docs.py` and `llms-full.txt` can filter content by domain and lifecycle state.
+* **Keep JSX/MDX semantic:** Avoid burying core procedural steps or reference tables inside custom interactive React wrappers that strip cleanly out of plain-Markdown `llms.txt` exports.
+
+---
+
 # Enterprise Access Control Policy
 
 Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/access-control-policy
+
+Metadata: doc_type: governance-policy | system_scope: security-governance | status: approved | last_reviewed: 2026-12-11
 
 > Enterprise access control policy aligned with NIST SP 800-53 Rev. 5 (AC-1 through AC-17) governing identity lifecycle, least privilege, and privileged access for ShinCore Technologies.
 
@@ -3332,6 +3389,8 @@ This policy applies to:
 
 Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/configuration-management-policy
 
+Metadata: doc_type: governance-policy | system_scope: security-governance | status: approved | last_reviewed: 2026-12-11
+
 > Enterprise configuration management policy aligned with NIST SP 800-53 Rev. 5 (CM-1 through CM-11) governing secure baselines, change control, configuration drift, and software inventories for ShinCore Technologies.
 
 # Enterprise Configuration Management Policy
@@ -3438,29 +3497,31 @@ This policy applies to:
 
 Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/content-strategy-and-metrics
 
-> Strategic framework for documentation taxonomy, SEO discoverability, AI-assisted authoring, governance workflows, and usability metrics across ShinCore Technologies.
+Metadata: doc_type: governance-policy | system_scope: security-governance | status: approved | last_reviewed: 2026-12-11
+
+> Strategic framework for documentation taxonomy, SEO discoverability, AI/RAG authoring workflows, governance gates, and usability metrics across ShinCore Technologies.
 
 # Documentation Content Strategy & Success Metrics
 
 | Strategy Metadata | Details |
 | :--- | :--- |
 | **Document ID** | `STRAT-DOC-001` |
-| **Effective Date** | December 7, 2026 |
+| **Effective Date** | December 11, 2026 |
 | **Owner** | Lead Technical Writer, Documentation Architecture |
-| **Scope** | Enterprise Security Operations, Engineering, and Internal Reference |
+| **Scope** | Cloud-Native Platform, AI/JupyterHub Infrastructure, Modeling & Simulation, Security Operations, and Reference |
 | **Review Cycle** | Quarterly |
 
 ---
 
 ## 1. Strategic Vision
 
-At **ShinCore Technologies**, technical documentation functions as critical operational infrastructure rather than a passive archive. Every runbook, policy, and CLI guide exists to reduce cognitive load during high-pressure events, accelerate engineer onboarding, and enforce repeatable compliance standards.
+At **ShinCore Technologies**, technical documentation functions as critical operational infrastructure rather than a passive archive. Every runbook, policy, onboarding track, and CLI guide exists to reduce cognitive load during high-pressure events, accelerate engineer onboarding, and enforce repeatable compliance standards.
 
 To achieve these outcomes, ShinCore manages documentation using three core principles:
 
 1. **Intent-Driven Information Architecture:** Organize content strictly around user tasks and operational needs rather than internal team org charts.
-2. **Single-Source Structured Data:** Decouple volatile technical data (changelogs, terminology, API schemas, and resume builds) into machine-readable YAML, JSON, and Markdown sources.
-3. **Automated Quality Gates:** Enforce style, terminology, SEO metadata, and link integrity automatically in CI/CD before changes reach production.
+2. **Single-Source Structured Data:** Decouple volatile technical data (changelogs, terminology, onboarding journeys, API schemas, and resume builds) into machine-readable YAML, JSON, and Markdown sources.
+3. **Automated Quality Gates:** Enforce style, terminology, RAG/SEO metadata, and link integrity automatically in CI/CD before changes reach production.
 
 ---
 
@@ -3470,17 +3531,17 @@ ShinCore maps every documentation artifact to one of four distinct functional ca
 
 | Content Category | User Need | ShinCore Section | Representative Artifacts |
 | :--- | :--- | :--- | :--- |
-| **How-To Guides** | Solve a specific technical task safely | `How-To Guides` | *Local Docs-as-Code Tutorial*, *Running Nmap Discovery Scans*, *Content Refactoring Case Study* |
-| **Operational Procedures** | Execute repeatable workflows under time constraints | `Operational Workflows` | *Security Incident Triage & Escalation Runbook*, *Asana Workflows* |
-| **Reference & Standards** | Look up exact facts, flags, or definitions quickly | `Reference` | *ShinCore Enterprise Glossary*, *ShinCore REST API Reference*, *Style Guide & Vocabulary*, *Nmap CLI Reference* |
-| **Governance & Strategy** | Understand policy mandates, risk posture, and system design | `Security & Governance` | *Access Control Policy*, *Password & Key Management Policy*, *Systems Security Assessment*, *AI & RAG Content Architecture* |
+| **How-To Guides** | Solve a specific technical task safely | `How-To Guides` | *Modeler Onboarding Manual*, *Kubernetes Microservice Onboarding*, *Local Docs-as-Code Tutorial*, *Running Nmap Discovery Scans* |
+| **Operational Procedures** | Execute repeatable workflows under time constraints | `Operational Workflows` | *JupyterHub AI Compute Workspaces*, *Cloud-Native M&S Workloads*, *Security Incident Triage & Escalation Runbook*, *Asana Workflows* |
+| **Reference & Standards** | Look up exact facts, flags, or definitions quickly | `Reference` | *ShinCore Enterprise Glossary*, *ShinCore REST API Reference*, *Style Guide & Vocabulary*, *Docs-as-Code CLI Reference* |
+| **Governance & Strategy** | Understand policy mandates, risk posture, and system design | `Security & Governance` | *Access Control Policy*, *Password & Key Management Policy*, *AI & RAG Content Architecture*, *Content Strategy & Metrics* |
 
 ### Technical SEO & Discoverability Standards
 
 ShinCore enforces repository-level search engine optimization (SEO) standards so both internal search (`@easyops-cn/docusaurus-search-local`) and external crawlers index content accurately:
 
-* **Semantic URL Slugs:** All content directories and files follow lowercase kebab-case (`security-governance`, `operational-workflows`, `reference`) aligned with user search intent.
-* **Mandatory Metadata Validation:** Every Markdown and MDX page requires structured YAML frontmatter (`title`, `description`, `sidebar_position`), validated automatically in CI (`scripts/validate_docs.py`) to populate HTML `<title>` and `<meta name="description">` tags.
+* **Semantic URL Slugs:** All content directories and files follow lowercase `kebab-case` (`how-to-guides`, `operational-workflows`, `reference`, `security-governance`) aligned with user search intent.
+* **Mandatory Metadata Validation:** Every Markdown and MDX page requires structured YAML frontmatter (`title`, `description`, `doc_type`, `system_scope`, `status`, `last_reviewed`), validated automatically in CI (`scripts/validate_docs.py`) to populate HTML `<title>`, `<meta name="description">`, and `llms-full.txt` retrieval headers.
 * **Heading Hierarchy & Anchor Integrity:** Pages enforce single-`H1` and logical `H2`–`H3` nesting with automated anchor-slug checks, preventing broken deep links and improving search snippet extraction.
 
 ---
@@ -3489,8 +3550,8 @@ ShinCore enforces repository-level search engine optimization (SEO) standards so
 
 ShinCore integrates AI-assisted tooling across research, drafting, and publishing workflows while maintaining strict human-in-the-loop verification:
 
-* **AI-Assisted Research & Drafting:** LLMs accelerate specification synthesis, API schema scaffolding, and Python CLI automation (`doc_migrator.py`, `validate_docs.py`). Engineers and writers verify 100% of CLI flags, payloads, and technical claims against source code before merge.
-* **RAG & LLM Retrieval Optimization:** Documents use deterministic chunking boundaries, descriptive headings, and standardized terminology (detailed in [Structuring Docs for RAG & AI Retrieval](./structuring-docs-for-rag-ai-retrieval.md)).
+* **AI-Assisted Research & Drafting:** LLMs accelerate specification synthesis, API schema scaffolding, and Python/Node.js automation (`doc_migrator.py`, `validate_docs.py`, `generate-llms-txt.js`). Engineers and writers verify 100% of CLI flags, payloads, and technical claims against source code before merge.
+* **RAG & LLM Retrieval Optimization:** Documents use deterministic chunking boundaries, descriptive headings, and standardized terminology—and compile automatically into `llms.txt` and `llms-full.txt` at build time (detailed in [Structuring Docs for RAG & AI Retrieval](./structuring-docs-for-rag-ai-retrieval.md)).
 * **Localization & Translation Readiness:** Vale controlled-vocabulary rules (`ShinCore.ControlledVocabulary`) and sentence-length limits (`<= 30 words`) eliminate idioms, ambiguous pronouns, and passive voice. This structure lowers machine-translation error rates and prepares content for Docusaurus `i18n` localization workflows.
 
 ---
@@ -3503,8 +3564,8 @@ ShinCore tracks four primary usability and operational metrics each quarter to m
 | :--- | :--- | :--- | :--- |
 | **Operational Speed** | **Runbook Mean Time to Resolution (MTTR) Delta** | **15–25% reduction** in triage duration for documented alert types | Compare incident ticket timestamps before and after publishing standardized triage runbooks. |
 | **Findability & SEO** | **Zero-Result Search Query Rate** | **< 5%** of internal portal searches return zero matches | Analyze local search and GoatCounter telemetry monthly; add missing synonyms to `glossary_terms.json`. |
-| **Support Efficiency** | **Tier-1 / Escalation Ticket Deflection** | **20% decrease** in repetitive onboarding and access requests | Track `#sec-helpdesk` questions resolved by linking self-service How-To Guides and policies. |
-| **Content Freshness** | **90-Day Audit Compliance Rate** | **100%** of `SEV-1` runbooks and active security policies verified quarterly | Automated CI checks flag pages whose `last_updated` timestamp exceeds 90 days. |
+| **Support Efficiency** | **Tier-1 / Escalation Ticket Deflection** | **20% decrease** in repetitive onboarding and access requests | Track `#platform-helpdesk` and `#sec-helpdesk` questions resolved by linking self-service How-To Guides and policies. |
+| **Content Freshness** | **90-Day Audit Compliance Rate** | **100%** of `SEV-1` runbooks and active policies verified quarterly | Automated CI checks flag pages whose `last_reviewed` timestamp exceeds 90 days. |
 
 ---
 
@@ -3513,37 +3574,46 @@ ShinCore tracks four primary usability and operational metrics each quarter to m
 To prevent documentation debt as infrastructure evolves, ShinCore integrates content tools directly into automated publishing pipelines:
 
 1. **Definition of Done (DoD):** Engineers and writers include required runbook or policy updates inside the same pull request as infrastructure or configuration changes.
-2. **Automated CI Validation Gates:** Every pull request triggers GitHub Actions to run **Vale** prose linting alongside custom Python structural/link validation (`scripts/validate_docs.py`) and single-source build scripts (`generate-read-times.js`, `md-to-pdf`).
-3. **Subject Matter Expert (SME) Review:** Security engineers verify technical accuracy and command outputs, while the technical writer approves structure, clarity, and taxonomy placement.
+2. **Automated CI Validation Gates:** Every pull request triggers GitHub Actions to run **Vale** prose linting alongside custom Python structural/link validation (`scripts/validate_docs.py`) and single-source build scripts (`generate-read-times.js`, `generate-llms-txt.js`, `md-to-pdf`).
+3. **Subject Matter Expert (SME) Review:** Platform and security engineers verify technical accuracy and command outputs, while the technical writer approves structure, clarity, and taxonomy placement.
 4. **Quarterly Content Audits:** At the close of each quarter, the documentation lead conducts a structured audit using GoatCounter engagement metrics and search logs to archive deprecated procedures and prioritize high-traffic content gaps.
 
 ### Automated Governance & Publishing Pipeline
 
 ```mermaid
 flowchart LR
-    PR["Author Opens Pull Request<br/>(Markdown / YAML / JSON)"] --> VALE["Vale Prose Linter<br/>(Controlled Vocab & Active Voice)"]
-    VALE -- "0 Errors" --> PY["Python Validator & Data Scripts<br/>(Links, Frontmatter & PDF Build)"]
-    VALE -- "Style Error" --> FIX["Author Revises Prose"]
-    FIX --> VALE
-    PY -- "Passed" --> BUILD["Docusaurus Production Build<br/>(Static Site & Search Index)"]
-    BUILD --> SME["SME & Editorial Review"]
-    SME -- "Approved" --> DEPLOY["GitHub Actions Deploy<br/>(Live GitHub Pages)"]
-    DEPLOY --> AUDIT["90-Day Quarterly<br/>Usability & Content Audit"]
+    subgraph CI["Automated CI Quality Gates"]
+        direction LR
+        PR["<b>1. Pull Request</b><br/>Markdown / YAML"] --> VALE["<b>2. Vale Linter</b><br/>Style & Vocab"]
+        VALE -- "Error" --> FIX["Revise Prose"]
+        FIX --> VALE
+        VALE -- "Pass" --> PY["<b>3. Build Scripts</b><br/>validate_docs & llms.txt"]
+    end
+
+    subgraph CD["Review & Release"]
+        direction LR
+        BUILD["<b>4. Docusaurus Build</b><br/>Site & Search Index"] --> SME["<b>5. SME Review</b><br/>Editorial Approval"] --> DEPLOY["<b>6. Live Deploy</b><br/>Pages + 90-Day Audit"]
+    end
+
+    PY --> BUILD
 ```
 
 ---
 
 ## 6. Quarterly Roadmap Priorities
 
-* **Q1:** Automate OpenAPI `3.1` specification linting and interactive endpoint try-it-out sandboxes for the Security Operations API.
+* **Q1:** Automate OpenAPI `3.1` specification linting and interactive endpoint sandboxes for the ShinCore REST API.
 * **Q2:** Integrate local search-query telemetry and GoatCounter analytics with monthly zero-result gap reports to drive glossary and synonym expansion.
-* **Q3:** Introduce automated stale-doc notifications tied to Git commit history and 90-day policy review cycles.
+* **Q3:** Introduce automated 90-day freshness alerts in CI (`last_reviewed` threshold checks in `validate_docs.py`) and expand `i18n` localization scaffolding.
+* **Q4:** Benchmark RAG retrieval precision across `llms-full.txt` and expand role-based onboarding tracks for multi-tenant platform teams.
 
 ---
 
 # Enterprise Password & Cryptographic Key Management Policy
 
 Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/enterprise-password-key-management-policy
+
+Metadata: doc_type: governance-policy | system_scope: security-governance | status: approved | last_reviewed: 2026-12-11
 
 > Mandatory authentication, password complexity, multi-factor authentication (MFA), and cryptographic key lifecycle standards for ShinCore Technologies.
 
@@ -3647,6 +3717,8 @@ All encryption keys and digital certificates generated for ShinCore systems must
 # Enterprise Incident Response Policy
 
 Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/incident-response-policy
+
+Metadata: doc_type: governance-policy | system_scope: security-operations | status: approved | last_reviewed: 2026-12-11
 
 > Enterprise incident response policy aligned with NIST SP 800-53 Rev. 5 (IR-1 through IR-8) and NIST SP 800-61 Rev. 3 governing security event triage, severity classification, containment, reporting, and post-incident reviews for ShinCore Technologies.
 
@@ -3764,78 +3836,21 @@ The CSIRT executes incident response using a structured five-phase lifecycle:
 
 Source: https://t-shikuro.github.io/documentation-site/docs/security-governance
 
+Metadata: doc_type: overview | system_scope: security-governance | status: approved | last_reviewed: 2026-12-11
+
 > NIST-aligned enterprise security policies, systems risk assessments, AI/RAG retrieval standards, and documentation content strategy frameworks.
 
 # Security & Governance
 
 NIST-aligned enterprise security policies, systems risk assessments, AI/RAG retrieval standards, and documentation content strategy frameworks.
 
-<DocCards
-  items={[
-    {
-      title: 'Enterprise Access Control Policy',
-      to: '/docs/security-governance/access-control-policy',
-      icon: 'security',
-      tag: 'NIST AC-1 – AC-17',
-      meta: 'Identity & RBAC',
-      description: 'Enterprise access control policy aligned with NIST SP 800-53 Rev. 5 governing identity lifecycle, least privilege, and privileged access.',
-    },
-    {
-      title: 'Enterprise Configuration Management Policy',
-      to: '/docs/security-governance/configuration-management-policy',
-      icon: 'security',
-      tag: 'NIST CM-1 – CM-11',
-      meta: 'Baselines & Drift',
-      description: 'Enterprise configuration management policy aligned with NIST SP 800-53 Rev. 5 governing secure baselines, change control, and drift detection.',
-    },
-    {
-      title: 'Enterprise Incident Response Policy',
-      to: '/docs/security-governance/incident-response-policy',
-      icon: 'security',
-      tag: 'NIST IR-1 – IR-8',
-      meta: 'SP 800-61 Rev. 3',
-      description: 'Enterprise incident response policy governing security event triage SLAs, severity classification, containment, and post-incident reviews.',
-    },
-    {
-      title: 'Password & Cryptographic Key Management Policy',
-      to: '/docs/security-governance/enterprise-password-key-management-policy',
-      icon: 'security',
-      tag: 'NIST IA-5 & SC-12',
-      meta: 'MFA & Crypto Keys',
-      description: 'Mandatory authentication, phishing-resistant MFA, password complexity, and cryptographic key lifecycle standards.',
-    },
-    {
-      title: 'Systems Security Assessment Report',
-      to: '/docs/security-governance/systems-security-assessment-report',
-      icon: 'guide',
-      tag: 'Risk Assessment',
-      meta: 'Telemetry Cluster',
-      description: 'Technical security assessment, risk findings, and prioritized remediation roadmap for the Core Identity & Telemetry Cluster.',
-    },
-    {
-      title: 'Documentation Content Strategy & Success Metrics',
-      to: '/docs/security-governance/content-strategy-and-metrics',
-      icon: 'workflow',
-      tag: 'Content Ops',
-      meta: 'Taxonomy & KPIs',
-      description: 'Strategic framework for documentation taxonomy, editorial governance workflows, and operational success metrics.',
-    },
-    {
-      title: 'Structuring Technical Docs for Enterprise RAG & AI',
-      to: '/docs/security-governance/structuring-docs-for-rag-ai-retrieval',
-      icon: 'ai',
-      tag: 'AI / RAG Standard',
-      meta: 'STD-DOC-AI-002',
-      description: 'Engineering and editorial standards for Markdown structure, YAML frontmatter, and semantic chunk boundaries for AI retrieval.',
-    },
-  ]}
-/>
-
 ---
 
 # Structuring Technical Documentation for Enterprise RAG & AI Retrieval
 
 Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/structuring-docs-for-rag-ai-retrieval
+
+Metadata: doc_type: governance-policy | system_scope: ai-governance | status: approved | last_reviewed: 2026-12-11
 
 > Engineering and editorial standards for structuring Markdown, YAML frontmatter, and semantic chunk boundaries to improve Retrieval-Augmented Generation (RAG) accuracy across ShinCore Technologies.
 
@@ -3958,7 +3973,7 @@ If it is confirmed as critical, isolate it right away using the CLI tool from St
 For confirmed `SEV-1` or `SEV-2` incidents, isolate the compromised host from lateral network traffic using `shincore-sec` while preserving encrypted SSH access from `bastion.shincore.internal`:
 
 ```bash
-shincore-sec isolate --host <hostname> --policy quarantine-strict --ticket <INC-ID>
+shincore-sec isolate --host <hostname> --policy quarantine-strict --ticket 
 ```
 ````
 
@@ -3978,6 +3993,8 @@ ShinCore validates AI-readiness continuously using two automated feedback loops:
 # Systems Security Assessment Report — Core Identity & Telemetry Cluster
 
 Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/systems-security-assessment-report
+
+Metadata: doc_type: governance-policy | system_scope: security-governance | status: approved | last_reviewed: 2026-12-11
 
 > Technical security assessment, risk findings, and prioritized remediation roadmap for the ShinCore Technologies Core Identity & Telemetry Cluster.
 

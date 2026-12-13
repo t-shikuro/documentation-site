@@ -52,7 +52,7 @@ export const JOURNEYS = {
       {
         step: '02',
         label: 'Local Docs-as-Code Workflow',
-        title: 'Local Contributor Tutorial',
+        title: 'Local Docs-as-Code Tutorial',
         desc: 'Run containerized Docusaurus builds, validate YAML frontmatter, and pass automated Vale prose gates before merging.',
         to: '/docs/how-to-guides/getting-started-docs-as-code-docker',
         cta: 'Setup Local Env →',
@@ -67,13 +67,13 @@ export const JOURNEYS = {
       },
     ],
   },
-  aiDataScience: {
+    aiDataScience: {
     tabLabel: 'AI & Data Science',
     badge: 'AI & DATA INFRASTRUCTURE TRACK',
     title: 'AI & Data Science Workspace Journey',
     subtitle:
-      'Provision GPU-backed JupyterLab workspaces, manage Kubernetes quotas, and structure enterprise corpora for RAG retrieval.',
-    estimatedTime: '~25 min total path',
+      'Launch GPU-backed JupyterLab workspaces, configure Helm spawner quotas, troubleshoot kernel errors, and structure enterprise corpora for RAG retrieval.',
+    estimatedTime: '~35 min total path',
     steps: [
       {
         step: '01',
@@ -85,16 +85,24 @@ export const JOURNEYS = {
       },
       {
         step: '02',
-        label: 'Cluster Quotas & Recovery',
-        title: 'Admin Provisioning & Troubleshooting',
-        desc: 'Configure Helm GPU profile limits, diagnose Pending pod scheduling, and recover OOMKilled or Conda environments.',
+        label: 'Admin Quotas & Spawner',
+        title: 'Admin Provisioning Runbook',
+        desc: 'Configure Helm GPU profile limits, enforce namespace PVC quotas, and validate multi-tenant spawner rollouts.',
         to: '/docs/operational-workflows/jupyterhub/ai-workspace-runbook',
-        cta: 'View Admin Runbook →',
+        cta: 'Open Admin Runbook →',
       },
       {
         step: '03',
+        label: 'Diagnostics & Recovery',
+        title: 'Troubleshooting Workspaces',
+        desc: 'Diagnose Pending GPU pod scheduling timeouts, OOMKilled kernel crashes, and Multi-Attach volume errors.',
+        to: '/docs/operational-workflows/jupyterhub/troubleshooting-workspaces',
+        cta: 'Troubleshoot Errors →',
+      },
+      {
+        step: '04',
         label: 'Semantic Chunking & llms.txt',
-        title: 'Enterprise RAG & AI Retrieval Standard',
+        title: 'AI & RAG Content Architecture',
         desc: 'Apply H2/H3 semantic chunking rules, YAML metadata filters, and automated build-time llms.txt corpus generation.',
         to: '/docs/security-governance/structuring-docs-for-rag-ai-retrieval',
         cta: 'Read RAG Standard →',
@@ -103,14 +111,30 @@ export const JOURNEYS = {
   },
   secOps: {
     tabLabel: 'SecOps & Compliance',
-    badge: 'SECURITY & GOVERNANCE TRACK',
-    title: 'Security Operations & Compliance Journey',
+    badge: 'SECURITY & NETWORKING TRACK',
+    title: 'Zero-Trust Networking & SecOps Journey',
     subtitle:
-      'Triage critical alerts, automate host containment via REST APIs, and enforce NIST SP 800-53 controls across systems.',
-    estimatedTime: '~25 min total path',
+      'Audit exposed network services, enforce identity-based mesh ACLs, triage critical security alerts, and automate host containment via REST APIs.',
+    estimatedTime: '~35 min total path',
     steps: [
       {
         step: '01',
+        label: 'Asset & Port Discovery',
+        title: 'Running Nmap Discovery Scans',
+        desc: 'Execute host discovery, service enumeration, and TLS cipher audits safely from authorized bastion jump hosts.',
+        to: '/docs/how-to-guides/running-nmap-network-discovery',
+        cta: 'Run Discovery →',
+      },
+      {
+        step: '02',
+        label: 'Mesh Identity & JSON ACLs',
+        title: 'Zero-Trust Mesh & ACL Policies',
+        desc: 'Enroll nodes into the encrypted WireGuard mesh, assign workload tags, and validate declarative JSON access rules.',
+        to: '/docs/how-to-guides/zero-trust-mesh-access-policies',
+        cta: 'Configure Mesh →',
+      },
+      {
+        step: '03',
         label: 'Alert Triage & Containment',
         title: 'Security Incident Triage Runbook',
         desc: 'Classify SEV-1 through SEV-4 incidents, preserve forensic artifacts, and follow Mermaid escalation decision trees.',
@@ -118,20 +142,12 @@ export const JOURNEYS = {
         cta: 'Open Runbook →',
       },
       {
-        step: '02',
+        step: '04',
         label: 'Programmatic Remediation',
-        title: 'Threat Telemetry API Quickstart',
+        title: 'API Quickstart & Troubleshooting',
         desc: 'Authenticate with OAuth 2.0 Bearer tokens, query critical alerts, and quarantine compromised hosts via REST API.',
         to: '/docs/how-to-guides/quickstart-threat-telemetry-api',
         cta: 'Query API →',
-      },
-      {
-        step: '03',
-        label: 'NIST Controls & Policy',
-        title: 'Security Governance & Policies',
-        desc: 'Review NIST SP 800-53 / 800-63B cryptographic key lifecycles, trust boundaries, and CI/CD compliance gates.',
-        to: '/docs/security-governance',
-        cta: 'Inspect Policies →',
       },
     ],
   },

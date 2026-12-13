@@ -25,7 +25,7 @@ Want to execute live mock requests directly in your browser? Open the **[Interac
 
 The **ShinCore Security Operations API (`v1`)** enables security engineers and automated SOAR playbooks to query active SIEM alerts, isolate compromised hosts from production networks, and revoke exposed service tokens programmatically.
 
-* **Base URL:** `https://shincore.internal`
+* **Base URL:** `https://api.shincore.internal/v1`
 * **Protocol:** HTTPS only (**TLS 1.3** required)
 * **Data Format:** `application/json` (UTF-8)
 
@@ -86,7 +86,7 @@ Returns a paginated list of security alerts ingested by the ShinCore SIEM correl
   <TabItem value="curl" label="cURL" default>
 
 ```bash
-curl -X GET "https://shincore.internal/alerts?severity=SEV-1&status=open&limit=10" \
+curl -X GET "https://api.shincore.internal/v1/alerts?severity=SEV-1&status=open&limit=10" \
   -H "Authorization: Bearer $SHINCORE_API_TOKEN" \
   -H "Accept: application/json"
 ```
@@ -98,7 +98,7 @@ curl -X GET "https://shincore.internal/alerts?severity=SEV-1&status=open&limit=1
 import os
 import requests
 
-url = "https://shincore.internal/alerts"
+url = "https://api.shincore.internal/v1/alerts"
 headers = {
     "Authorization": f"Bearer {os.environ['SHINCORE_API_TOKEN']}",
     "Accept": "application/json",
@@ -124,7 +124,7 @@ const params = new URLSearchParams({
   limit: '10',
 });
 
-const response = await fetch(`https://shincore.internal/alerts?${params}`, {
+const response = await fetch(`https://api.shincore.internal/v1/alerts?${params}`, {
   method: 'GET',
   headers: {
     Authorization: `Bearer ${process.env.SHINCORE_API_TOKEN}`,
@@ -203,7 +203,7 @@ sequenceDiagram
   <TabItem value="curl" label="cURL" default>
 
 ```bash
-curl -X POST "https://shincore.internal/hosts/tel-gw-01.shincore.internal/quarantine" \
+curl -X POST "https://api.shincore.internal/v1/hosts/tel-gw-01.shincore.internal/quarantine" \
   -H "Authorization: Bearer $SHINCORE_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -221,7 +221,7 @@ import os
 import requests
 
 host_id = "tel-gw-01.shincore.internal"
-url = f"https://shincore.internal/hosts/{host_id}/quarantine"
+url = f"https://api.shincore.internal/v1/hosts/{host_id}/quarantine"
 headers = {
     "Authorization": f"Bearer {os.environ['SHINCORE_API_TOKEN']}",
     "Content-Type": "application/json",
@@ -244,7 +244,7 @@ print(response.json())
 const hostId = 'tel-gw-01.shincore.internal';
 
 const response = await fetch(
-  `https://shincore.internal/hosts/${encodeURIComponent(hostId)}/quarantine`,
+  `https://api.shincore.internal/v1/hosts/${encodeURIComponent(hostId)}/quarantine`,
   {
     method: 'POST',
     headers: {
@@ -303,7 +303,7 @@ Immediately invalidates an OAuth access token or static service credential acros
   <TabItem value="curl" label="cURL" default>
 
 ```bash
-curl -X POST "https://shincore.internal/tokens/revoke" \
+curl -X POST "https://api.shincore.internal/v1/tokens/revoke" \
   -H "Authorization: Bearer $SHINCORE_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -320,7 +320,7 @@ curl -X POST "https://shincore.internal/tokens/revoke" \
 import os
 import requests
 
-url = "https://shincore.internal/tokens/revoke"
+url = "https://api.shincore.internal/v1/tokens/revoke"
 headers = {
     "Authorization": f"Bearer {os.environ['SHINCORE_API_TOKEN']}",
     "Content-Type": "application/json",
@@ -340,7 +340,7 @@ print(response.json())
   <TabItem value="javascript" label="JavaScript">
 
 ```javascript
-const response = await fetch('https://shincore.internal', {
+const response = await fetch('https://api.shincore.internal/v1/tokens/revoke', {
   method: 'POST',
   headers: {
     Authorization: `Bearer ${process.env.SHINCORE_API_TOKEN}`,

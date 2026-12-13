@@ -22,11 +22,12 @@ In this tutorial, you will launch a live local preview of the documentation port
 
 ## Prerequisites
 
-Before starting, confirm your workstation has these three tools installed:
+Before starting, confirm your workstation has the following access and tools configured:
 
-* **Git** (`2.40+`) for version control
-* **Docker Desktop** or **Docker Engine** with the **Docker Compose** plugin (`v2.20+`)
-* A code editor such as **Visual Studio Code**
+* **Identity & Access:** Ensure your GitLab/GitHub account has phishing-resistant MFA enabled (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
+* **Git (`2.40+`):** Installed and configured with SSH commit signing (see [Key Separation & Revocation](/docs/security-governance/enterprise-password-key-management-policy#42-key-separation--revocation)).
+* **Container Runtime:** [Docker Desktop](https://docker.com) or Docker Engine with the Docker Compose plugin (`v2.20+`, see [Workstation Setup](/docs/how-to-guides/modeler-onboarding-quickstart#2-workstation-setup)).
+* **Code Editor:** [Visual Studio Code](https://visualstudio.com) (or your preferred Markdown-capable editor).
 
 ---
 
@@ -35,7 +36,7 @@ Before starting, confirm your workstation has these three tools installed:
 1. Open your terminal and clone the `documentation-site` repository:
 
    ```bash
-   git clone https://github.com
+   git clone git@github.com:t-shikuro/documentation-site.git
    cd documentation-site
    ```
 
@@ -72,7 +73,7 @@ Running Docusaurus inside Docker eliminates host Node.js version conflicts and m
 
    Wait until the terminal displays `[SUCCESS] Docusaurus website is running at: http://localhost:3000/documentation-site/`.
 
-3. Open **`http://localhost:3000/documentation-site/`** in your browser. Changes you save locally hot-reload automatically.
+3. Open `http://localhost:3000/documentation-site/` in your browser. Changes you save locally hot-reload automatically—if cached styles or build-time JSON data do not update immediately, press `Cmd+Shift+R` (macOS) or `Ctrl+Shift+R` (Windows/Linux) to hard-reload the page.
 
 ---
 
@@ -84,10 +85,10 @@ ShinCore decouples recurring release notes from React layout code so writers can
 2. Add a temporary test entry at the top of the file:
 
    ```yaml
-   - version: "1.8.1-preview"
-     date: "2026-12-08"
-     added:
-       - "Verified local Docs-as-Code hot reloading using Docker Compose."
+   - version: "x.y.z-preview" #substitute x.y.z for next release
+      date: "2026-12-11"
+      added:
+         - "Verified local Docs-as-Code hot reloading using Docker Compose."
    ```
 
 3. Save the file (`Ctrl + S` or `Cmd + S`) and navigate to **`http://localhost:3000/documentation-site/release-notes`** in your browser. Confirm your new release card renders automatically at the top of the changelog.
@@ -102,11 +103,10 @@ ShinCore decouples recurring release notes from React layout code so writers can
 ## Step 4: Review Automated Quality Gates
 
 Every pull request and push to `main` runs three automated checks in `.github/workflows/deploy.yml` before publishing to GitHub Pages:
-<!-- vale off -->
-1. **Prose & Controlled Vocabulary Linting (`Vale`):** Scans all files in `docs/` against `.vale/styles/ShinCore/ControlledVocabulary.yml` (blocking deprecated terms such as `whitelist` or `2FA`) and `AvoidPassiveVoice.yml` (highlighting passive phrasing).
-<!-- vale on -->
-2. **Metadata & Internal Link Validation (`scripts/validate_docs.py`):** Runs a zero-dependency Python CLI check verifying required YAML frontmatter (`title`, `description`), relative links, `/docs/` routes, JSX `<Link>` targets, and `#heading` anchor slugs.
-3. **Production Build & Single-Source Artifacts (`npm run build`):** Regenerates reading-time badges, compiles `src/data/resume.md` into `static/resume/Ted_Shin_Resume.pdf`, and builds all MDX components and Mermaid diagrams (`onBrokenLinks: 'throw'`).
+
+* **Prose & Controlled Vocabulary Linting (Vale):** Scans all files in `docs/` against `.vale/styles/ShinCore/ControlledVocabulary.yml` (blocking deprecated terms such as `whitelist` or `2FA`) and `AvoidPassiveVoice.yml` (highlighting passive phrasing).
+* **Metadata & Internal Link Validation (`scripts/validate_docs.py`):** Runs a zero-dependency Python CLI check verifying standardized 9-field RAG YAML frontmatter (`title`, `description`, `doc_type`, `system_scope`, `status`, `last_reviewed`), relative links, `/docs/` routes, JSX `<Link>` targets, and `#heading` anchor slugs.
+* **Production Build & Single-Source Artifacts (`npm run build`):** Regenerates reading-time badges and `llms.txt` / `llms-full.txt` AI retrieval corpora, and builds all MDX components and Mermaid diagrams (`onBrokenLinks: 'throw'`).
 
 :::tip Skip Intentional Anti-Pattern Examples in Vale
 When documenting prohibited terms inside style guides or before-and-after editing case studies, wrap those lines in `<!-- vale off -->` and `<!-- vale on -->` HTML comments so Vale ignores intentional examples while linting the rest of the file.

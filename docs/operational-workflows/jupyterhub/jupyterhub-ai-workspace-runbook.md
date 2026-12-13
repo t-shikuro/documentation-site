@@ -112,7 +112,7 @@ After ArgoCD syncs the updated Helm release, verify that the JupyterHub controll
    hub-6d9f8c7b4d-x92kp   1/1     Running   0          2m14s
    ```
 
-2. Sign in to `https://shincore.internal` using a test analyst account, select **AI & Embedding Compute (8 vCPU, 32 GB RAM, 1x NVIDIA T4)**, and run `nvidia-smi` inside a JupyterLab terminal to verify GPU allocation.
+2. Sign in to `https://jupyterhub.shincore.internal` using a test analyst account, select **AI & Embedding Compute (8 vCPU, 32 GB RAM, 1x NVIDIA T4)**, and run `nvidia-smi` inside a JupyterLab terminal to verify GPU allocation.
 
 ---
 

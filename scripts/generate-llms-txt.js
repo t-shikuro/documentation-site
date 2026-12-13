@@ -36,11 +36,12 @@ function parseDoc(filePath) {
     }
   }
 
-  // Strip HTML/Vale comments, MDX imports, and JSX component tags for clean RAG/LLM context
+  // Strip HTML/Vale comments, MDX imports, and JSX/React component tags for clean RAG context
   const cleanBody = body
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/^import\s+.*?;?\s*$/gm, '')
-    .replace(/<\/?(Tabs|TabItem|Link|Details|summary)[^>]*>/g, '')
+    .replace(/<\/?(Tabs|TabItem|Link|Details|summary|GlossaryTerm|Admonition)[^>]*>/g, '')
+    .replace(/<\/?[A-Z][A-Za-z0-9]*[^>]*>/g, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
@@ -52,6 +53,7 @@ function parseDoc(filePath) {
   return {
     title: meta.title || routeSlug,
     description: meta.description || '',
+    meta,
     category,
     url,
     body: cleanBody,
@@ -73,7 +75,7 @@ function generate() {
   const indexLines = [
     '# ShinCore Technologies Documentation',
     '',
-    '> Enterprise information security architecture, REST API references, operational runbooks, and Docs-as-Code governance guides by Ted Shin.',
+    '> Cloud-native platform, AI/JupyterHub infrastructure, modeling & simulation workflows, REST API references, and Docs-as-Code governance guides by Ted Shin.',
     '',
     `- Full Corpus: [llms-full.txt](${BASE_URL}/llms-full.txt)`,
     `- OpenAPI 3.1 Specification: [shincore-openapi.yaml](${BASE_URL}/api/shincore-openapi.yaml)`,
@@ -94,7 +96,7 @@ function generate() {
     indexLines.push('');
   }
 
-  // 2. Build llms-full.txt (complete concatenated Markdown corpus)
+  // 2. Build llms-full.txt (complete concatenated Markdown corpus with RAG metadata)
   const fullLines = [
     '# ShinCore Technologies — Complete Documentation Corpus',
     '',
@@ -104,6 +106,14 @@ function generate() {
 
   for (const doc of docs) {
     fullLines.push('---', '', `# ${doc.title}`, '', `Source: ${doc.url}`, '');
+
+    const tags = ['doc_type', 'system_scope', 'status', 'last_reviewed']
+      .filter((k) => doc.meta[k])
+      .map((k) => `${k}: ${doc.meta[k]}`);
+    if (tags.length) {
+      fullLines.push(`Metadata: ${tags.join(' | ')}`, '');
+    }
+
     if (doc.description) {
       fullLines.push(`> ${doc.description}`, '');
     }

@@ -11,6 +11,7 @@ import styles from './release-notes.module.css';
 This changelog tracks ongoing improvements to this portfolio site, including new documentation samples, navigation updates, and accessibility fixes. All entries are maintained in a single `releases.yaml` file and rendered automatically at build time.
 
 * **New Additions:** Newly published writing samples, guides, and site features.
+* **Changes & Enhancements:** Layout redesigns, taxonomy updates, and workflow refinements.
 * **Fixes & Improvements:** Link repairs, layout adjustments, formatting cleanup, and accessibility updates.
 * **Structural Changes:** Navigation reorganizations or moved content paths.
 :::
@@ -32,9 +33,18 @@ This changelog tracks ongoing improvements to this portfolio site, including new
         </>
       )}
 
+      {release.changed && (
+        <>
+          <h3 className={styles.categoryTitle}>Changes &amp; Enhancements</h3>
+          <ul className={styles.changeList}>
+            {release.changed.map((item, i) => <li key={i}>{item}</li>)}
+          </ul>
+        </>
+      )}
+
       {release.fixed && (
         <>
-          <h3 className={styles.categoryTitle}>Fixes & Improvements</h3>
+          <h3 className={styles.categoryTitle}>Fixes &amp; Improvements</h3>
           <ul className={styles.changeList}>
             {release.fixed.map((item, i) => <li key={i}>{item}</li>)}
           </ul>

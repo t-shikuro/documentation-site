@@ -4,17 +4,17 @@ San Marcos, CA | [tshin23@gmail.com](mailto:tshin23@gmail.com) | [LinkedIn](http
 
 ## Summary
 
-**Cleared Senior Technical Writer | Docs-as-Code & Cloud Platforms | Information Architecture & CI/CD Governance**
+**Cleared Senior Technical Writer | Active Top Secret/SCI Clearance | Docs-as-Code & Cloud Autonomy Platforms**
 
-Senior Technical Writer with 10+ years of experience building developer-first documentation, operational runbooks, and enterprise information architecture inside Git-based CI/CD Docs-as-Code pipelines. Proven track record scaling documentation platforms across 20+ engineering teams using Git/GitHub PR workflows, Markdown, Docusaurus/MkDocs, Python automation, Kubernetes/Docker, and AI-assisted authoring workflows.
+Senior Technical Writer with 10+ years of experience building developer-first documentation, operational runbooks, and enterprise information architecture inside Git-based CI/CD Docs-as-Code pipelines. Proven track record scaling documentation platforms across 20+ engineering teams using Git/GitHub PR workflows, Markdown, Docusaurus/MkDocs, Python automation, Kubernetes/Docker, and AI/RAG-ready authoring workflows.
 
 ## Technical Skills
 
 * **Core Stack:** Git (GitLab/GitHub PR Workflows), Markdown, Structured Data Formats (JSON, YAML), MkDocs / Docusaurus, Quarto, CI/CD Docs Pipelines (Vale Linting & Python Link Validation), CLI Tooling, Release Readiness & Configuration Management, DoD Security & CUI Compliance
-* **Information Architecture & Strategy:** Content Strategy, Content Taxonomy & IA Design, Content Management Systems (CMS), SEO & Discoverability, Style Guide Governance, Minimalist Documentation, Automated Doc-Generation, Content Lifecycle Management
+* **Information Architecture & AI/RAG:** Content Strategy, Content Taxonomy & IA Design, AI/RAG Retrieval Structuring (llms.txt & Semantic Chunking), Content Management Systems (CMS), SEO & Discoverability, Style Guide Governance, Minimalist Documentation, Automated Doc-Generation
 * **Development & Cloud Infrastructure:** Python (Scripting & CLI Automation), HTML, CSS, React, Kubernetes, Containerized Environments (Docker), AWS, ServiceNow, JupyterHub
-* **UX & Visual Communication:** UX-Aligned Navigation & UI Copy, AI-Assisted Authoring Workflows, Figma, Lucidchart, System Architecture Diagrams, Adobe Premiere Pro, Power BI, Tableau
-* **Leadership & Collaboration:** Cross-Functional Ownership, Technical Writer & Developer Mentorship, Asynchronous Remote Collaboration, Agile/DevSecOps
+* **UX & Visual Communication:** UX-Aligned Navigation & UI Copy, AI/RAG-Ready Authoring Workflows, Figma, Lucidchart, System Architecture Diagrams, Adobe Premiere Pro, Power BI, Tableau
+* **Leadership & Collaboration:** • Cross-Functional Ownership, Technical Writer & Developer Mentorship, Asynchronous Remote Collaboration, Agile/DevSecOps
 
 ## Experience
 
@@ -27,14 +27,15 @@ Senior Technical Writer with 10+ years of experience building developer-first do
 * Produce and edit 10+ user-friendly product walkthroughs, onboarding, and tutorial videos in Adobe Premiere Pro, reducing onboarding time and repetitive support inquiries for new platform features.
 * Manage containerized documentation deployments and maintain Docs-as-Code pipelines across GitLab, VS Code, and Quarto for reliable, repeatable releases.
 
-### Lead Technical Writer — Kessel Run (U.S. Air Force Software) *(Remote)*
+### Senior Technical Writer — Kessel Run (U.S. Air Force Software) *(Remote)*
 *March 2022 – April 2026*
 
-* Governed a scalable Docusaurus Docs-as-Code platform in Markdown/GitLab that standardized developer onboarding, platform integration, and operational documentation across 20+ engineering teams and microservices.
-* Strategized global information architecture and site layout within a single-source documentation repository, organizing navigation and tracking documentation metrics.
-* Authored technical Markdown documentation and developed the documentation portal landing page using HTML, CSS, and React to improve portal usability, visual consistency, and UX alignment across mission applications.
+* Governed a scalable Markdown/Docusaurus Docs-as-Code platform that standardized developer onboarding, platform integration, and self-service workflows across 20+ engineering teams and microservices.
+* Redesigned global information architecture by consolidating multi-repository documentation, automating sidebar navigation, and tracking real-time documentation metrics to boost content discoverability.
+* Built automated quality gates and style enforcement rules directly into GitLab CI/CD pipelines, eliminating recurring formatting, broken-link, and compliance errors at scale.
+* Developed custom portal landing pages and front-end components using HTML, CSS, and React to improve usability, visual consistency, and UX alignment across mission applications.
 * Partnered with DevSecOps, Security, AWS, and SME teams to translate complex system architectures into clear conceptual guides, setup runbooks, and Figma/Lucidchart diagrams, accelerating release readiness.
-* Mentored 6 writers and 14 developers on minimalist technical writing standards, Git pull-request workflows, and repository governance across enterprise content management systems (ServiceNow and SharePoint).
+* Mentored six writers on minimalist technical writing standards, Git pull-request workflows, and repository governance across ServiceNow and SharePoint.
 
 ### Data Science Developer — INNOVIM *(Remote)*
 *June 2020 – March 2022*
@@ -46,24 +47,27 @@ Senior Technical Writer with 10+ years of experience building developer-first do
 ### Reports Officer / Collections Manager — Science Applications International Corporation (SAIC) *(Crystal City, VA)*
 *October 2017 – April 2019*
 
-* Authored and edited 400+ complex analytical and technical reports, synthesizing multi-source operational data into clear, actionable deliverables for senior decision-makers.
-* Earned 75 formal stakeholder evaluations recognizing exceptional analytical rigor, clarity, and high-impact documentation.
+* Authored and edited 400+ complex analytical reports (Intelligence Information Reports), synthesizing technical and operational data into clear, actionable deliverables for senior decision-makers.
+* Earned 75 formal stakeholder evaluations recognizing exceptional analytical rigor, editorial clarity, and high-impact documentation.
+* Managed end-to-end intake, taxonomy tracking, and lifecycle governance of sensitive data artifacts across multiple enterprise repositories for the NCIS Office of Special Projects.
+* Audited daily production datasets for schema integrity, completeness, and compliance standards, resolving discrepancies prior to executive distribution.
 
 ### Intelligence Analyst & Team Lead — U.S. Army *(Seoul, South Korea)*
 *October 2013 – July 2017*
 
-* Authored high-stakes operational reports and technical assessments supporting U.S. and allied operations across the Korean Peninsula.
-* Briefed senior executive leadership and served as primary liaison to U.S. Forces Korea (USFK), translating complex analytical findings into clear, executive-level recommendations.
+* Participated in multi-source collection and analytical teams, upholding strict data validation, security compliance, and editorial standards across mission-critical intelligence products.
+* Authored and reviewed high-stakes operational reports and technical assessments supporting U.S. and allied operations across the Korean Peninsula.
+* Briefed senior executive leadership and served as primary liaison to U.S. Forces Korea (USFK), translating complex technical findings into clear, actionable recommendations.
 
 ## Personal Documentation Architecture & Portfolio
 
-### ShinCore Technologies — Enterprise Information Security & Docs-as-Code Architecture
-*Docusaurus, React/MDX, OpenAPI 3.1, Python, YAML, Docker*
+### ShinCore Technologies — Cloud-Native Platform & Docs-as-Code Architecture
+*Docusaurus v3, React/MDX, Python, YAML/JSON, Docker, AI/RAG (`llms.txt`)*
 
-* Architected a scalable Docs-as-Code platform simulating an enterprise security organization, utilizing containerized Docusaurus v3 builds, reusable MDX components, and modular CSS architecture.
-* Built and deployed a Docs-as-Code technical documentation portal using Docusaurus, React/MDX, YAML/JSON data pipelines, and Mermaid.js, automated via GitHub Actions CI/CD with custom Vale prose and controlled-vocabulary linting.
-* Engineered single-source structured content pipelines—building a custom Webpack `yaml-loader` changelog engine and a searchable, category-filtered JSON terminology system—to eliminate content duplication and automate publishing.
-* Built zero-dependency Python CLI utilities for regex-safe bulk Markdown/config refactoring (`doc_migrator.py`) and automated frontmatter/link-anchor validation (`validate_docs.py`), integrated directly into GitHub Actions CI gates.
+* Architected a scalable Docs-as-Code portal simulating a cloud-native and AI infrastructure platform, utilizing containerized Docusaurus v3 builds, role-based onboarding journeys, and modular CSS/MDX components.
+* Automated CI/CD publishing and editorial governance via GitHub Actions, integrating custom Vale prose linting, controlled-vocabulary rules, and Mermaid.js architectural diagrams.
+* Engineered single-source structured content pipelines, including build-time `llms.txt` / `llms-full.txt` AI retrieval corpora, a custom Webpack `yaml-loader` changelog engine, and a searchable JSON glossary, to eliminate duplication.
+* Developed zero-dependency Python CLI utilities for regex-safe bulk Markdown/config refactoring (`doc_migrator.py`) and automated 9-field RAG frontmatter and link-anchor validation (`validate_docs.py`).
 
 ## Education
 

@@ -1,7 +1,7 @@
 ---
 id: quickstart-threat-telemetry-api
 title: "Quickstart: Query Alerts & Quarantine Hosts via API"
-sidebar_label: API Quickstart & Troubleshooting
+sidebar_label: Threat Telemetry API Quickstart
 sidebar_position: 4
 description: Authenticate with OAuth 2.0, query active SIEM alerts, and isolate compromised hosts in under five minutes.
 doc_type: how-to-guide
@@ -32,16 +32,16 @@ This guide shows you how to authenticate with the **ShinCore Security Operations
 
 * An active ShinCore service account with `alerts:read` and `hosts:isolate` OAuth scopes.
 * `curl` (`7.68+`) or Python `3.10+` with the `requests` library installed.
-* Network access to the ShinCore Security Operations Gateway (`https://shincore.internal`).
+* Network access to the ShinCore Security Operations Gateway (`https://api.shincore.internal/v1`).
 
 ---
 
-## 2. Step 1: Export Environment Variables
+## 2. Export Environment Variables
 
 Retrieve a scoped 24-hour OAuth 2.0 bearer token from `vault.shincore.internal` and store it in shell environment variables:
 
 ```bash
-export SHINCORE_API_URL="https://shincore.internal"
+export SHINCORE_API_URL="https://api.shincore.internal/v1"
 export SHINCORE_API_TOKEN="eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.sandbox_token"
 ```
 
@@ -51,13 +51,13 @@ Never commit bearer tokens to Git repositories. Rotate service tokens every 24 h
 
 ---
 
-## 3. Step 2: Query Open `SEV-1` Alerts
+## 3. Query Open `SEV-1` Alerts
 
 Send a `GET` request to `/alerts` to retrieve active `SEV-1` detections:
 
 ```bash
-curl -sS -X GET "\${SHINCORE_API_URL}/alerts?severity=SEV-1&status=open&limit=10" \
-  -H "Authorization: Bearer \${SHINCORE_API_TOKEN}" \
+curl -sS -X GET "${SHINCORE_API_URL}/alerts?severity=SEV-1&status=open&limit=10" \
+  -H "Authorization: Bearer ${SHINCORE_API_TOKEN}" \
   -H "Accept: application/json"
 ```
 
@@ -83,13 +83,13 @@ curl -sS -X GET "\${SHINCORE_API_URL}/alerts?severity=SEV-1&status=open&limit=10
 
 ---
 
-## 4. Step 3: Trigger Automated Host Quarantine
+## 4. Trigger Automated Host Quarantine
 
-Use the `host_id` returned in Step 2 (`tel-gw-01.shincore.internal`) to isolate the host while preserving jump-host Secure Shell (SSH) access:
+Use the `host_id` returned in Section 3 (`tel-gw-01.shincore.internal`) to isolate the host while preserving jump-host Secure Shell (SSH) access:
 
 ```bash
-curl -sS -X POST "\${SHINCORE_API_URL}/hosts/tel-gw-01.shincore.internal/quarantine" \
-  -H "Authorization: Bearer \${SHINCORE_API_TOKEN}" \
+curl -sS -X POST "${SHINCORE_API_URL}/hosts/tel-gw-01.shincore.internal/quarantine" \
+  -H "Authorization: Bearer ${SHINCORE_API_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
     "incident_id": "INC-2026-0419",
@@ -130,6 +130,6 @@ Use the table below to diagnose and resolve common HTTP error responses returned
 If `curl` fails before returning an HTTP status code, verify DNS resolution and TLS `1.3` negotiation:
 
 ```bash
-curl -Iv --tlsv1.3 "\${SHINCORE_API_URL}/alerts?limit=1" \
-  -H "Authorization: Bearer \${SHINCORE_API_TOKEN}"
+curl -Iv --tlsv1.3 "${SHINCORE_API_URL}/alerts?limit=1" \
+  -H "Authorization: Bearer ${SHINCORE_API_TOKEN}"
 ```

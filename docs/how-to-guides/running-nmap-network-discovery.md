@@ -23,7 +23,7 @@ Only execute Nmap scans against subnets listed in your approved change ticket an
 
 Before starting a scan, confirm you have:
 
-* **Nmap v7.95+** installed on an authorized security jump host (`bastion.shincore.internal`).
+* **Nmap v7.95+** installed on an authorized security jump host (`bastion.shincore.internal`) with remote access configured per the [Enterprise Access Control Policy](/docs/security-governance/access-control-policy#35-remote-access-ac-17).
 * `sudo` privileges on the scanning host (required for raw-packet SYN stealth scans and OS fingerprinting).
 * An approved target CIDR range (for example, `10.24.10.0/24`) and an active maintenance ticket ID.
 
@@ -92,7 +92,7 @@ Service detection performed. Please report any incorrect results at https://nmap
 
 ## Step 3: Audit TLS Protocols and Cipher Suites
 
-To verify compliance with ShinCore's cryptographic policy (which prohibits **TLS 1.0** and **TLS 1.1**), run Nmap's `ssl-enum-ciphers` NSE script against HTTPS and telemetry endpoints.
+To verify compliance with [ShinCore's cryptographic policy](/docs/security-governance/enterprise-password-key-management-policy#4-cryptographic-key--tls-certificate-lifecycle) (which prohibits **TLS 1.0** and **TLS 1.1**), run Nmap's `ssl-enum-ciphers` NSE script against HTTPS and telemetry endpoints.
 
 1. Execute the cipher audit against port `443` and `8443`:
 

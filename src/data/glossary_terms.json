@@ -1,5 +1,11 @@
 [
   {
+    "term": "Access Control List",
+    "acronym": "ACL",
+    "category": "Security",
+    "definition": "A declarative set of rules specifying which users, groups, or tagged workloads are permitted or denied network access to specific hosts and ports."
+  },
+  {
     "term": "Accessibility",
     "acronym": "a11y",
     "category": "Documentation",
@@ -15,7 +21,7 @@
     "term": "Admonition",
     "acronym": "",
     "category": "Documentation",
-    "definition": "A styled callout box—such as a note, tip, warning, or caution—used to highlight critical information outside the main flow of text."
+    "definition": "A styled callout box\u2014such as a note, tip, warning, or caution\u2014used to highlight critical information outside the main flow of text."
   },
   {
     "term": "Agile Documentation",
@@ -63,7 +69,7 @@
     "term": "Audience Analysis",
     "acronym": "",
     "category": "Documentation",
-    "definition": "The process of identifying the target readers of a document—including their technical background, goals, and context—to tailor tone, depth, and structure."
+    "definition": "The process of identifying the target readers of a document\u2014including their technical background, goals, and context\u2014to tailor tone, depth, and structure."
   },
   {
     "term": "Audit Log",
@@ -92,14 +98,14 @@
   {
     "term": "Benign Positive",
     "acronym": "",
-    "category": "Security Operations",
-    "definition": "An alert triggered by legitimate, authorized activity—such as a scheduled penetration test or maintenance window—that matches a security detection rule but poses no threat."
+    "category": "Security",
+    "definition": "An alert triggered by legitimate, authorized activity\u2014such as a scheduled penetration test or maintenance window\u2014that matches a security detection rule but poses no threat."
   },
   {
     "term": "Boilerplate",
     "acronym": "",
     "category": "Documentation",
-    "definition": "Standardized blocks of text—such as legal disclaimers, copyright notices, or setup prerequisites—reused across multiple documents without modification."
+    "definition": "Standardized blocks of text\u2014such as legal disclaimers, copyright notices, or setup prerequisites\u2014reused across multiple documents without modification."
   },
   {
     "term": "Breadcrumb Navigation",
@@ -147,7 +153,7 @@
     "term": "Component Content Management System",
     "acronym": "CCMS",
     "category": "Documentation",
-    "definition": "A specialized system that manages documentation at a granular component level—such as topics, paragraphs, or images—rather than whole files."
+    "definition": "A specialized system that manages documentation at a granular component level\u2014such as topics, paragraphs, or images\u2014rather than whole files."
   },
   {
     "term": "Conceptual Topic",
@@ -195,7 +201,7 @@
     "term": "Continuous Integration and Continuous Deployment",
     "acronym": "CI/CD",
     "category": "Operations",
-    "definition": "Automated development practices that run checks—such as link validation and spellchecking—and automatically deploy documentation whenever changes are merged."
+    "definition": "Automated development practices that run checks\u2014such as link validation and spellchecking\u2014and automatically deploy documentation whenever changes are merged."
   },
   {
     "term": "Controlled Vocabulary",
@@ -234,58 +240,88 @@
     "definition": "The overall quality of interactions a developer has with a product, heavily shaped by the clarity, accuracy, and completeness of its documentation and SDKs."
   },
   {
-    "term": "User-Intent Taxonomy",
-    "acronym": "",
-    "category": "Documentation",
-    "definition": "A documentation framework that organizes content into distinct modes based on user needs (i.e., tutorials, how-to guides, etc."
-  },
-  {
     "term": "Docs-as-Code",
     "acronym": "",
-  "category": "Documentation",
-  "definition": "A methodology in which documentation is written in plain-text markup, stored in version control, reviewed via pull requests, and built using automated pipelines alongside application code."
+    "category": "Documentation",
+    "definition": "A methodology in which documentation is written in plain-text markup, stored in version control, reviewed via pull requests, and built using automated pipelines alongside application code."
   },
   {
-  "term": "Document Object Model",
-  "acronym": "DOM",
-  "category": "Documentation",
-  "definition": "A programming interface that represents an HTML or XML document as a tree of nodes so scripts can dynamically read or modify page structure and content."
+    "term": "Document Object Model",
+    "acronym": "DOM",
+    "category": "Documentation",
+    "definition": "A programming interface that represents an HTML or XML document as a tree of nodes so scripts can dynamically read or modify page structure and content."
   },
   {
-  "term": "Documentation Debt",
-  "acronym": "",
-  "category": "Documentation",
-  "definition": "The accumulated backlog of missing, incomplete, or outdated documentation caused by shipping features without updating accompanying user guides."
+    "term": "Documentation Debt",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "The accumulated backlog of missing, incomplete, or outdated documentation caused by shipping features without updating accompanying user guides."
   },
   {
-  "term": "Docstring",
-  "acronym": "",
-  "category": "Documentation",
-  "definition": "A string literal embedded directly within source code modules, classes, or functions to document their purpose, parameters, and return values for automated API reference generation."
+    "term": "Docstring",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A string literal embedded directly within source code modules, classes, or functions to document their purpose, parameters, and return values for automated API reference generation."
   },
   {
-  "term": "East-West Traffic",
-  "acronym": "",
-  "category": "Infrastructure",
-  "definition": "Network communication moving laterally between internal servers, containers, or microservices within a data center or cloud cluster, as opposed to external user traffic (North-South traffic)."
+    "term": "East-West Traffic",
+    "acronym": "",
+    "category": "Infrastructure",
+    "definition": "Network communication moving laterally between internal servers, containers, or microservices within a data center or cloud cluster, as opposed to external user traffic (North-South traffic)."
   },
   {
-  "term": "Endpoint Detection and Response",
-  "acronym": "EDR",
-  "category": "Security Operations",
-  "definition": "A security agent deployed on hosts and workstations to continuously monitor process execution, file modifications, and network connections for suspicious behavior."
+    "term": "Endpoint Detection and Response",
+    "acronym": "EDR",
+    "category": "Security",
+    "definition": "A security agent deployed on hosts and workstations to continuously monitor process execution, file modifications, and network connections for suspicious behavior."
   },
   {
-  "term": "Incident Commander",
-  "acronym": "IC",
-  "category": "Security Operations",
-  "definition": "The designated response lead responsible for coordinating containment, communications, and cross-team decision-making during SEV-1 and SEV-2 security incidents."
+    "term": "Extensible Markup Language",
+    "acronym": "XML",
+    "category": "Documentation",
+    "definition": "A structured, tag-based markup format used for semantic authoring standards (such as DITA) and machine-readable security scan exports (such as Nmap XML reports)."
   },
   {
-  "term": "Indicator of Compromise",
-  "acronym": "IoC",
-  "category": "Security Operations",
-  "definition": "Forensic evidence—such as a malicious IP address, file hash, or anomalous user-agent string—that indicates an asset may have been breached."
+    "term": "Frontmatter",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A structured YAML metadata block placed at the top of a Markdown or MDX file (delimited by ---) that defines document title, description, system scope, and lifecycle status."
+  },
+  {
+    "term": "GitOps",
+    "acronym": "",
+    "category": "Operations",
+    "definition": "An operational model that uses Git repositories as the single source of truth for declarative infrastructure and application manifests, automatically reconciled onto Kubernetes via controllers such as ArgoCD."
+  },
+  {
+    "term": "Helm",
+    "acronym": "",
+    "category": "Infrastructure",
+    "definition": "A package manager for Kubernetes that bundles parameterized YAML manifests into versioned charts to standardize microservice deployments across staging and production clusters."
+  },
+  {
+    "term": "Incident Commander",
+    "acronym": "IC",
+    "category": "Security",
+    "definition": "The designated response lead responsible for coordinating containment, communications, and cross-team decision-making during SEV-1 and SEV-2 security incidents."
+  },
+  {
+    "term": "Indicator of Compromise",
+    "acronym": "IoC",
+    "category": "Security",
+    "definition": "Forensic evidence\u2014such as a malicious IP address, file hash, or anomalous user-agent string\u2014that indicates an asset may have been breached."
+  },
+  {
+    "term": "JupyterHub",
+    "acronym": "",
+    "category": "Infrastructure",
+    "definition": "A multi-user platform that spawns isolated, containerized JupyterLab compute workspaces with dedicated CPU, GPU, and persistent storage quotas for data science and simulation analysis."
+  },
+  {
+    "term": "Kubernetes",
+    "acronym": "K8s",
+    "category": "Infrastructure",
+    "definition": "An open-source container orchestration platform that automates scheduling, scaling, service discovery, and self-healing for containerized microservices and batch jobs."
   },
   {
     "term": "Large Language Model",
@@ -294,10 +330,10 @@
     "definition": "A foundation AI model trained on vast text and code corpora to understand, summarize, and generate human language, often grounded with technical documentation via RAG pipelines."
   },
   {
-  "term": "Least Privilege",
-  "acronym": "",
-  "category": "Governance",
-  "definition": "An access-control standard requiring that users, applications, and service accounts receive only the minimum permissions necessary to perform their authorized functions."
+    "term": "Least Privilege",
+    "acronym": "",
+    "category": "Governance",
+    "definition": "An access-control standard requiring that users, applications, and service accounts receive only the minimum permissions necessary to perform their authorized functions."
   },
   {
     "term": "llms.txt",
@@ -312,28 +348,70 @@
     "definition": "A simulated HTTP server that returns realistic example responses defined in an OpenAPI specification, enabling interactive API testing without connecting to live production infrastructure."
   },
   {
-  "term": "Mutual TLS",
-  "acronym": "mTLS",
-  "category": "Security",
-  "definition": "A cryptographic authentication protocol in which both the client and the server verify each other's digital certificates before establishing an encrypted connection."
+    "term": "Monte Carlo Simulation",
+    "acronym": "",
+    "category": "Operations",
+    "definition": "A computational technique that executes hundreds or thousands of randomized trials across varying input seeds to model probability distributions and system behavior under uncertainty."
   },
   {
-  "term": "OAuth 2.0 / OpenID Connect",
-  "acronym": "OIDC",
-  "category": "Security",
-  "definition": "Industry-standard authorization (OAuth 2.0) and identity verification (OIDC) protocols used to issue short-lived, scoped access tokens without exposing raw user passwords."
+    "term": "Multi-Factor Authentication",
+    "acronym": "MFA",
+    "category": "Security",
+    "definition": "An authentication requirement combining two or more independent verification factors\u2014such as a password plus a phishing-resistant FIDO2 hardware security key\u2014before granting system access."
+  },
+  {
+    "term": "Mutual TLS",
+    "acronym": "mTLS",
+    "category": "Security",
+    "definition": "A cryptographic authentication protocol in which both the client and the server verify each other's digital certificates before establishing an encrypted connection."
+  },
+  {
+    "term": "Namespace",
+    "acronym": "",
+    "category": "Infrastructure",
+    "definition": "A virtual cluster partition in Kubernetes that isolates team workloads, resource quotas, network policies, and secrets within a shared multi-tenant cluster."
+  },
+  {
+    "term": "OAuth 2.0 / OpenID Connect",
+    "acronym": "OIDC",
+    "category": "Security",
+    "definition": "Industry-standard authorization (OAuth 2.0) and identity verification (OIDC) protocols used to issue short-lived, scoped access tokens without exposing raw user passwords."
   },
   {
     "term": "OpenAPI Specification",
     "acronym": "OAS",
     "category": "Documentation",
-    "definition": "A vendor-neutral, machine-readable YAML or JSON standard for describing RESTful APIs—including endpoints, parameters, authentication schemes, and response payloads—to power automated reference docs and sandboxes."
+    "definition": "A vendor-neutral, machine-readable YAML or JSON standard for describing RESTful APIs\u2014including endpoints, parameters, authentication schemes, and response payloads\u2014to power automated reference docs and sandboxes."
   },
   {
-  "term": "Playbook vs. Runbook",
-  "acronym": "",
-  "category": "Operations",
-  "definition": "A playbook is a high-level strategic response framework outlining roles, decision trees, and escalation paths for an incident category; a runbook is a step-by-step tactical procedure with exact commands and verification checks."
+    "term": "Parquet",
+    "acronym": "",
+    "category": "Infrastructure",
+    "definition": "An open-source, column-oriented binary storage format optimized for fast analytical queries, compression, and partitioned telemetry outputs in simulation and data science pipelines."
+  },
+  {
+    "term": "Persistent Volume Claim",
+    "acronym": "PVC",
+    "category": "Infrastructure",
+    "definition": "A Kubernetes storage request that binds durable network-attached storage to a pod so user notebooks, models, and datasets survive container restarts."
+  },
+  {
+    "term": "Playbook vs. Runbook",
+    "acronym": "",
+    "category": "Operations",
+    "definition": "A playbook is a high-level strategic response framework outlining roles, decision trees, and escalation paths for an incident category; a runbook is a step-by-step tactical procedure with exact commands and verification checks."
+  },
+  {
+    "term": "Quarantine",
+    "acronym": "",
+    "category": "Security",
+    "definition": "An automated containment action that applies strict software-defined network isolation to a compromised host while preserving encrypted forensic SSH access from a jump host."
+  },
+  {
+    "term": "Query Parameter",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A key-value pair appended after a question mark (?) in a REST API endpoint URL to filter, paginate, or sort returned resources (such as ?severity=SEV-1&limit=10)."
   },
   {
     "term": "Retrieval-Augmented Generation",
@@ -342,22 +420,22 @@
     "definition": "An AI architecture that retrieves relevant chunks from an indexed documentation corpus at query time and injects them into a Large Language Model's prompt to ground answers in verified technical sources."
   },
   {
-  "term": "Role-Based Access Control",
-  "acronym": "RBAC",
-  "category": "Security",
-  "definition": "An authorization model that assigns system permissions to defined organizational roles (such as grp-sec-ops) rather than individual user accounts."
+    "term": "Role-Based Access Control",
+    "acronym": "RBAC",
+    "category": "Security",
+    "definition": "An authorization model that assigns system permissions to defined organizational roles (such as grp-sec-ops) rather than individual user accounts."
   },
   {
-  "term": "Root Cause Analysis",
-  "acronym": "RCA",
-  "category": "Operations",
-  "definition": "A structured, blameless post-incident investigation focused on identifying the underlying systemic gaps that allowed an outage or security event to occur."
+    "term": "Root Cause Analysis",
+    "acronym": "RCA",
+    "category": "Operations",
+    "definition": "A structured, blameless post-incident investigation focused on identifying the underlying systemic gaps that allowed an outage or security event to occur."
   },
   {
-  "term": "Security Information and Event Management",
-  "acronym": "SIEM",
-  "category": "Security Operations",
-  "definition": "A centralized platform (siem.shincore.internal) that aggregates, normalizes, and correlates log telemetry across infrastructure to detect security threats in real time."
+    "term": "Security Information and Event Management",
+    "acronym": "SIEM",
+    "category": "Security",
+    "definition": "A centralized platform (siem.shincore.internal) that aggregates, normalizes, and correlates log telemetry across infrastructure to detect security threats in real time."
   },
   {
     "term": "Semantic Chunking",
@@ -366,21 +444,63 @@
     "definition": "The practice of splitting technical documentation along logical heading boundaries (such as H2 and H3 sections) so each retrieved vector chunk remains self-contained and unambiguous for AI systems."
   },
   {
-  "term": "Service Level Agreement",
-  "acronym": "SLA",
-  "category": "Governance",
-  "definition": "A defined operational commitment specifying maximum response or remediation timeframes based on incident or vulnerability severity."
+    "term": "Service Level Agreement",
+    "acronym": "SLA",
+    "category": "Governance",
+    "definition": "A defined operational commitment specifying maximum response or remediation timeframes based on incident or vulnerability severity."
   },
   {
-  "term": "Transport Layer Security",
-  "acronym": "TLS",
-  "category": "Security",
-  "definition": "A cryptographic protocol designed to provide communications security over a computer network. ShinCore policy mandates TLS 1.2 or TLS 1.3 for all production traffic."
+    "term": "Service Mesh",
+    "acronym": "",
+    "category": "Infrastructure",
+    "definition": "A dedicated infrastructure layer in Kubernetes that manages encrypted pod-to-pod communication (mTLS), traffic routing, and telemetry observability without modifying application code."
   },
   {
-  "term": "Zero-Trust Architecture",
-  "acronym": "ZTA",
-  "category": "Security",
-  "definition": "A security model based on 'never trust, always verify,' requiring continuous identity validation, device posture checks, and least-privilege access regardless of network location."
+    "term": "SimulationBatch",
+    "acronym": "",
+    "category": "Operations",
+    "definition": "A ShinCore Kubernetes custom resource that orchestrates parallel Monte Carlo simulation trials across worker pods and streams partitioned Parquet telemetry to object storage."
+  },
+  {
+    "term": "Transport Layer Security",
+    "acronym": "TLS",
+    "category": "Security",
+    "definition": "A cryptographic protocol designed to provide communications security over a computer network. ShinCore policy mandates TLS 1.2 or TLS 1.3 for all production traffic."
+  },
+  {
+    "term": "User-Intent Taxonomy",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A documentation framework that organizes content into distinct modes based on user needs (such as tutorials, how-to guides, operational workflows, and reference documentation)."
+  },
+  {
+    "term": "Vector Embedding",
+    "acronym": "",
+    "category": "Documentation",
+    "definition": "A dense numerical array representing the semantic meaning of a documentation chunk, enabling similarity search in Retrieval-Augmented Generation (RAG) pipelines."
+  },
+  {
+    "term": "WireGuard",
+    "acronym": "",
+    "category": "Security",
+    "definition": "A modern, lightweight cryptographic VPN protocol used in ShinCore's zero-trust overlay mesh to establish encrypted peer-to-peer tunnels between workstations, bastion hosts, and cluster nodes."
+  },
+  {
+    "term": "X.509 Certificate",
+    "acronym": "",
+    "category": "Security",
+    "definition": "A standardized public-key digital certificate used in TLS and mTLS handshakes to verify server and client identities across encrypted network connections."
+  },
+  {
+    "term": "YAML Ain't Markup Language",
+    "acronym": "YAML",
+    "category": "Documentation",
+    "definition": "A human-readable data serialization format used across ShinCore to decouple structured release notes, OpenAPI specifications, and Kubernetes manifests from presentation code."
+  },
+  {
+    "term": "Zero-Trust Architecture",
+    "acronym": "ZTA",
+    "category": "Security",
+    "definition": "A security model based on 'never trust, always verify,' requiring continuous identity validation, device posture checks, and least-privilege access regardless of network location."
   }
 ]

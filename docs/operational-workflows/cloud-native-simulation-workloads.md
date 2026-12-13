@@ -10,6 +10,8 @@ status: approved
 last_reviewed: 2026-12-11
 ---
 
+# Configuring & Scaling Cloud-Native Modeling & Simulation Workloads
+
 | Guide Metadata | Details |
 | :--- | :--- |
 | **Document ID** | `SOP-MS-SIM-002` |
@@ -26,10 +28,10 @@ The **ShinCore Distributed Simulation Engine** executes physics-based and Monte 
 
 ```mermaid
 flowchart LR
-    MANIFEST["Scenario Manifest<br/>(scenario-batch.yaml)"] -->|1. Submit Job| ORCH["Simulation Orchestrator<br/>(Argo Workflows Controller)"]
-    ORCH -->|2. Fan-Out Seeds| WORKERS["Ephemeral Worker Pods<br/>(N = 10 to 250 Replicas)"]
-    WORKERS -->|3. Stream Metrics| STORE["Telemetry Object Store<br/>(Parquet / HDF5 Partitions)"]
-    STORE -->|4. Aggregate & Index| ANALYTICS["Analytics & Visualization<br/>(JupyterHub / Grafana)"]
+    MANIFEST["<b>1. Scenario Manifest</b><br/>scenario-batch.yaml"] --> ORCH["<b>2. Orchestrator</b><br/>Argo Workflows"]
+    ORCH --> WORKERS["<b>3. Worker Pods</b><br/>10–250 Parallel Seeds"]
+    WORKERS --> STORE["<b>4. Object Store</b><br/>Parquet / HDF5"]
+    STORE --> ANALYTICS["<b>5. Analytics</b><br/>JupyterHub / Grafana"]
 ```
 
 Each simulation batch decomposes a parameterized scenario into independent random-seed trials, distributing compute across isolated worker containers and writing partitioned Parquet results to object storage upon completion.
@@ -40,14 +42,14 @@ Each simulation batch decomposes a parameterized scenario into independent rando
 
 Before submitting a batch simulation job to `sim-engine-prod-01`, confirm that:
 
-1. You have signed in to `bastion.shincore.internal` using phishing-resistant **MFA**.
-2. You have installed **`shincore-cli`** (`v2.4+`), **`kubectl`**, and **`argo`** CLI tools on your workstation.
-3. Your target scenario container image is published and scanned in `registry.shincore.internal/sim-models/`.
-4. Your team namespace (`sim-analytics-prod`) has an active object-storage bucket (`s3://shincore-sim-artifacts/`).
+1. **Identity & Access:** You have signed in to `bastion.shincore.internal` using phishing-resistant **MFA** (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
+2. **Workstation CLI Toolchain:** You have installed **`shincore-cli`** (`v2.4+`), **`kubectl`**, and **`argo`** CLI tools on your workstation (see [Workstation Setup](/docs/how-to-guides/modeler-onboarding-quickstart#2-workstation-setup)).
+3. **Model Container Image:** Your target scenario container image is published and scanned in `registry.shincore.internal/sim-models/`.
+4. **Storage Provisioning:** Your team namespace (`sim-analytics-prod`) has an active object-storage bucket (`s3://shincore-sim-artifacts/`).
 
 ---
 
-## 3. Step 1: Author the Scenario Manifest (`scenario-batch.yaml`)
+## 3. Author the Scenario Manifest (`scenario-batch.yaml`)
 
 Define deterministic random seeds, environment boundary parameters, and worker resource bounds inside a version-controlled YAML manifest so every simulation run remains reproducible and auditable.
 
@@ -102,7 +104,7 @@ Always configure `activeDeadlineSeconds` and `parallelism` in your batch manifes
 
 ---
 
-## 4. Step 2: Launch and Monitor the Distributed Batch
+## 4. Launch and Monitor the Distributed Batch
 
 1. Submit the validated manifest to the simulation orchestrator:
 

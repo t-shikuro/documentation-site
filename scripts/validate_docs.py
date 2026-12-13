@@ -28,7 +28,7 @@ def slugify_heading(text: str) -> str:
     clean = re.sub(r"<[^>]+>", "", clean)
     clean = clean.strip().lower()
     clean = re.sub(r"[^\w\s-]", "", clean)
-    clean = re.sub(r"\s+", "-", clean)
+    clean = re.sub(r"\s", "-", clean)
     return clean
 
 

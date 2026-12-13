@@ -16,7 +16,7 @@ last_reviewed: 2026-12-11
 | **Audience** | Data Scientists, ML Engineers, Platform Support |
 | **Last Reviewed** | December 11, 2026 |
 
-Use this guide to diagnose and resolve common workspace startup, kernel crash, GPU detection, and persistent storage issues in **ShinCore JupyterHub** (`https://shincore.internal`).
+Use this guide to diagnose and resolve common workspace startup, kernel crash, GPU detection, and persistent storage issues in **ShinCore JupyterHub** (`https://jupyterhub.shincore.internal`).
 
 ---
 
@@ -122,7 +122,7 @@ JupyterHub authenticates your **SSO** session successfully, then redirects to `5
 A custom package installation or modified `~/.bashrc` file inside your persistent volume broke the `jupyterhub-singleuser` startup script.
 
 ### Resolution
-1. Navigate to `https://shincore.internal` and select **Stop My Server**.
+1. Navigate to `https://jupyterhub.shincore.internal` and select **Stop My Server**.
 2. Select **Start My Server**, choose **Safe Mode (Clean Environment)**, and start the workspace. Safe Mode mounts your persistent volume at `/home/jovyan/work-recovery` without executing user startup scripts.
 3. Open a terminal and rename your custom Conda directory so the default system kernel loads cleanly:
 

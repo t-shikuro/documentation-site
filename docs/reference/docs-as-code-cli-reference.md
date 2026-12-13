@@ -3,7 +3,7 @@ id: docs-as-code-cli-reference
 title: Docs-as-Code CLI Automation Reference
 sidebar_label: Docs-as-Code CLI Reference
 sidebar_position: 5
-description: Command syntax, CLI flags, exit codes, and CI/CD usage examples for ShinCore's doc_migrator.py and validate_docs.py automation utilities.
+description: Command syntax, CLI flags, exit codes, and CI/CD usage examples for ShinCore's doc_migrator.py, validate_docs.py, and generate-llms-txt.js automation utilities.
 doc_type: reference
 system_scope: developer-reference
 status: approved
@@ -14,18 +14,19 @@ last_reviewed: 2026-12-11
 | Tool Metadata | Details |
 | :--- | :--- |
 | **Document ID** | `REF-CLI-002` |
-| **Runtime** | Python `3.10+` (Standard Library Only — Zero `pip` Dependencies) |
+| **Runtime** | Python `3.10+` & Node.js `20+` (Standard Library Only — Zero External Dependencies) |
 | **Location** | [`scripts/doc_migrator.py`](https://github.com/t-shikuro/documentation-site/blob/main/scripts/doc_migrator.py), [`scripts/validate_docs.py`](https://github.com/t-shikuro/documentation-site/blob/main/scripts/validate_docs.py) |
-| **CI Integration** | GitHub Actions ([`.github/workflows/deploy.yml`](https://github.com/t-shikuro/documentation-site/blob/main/.github/workflows/deploy.yml)) |
+| **CI Integration** | GitHub Actions ([`.github/workflows/deploy.yml`](https://github.com/t-shikuro/documentation-site/blob/main/.github/workflows/deploy.yml)) & `docusaurus.config.js` |
 
 ---
 
 ## 1. Overview
 
-ShinCore maintains two zero-dependency Python CLI utilities to automate repository-wide refactoring and enforce structural integrity on every pull request:
+ShinCore maintains three zero-dependency automation scripts to automate repository-wide refactoring and enforce structural integrity on every pull request:
 
 * **`doc_migrator.py`:** Executes dry-run-safe literal or regex replacements across Markdown, MDX, and Docusaurus configuration files.
 * **`validate_docs.py`:** Verifies required YAML frontmatter metadata, internal file links, JSX `<Link>` targets, and heading anchor fragments before build time.
+* **`generate-llms-txt.js`:** Compiles build-time `llms.txt` and `llms-full.txt` AI/RAG retrieval corpora from `docs/`, stripping MDX/JSX syntax and embedding frontmatter metadata headers.
 
 ---
 
@@ -87,13 +88,13 @@ python3 scripts/validate_docs.py [--docs-dir <DIR>] [--require-keys <KEY...>]
 | Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `--docs-dir <DIR>` | No | `docs` | Root directory containing Markdown and MDX documentation files. |
-| `--require-keys <KEY...>` | No | `description title` | Space-separated list of mandatory top-level YAML frontmatter keys. |
+| `--require-keys <KEY...>` | No | `description doc_type last_reviewed status system_scope title` | Space-separated list of mandatory top-level YAML frontmatter keys. |
 
 ### Validation Checks & Exit Codes
 
 `validate_docs.py` ignores fenced code blocks (` ``` `) and external `http(s)://` URLs while enforcing three repository-wide rules:
 
-1. **YAML Frontmatter Completeness:** Confirms every `.md` and `.mdx` file defines required SEO metadata keys (`title`, `description`).
+1. **YAML Frontmatter Completeness:** Confirms every `.md` and `.mdx` file defines required metadata keys (`title`, `description`, `doc_type`, `system_scope`, `status`, `last_reviewed`).
 2. **Internal Route Resolution:** Verifies both file-relative links (`./style-guide.md`) and Docusaurus root-relative paths (`/docs/reference/glossary`), including JSX `<Link to="...">` components.
 3. **Heading Anchor Verification:** Validates `#section-id` fragments against generated GitHub/Docusaurus heading slugs.
 
@@ -110,10 +111,40 @@ python3 scripts/validate_docs.py [--docs-dir <DIR>] [--require-keys <KEY...>]
 python3 scripts/validate_docs.py --docs-dir docs
 ```
 
-**Enforce custom frontmatter keys (`title`, `description`, `sidebar_position`):**
+**Enforce v2.0.0 RAG and governance frontmatter keys (matches `.github/workflows/deploy.yml`):**
 
 ```bash
 python3 scripts/validate_docs.py \
   --docs-dir docs \
-  --require-keys title description sidebar_position
+  --require-keys title description doc_type system_scope status last_reviewed
+```
+
+---
+
+## 4. `generate-llms-txt.js` — AI/RAG Corpus Generator
+
+### Synopsis
+
+```bash
+node scripts/generate-llms-txt.js
+```
+
+*(Invoked automatically during `npm start` and `npm run build` via the custom `readTimesPlugin` hook in `docusaurus.config.js`.)*
+
+### Generated Artifacts
+
+`generate-llms-txt.js` recursively scans `docs/**/*.{md,mdx}`, parses YAML frontmatter, strips HTML/Vale comments, `import` statements, and JSX/React component tags, and writes two static files:
+
+| Output File | Standard / Format | Purpose |
+| :--- | :--- | :--- |
+| `static/llms.txt` | [`llmstxt.org`](https://llmstxt.org) Markdown Index | Provides LLMs and AI coding agents with a structured directory of all guides grouped by top-level category, complete with canonical URLs and descriptions. |
+| `static/llms-full.txt` | Concatenated Markdown Corpus | Packages the full cleaned text of every document into a single RAG ingestion file, prefixed with `Source` URLs and `Metadata` (`doc_type`, `system_scope`, `status`, `last_reviewed`) headers. |
+
+### Local Verification
+
+Run the generator standalone and inspect the generated index header:
+
+```bash
+node scripts/generate-llms-txt.js
+head -n 20 static/llms.txt
 ```

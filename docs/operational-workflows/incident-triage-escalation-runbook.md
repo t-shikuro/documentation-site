@@ -1,7 +1,7 @@
 ---
 id: incident-triage-escalation-runbook
-title: Security Incident Triage & Escalation playbook
-sidebar_label: Incident Triage playbook
+title: Security Incident Triage & Escalation Runbook
+sidebar_label: Incident Triage Runbook
 sidebar_position: 1
 description: Standard operating procedure for initial alert validation, severity classification, containment, and escalation within ShinCore Technologies.
 slug: /operational-workflows/incident-triage-escalation-runbook
@@ -10,7 +10,7 @@ system_scope: security-operations
 status: approved
 last_reviewed: 2026-12-11
 ---
-# Security Incident Triage & Escalation playbook
+# Security Incident Triage & Escalation Runbook
 
 | Document Control | Details |
 | :--- | :--- |
@@ -56,16 +56,16 @@ Assign a severity level (`SEV-1` through `SEV-4`) based on business impact, data
 
 ```mermaid
 flowchart TD
-    A[SIEM Alert Triggered] --> B{Validate Alert<br/>True Positive?}
-    B -- No --> C[Document & Close as Benign Positive]
-    B -- Yes --> D{Assess Blast Radius &<br/>Data Exposure}
-    D -- Active Breach / Domain Compromise --> E[SEV-1: Critical<br/>Page Incident Commander + CISO within 15m]
-    D -- Production Malware / Privileged Creds --> F[SEV-2: High<br/>Escalate to Tier 2 Lead within 30m]
-    D -- Contained EDR / Policy Violation --> G[SEV-3: Medium<br/>Route to Tier 2 Queue within 2h]
-    D -- Unsuccessful Scan / Minor Drift --> H[SEV-4: Low<br/>Log to Backlog within 24h]
-    E --> I[Capture Volatile Forensics &<br/>Quarantine Host]
+    A["<b>SIEM Alert Triggered</b>"] --> B(["Validate Alert: True Positive?"])
+    B -- "No" --> C["Document & Close as Benign Positive"]
+    B -- "Yes" --> D(["Assess Blast Radius & Data Exposure"])
+    D -- "Active Breach / Domain Compromise" --> E["<b>SEV-1: Critical</b><br/>Page IC + CISO (15m)"]
+    D -- "Production Malware / Priv Creds" --> F["<b>SEV-2: High</b><br/>Escalate to Tier 2 Lead (30m)"]
+    D -- "Contained EDR / Policy Violation" --> G["<b>SEV-3: Medium</b><br/>Route to Tier 2 Queue (2h)"]
+    D -- "Unsuccessful Scan / Minor Drift" --> H["<b>SEV-4: Low</b><br/>Log to Backlog (24h)"]
+    E --> I["Capture Volatile Forensics & Quarantine Host"]
     F --> I
-    I --> J[Execute SITREP Handoff &<br/>Schedule 72h RCA]
+    I --> J["Execute SITREP Handoff & Schedule 72h RCA"]
 ```
 
 ---
@@ -96,13 +96,13 @@ Before isolating an affected Linux endpoint, gather baseline triage artifacts so
 
 If the incident is classified as **SEV-1** or **SEV-2**, isolate the affected asset from lateral network paths while preserving administrative access for forensics.
 
-1. **Network Quarantine:** Apply the `quarantine-strict` security group via the ShinCore CLI to block outbound internet and east-west internal traffic:
+1. **Network Quarantine:** Apply the `quarantine-strict` security group via the ShinCore CLI (or the [ShinCore REST API Reference](/docs/reference/shincore-rest-api-reference#4-quarantine-a-compromised-host)) to block outbound internet and east-west internal traffic:
 
    ```bash
    shincore-sec isolate --host <hostname> --policy quarantine-strict --ticket <INC-ID>
    ```
 
-2. **Identity Containment:** If a user or service account is implicated, revoke active session tokens and force a credential reset:
+2. **Identity Containment:** If a user or service account is implicated, revoke active session tokens and force a credential reset in accordance with the [Enterprise Access Control Policy](/docs/security-governance/access-control-policy#31-account-management-ac-2):
 
    ```bash
    shincore-iam revoke-sessions --user <username> --reason "<INC-ID> containment"

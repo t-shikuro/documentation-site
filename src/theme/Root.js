@@ -105,5 +105,45 @@ export default function Root({ children }) {
     return () => document.removeEventListener('click', handleDocumentClick);
   }, []);
 
+  // Track debounced search bar queries (ignores short/partial keystrokes)
+  useEffect(() => {
+    if (isTrackingBlocked()) return;
+
+    let debounceTimer;
+    let lastLoggedQuery = '';
+
+    const handleSearchInput = (e) => {
+      const input = e.target;
+      if (
+        !(input instanceof HTMLInputElement) ||
+        (!input.classList.contains('navbar__search-input') &&
+          input.getAttribute('type') !== 'search')
+      ) {
+        return;
+      }
+
+      clearTimeout(debounceTimer);
+      const query = input.value.trim().toLowerCase();
+      if (query.length < 3 || query === lastLoggedQuery) return;
+
+      debounceTimer = setTimeout(() => {
+        if (window.goatcounter?.count) {
+          lastLoggedQuery = query;
+          window.goatcounter.count({
+            path: `events/search/${encodeURIComponent(query)}`,
+            title: `Search: ${query}`,
+            event: true,
+          });
+        }
+      }, 1000);
+    };
+
+    document.addEventListener('input', handleSearchInput, true);
+    return () => {
+      clearTimeout(debounceTimer);
+      document.removeEventListener('input', handleSearchInput, true);
+    };
+  }, []);
+
   return <>{children}</>;
 }

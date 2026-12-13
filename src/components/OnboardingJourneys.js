@@ -47,7 +47,11 @@ export default function OnboardingJourneys() {
             <span className={styles.timePill}>{current.estimatedTime}</span>
           </div>
 
-          <div className={styles.stepsGrid}>
+          <div
+            className={`${styles.stepsGrid} ${
+              current.steps.length === 4 ? styles.stepsGridFour : ''
+            }`}
+          >
             {current.steps.map((item) => (
               <Link
                 key={item.step}

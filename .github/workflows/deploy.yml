@@ -37,7 +37,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Validate documentation structure & links
-        run: python3 scripts/validate_docs.py --docs-dir docs
+        run: python3 scripts/validate_docs.py --docs-dir docs --require-keys title description doc_type system_scope status last_reviewed
 
       - name: Install Chromium libraries for PDF resume generation
         run: |
