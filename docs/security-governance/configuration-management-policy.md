@@ -65,7 +65,7 @@ This policy applies to:
 
 1. **Continuous Asset Discovery:** Information Security and IT Operations must maintain an automated, centralized Configuration Management Database (CMDB) tracking all hardware, virtual machines, containers, cloud resources, and installed software.
 2. **Required Inventory Attributes:** Each inventory record must capture unique asset ID, hostname/IP, owner, environment tier (Production, Staging, Development), operating system and software version, and data classification level.
-3. **Unauthorized Asset Quarantine:** Automated network access controls isolate unrecognized devices or unmanaged cloud instances into a restricted quarantine VLAN within **15 minutes** of detection.
+3. **Unauthorized Asset Quarantine:** Automated network access controls isolate unrecognized devices or unmanaged cloud instances into a restricted quarantine VLAN within **15 minutes** of detection, following the containment workflow in the [Security Incident Triage & Escalation Runbook](/docs/operational-workflows/incident-triage-escalation-runbook#step-4-execute-initial-containment-sev-1--sev-2) and the [ShinCore REST API Reference](/docs/reference/shincore-rest-api-reference#4-quarantine-a-compromised-host).
 
 ### 3.5 Software Usage & User-Installed Software (`CM-10`, `CM-11`)
 
@@ -95,10 +95,11 @@ This policy applies to:
 
 ## 6. Related Standards & Procedures
 
+* `POL-SEC-AC-001`: [Enterprise Access Control Policy](/docs/security-governance/access-control-policy)
+* `POL-SEC-IR-002`: [Enterprise Incident Response Policy](/docs/security-governance/incident-response-policy)
 * `STD-SEC-CM-001`: *Enterprise Hardening Standards (Linux, Windows, and Cloud)*
 * `SOP-SEC-CM-002`: *Production Change Control & Rollback Procedure*
 * `SOP-SEC-VM-001`: *Critical Vulnerability & Emergency Patching Procedure*
-
 
 ---
 

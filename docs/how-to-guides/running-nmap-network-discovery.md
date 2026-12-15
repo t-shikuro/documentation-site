@@ -13,7 +13,7 @@ last_reviewed: 2026-12-11
 
 Security engineers and network administrators use **Nmap** (Network Mapper) to inventory active hosts, verify open ports, and detect unauthorized services across internal subnets. Running consistent, well-scoped scans ensures accurate asset visibility without disrupting production traffic or triggering false-positive intrusion alerts.
 
-This guide walks you through running three standard discovery scans within the **ShinCore Technologies** environment and exporting structured reports for governance review.
+This guide walks you through running three standard discovery scans within the **ShinCore Technologies** environment and exporting structured reports for governance review. For full flag, timing-template, and NSE script tables, see the [Nmap Command & Flag Quick Reference](/docs/reference/nmap-cli-reference).
 
 :::warning Authorization Required
 Only execute Nmap scans against subnets listed in your approved change ticket and logged in `#sec-maintenance-log`. Unannounced scanning across production segments will trigger `SEV-3` or `SEV-2` SIEM alerts and automated host quarantine.

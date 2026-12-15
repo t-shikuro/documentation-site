@@ -1190,3 +1190,73 @@ html[data-theme='dark'] span[class*='stepNumber'] {
   background: rgba(245, 158, 11, 0.12) !important;
   border: 1px solid rgba(245, 158, 11, 0.28);
 }
+
+/* Lead subtitle styling right under H1 */
+article .markdown > header + p,
+article .markdown > h1 + p {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  margin-bottom: 1.5rem;
+}
+
+/* Subtle, modern dark-mode admonitions */
+[data-theme='dark'] .alert--info {
+  --ifm-alert-background-color: rgba(56, 189, 248, 0.07);
+  --ifm-alert-border-color: rgba(56, 189, 248, 0.28);
+  border-left-width: 3px;
+}
+
+[data-theme='dark'] .alert--warning {
+  --ifm-alert-background-color: rgba(245, 158, 11, 0.07);
+  --ifm-alert-border-color: rgba(245, 158, 11, 0.32);
+  border-left-width: 3px;
+}
+
+/* Clean right-side TOC active indicator */
+.table-of-contents {
+  border-left: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.table-of-contents__link--active {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+/* High-specificity Docusaurus v3 admonition overrides */
+html[data-theme='dark'] .theme-admonition-warning {
+  background-color: rgba(245, 158, 11, 0.09) !important;
+  border: 1px solid rgba(245, 158, 11, 0.35) !important;
+  border-left: 4px solid #f59e0b !important;
+}
+
+html[data-theme='dark'] .theme-admonition-warning [class*='admonitionHeading'] {
+  color: #fbbf24 !important;
+}
+
+html[data-theme='dark'] .theme-admonition-info {
+  background-color: rgba(56, 189, 248, 0.08) !important;
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+  border-left: 4px solid #38bdf8 !important;
+}
+
+/* Consistent radius & crisp inline code inside Danger & Tip admonitions */
+html[data-theme='dark'] .theme-admonition-danger {
+  background-color: rgba(239, 68, 68, 0.09) !important;
+  border: 1px solid rgba(239, 68, 68, 0.35) !important;
+  border-left: 4px solid #ef4444 !important;
+  border-radius: 8px;
+}
+
+html[data-theme='dark'] .theme-admonition-tip {
+  background-color: rgba(45, 212, 191, 0.08) !important;
+  border: 1px solid rgba(45, 212, 191, 0.32) !important;
+  border-left: 4px solid #2dd4bf !important;
+  border-radius: 8px;
+}
+
+html[data-theme='dark'] [class*='theme-admonition'] code {
+  background-color: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+}

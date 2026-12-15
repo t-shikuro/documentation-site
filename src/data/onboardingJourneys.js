@@ -67,13 +67,13 @@ export const JOURNEYS = {
       },
     ],
   },
-    aiDataScience: {
+      aiDataScience: {
     tabLabel: 'AI & Data Science',
     badge: 'AI & DATA INFRASTRUCTURE TRACK',
     title: 'AI & Data Science Workspace Journey',
     subtitle:
-      'Launch GPU-backed JupyterLab workspaces, configure Helm spawner quotas, troubleshoot kernel errors, and structure enterprise corpora for RAG retrieval.',
-    estimatedTime: '~35 min total path',
+      'Launch GPU-backed JupyterLab workspaces, query partitioned Parquet datasets in Python, build FAISS vector pipelines, and structure RAG corpora.',
+    estimatedTime: '~45 min total path',
     steps: [
       {
         step: '01',
@@ -85,19 +85,19 @@ export const JOURNEYS = {
       },
       {
         step: '02',
-        label: 'Admin Quotas & Spawner',
-        title: 'Admin Provisioning Runbook',
-        desc: 'Configure Helm GPU profile limits, enforce namespace PVC quotas, and validate multi-tenant spawner rollouts.',
-        to: '/docs/operational-workflows/jupyterhub/ai-workspace-runbook',
-        cta: 'Open Admin Runbook →',
+        label: 'Parquet & DuckDB Analytics',
+        title: 'Python Parquet Analytics',
+        desc: 'Query multi-gigabyte simulation Parquet partitions out-of-core with DuckDB and PyArrow without exceeding memory limits.',
+        to: '/docs/operational-workflows/jupyterhub/python-parquet-analytics-guide',
+        cta: 'Analyze Parquet →',
       },
       {
         step: '03',
-        label: 'Diagnostics & Recovery',
-        title: 'Troubleshooting Workspaces',
-        desc: 'Diagnose Pending GPU pod scheduling timeouts, OOMKilled kernel crashes, and Multi-Attach volume errors.',
-        to: '/docs/operational-workflows/jupyterhub/troubleshooting-workspaces',
-        cta: 'Troubleshoot Errors →',
+        label: 'GPU Vector Search',
+        title: 'RAG Embedding Pipeline',
+        desc: 'Parse semantic chunks from llms-full.txt, generate normalized GPU embeddings, and benchmark cosine retrieval in FAISS.',
+        to: '/docs/operational-workflows/jupyterhub/rag-embedding-pipeline-tutorial',
+        cta: 'Build Pipeline →',
       },
       {
         step: '04',

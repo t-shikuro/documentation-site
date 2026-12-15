@@ -92,7 +92,7 @@ Before isolating an affected Linux endpoint, gather baseline triage artifacts so
 
 ---
 
-## Step 4: Execute Initial Containment (`SEV-1` & `SEV-2`)
+## Step 4: Execute Initial Containment (SEV-1 & SEV-2)
 
 If the incident is classified as **SEV-1** or **SEV-2**, isolate the affected asset from lateral network paths while preserving administrative access for forensics.
 

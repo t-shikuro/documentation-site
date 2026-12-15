@@ -1,0 +1,84 @@
+---
+id: index
+title: JupyterHub AI Workspaces
+sidebar_label: Overview
+description: End-to-end user quickstarts, Python Parquet analytics, GPU RAG vector embedding pipelines, admin provisioning runbooks, and workspace troubleshooting guides for ShinCore JupyterHub.
+doc_type: overview
+system_scope: ai-infrastructure
+status: approved
+last_reviewed: 2026-12-13
+---
+
+import DocCards from '@site/src/components/DocCards';
+
+# JupyterHub AI Workspaces
+
+On-demand, containerized **JupyterLab** workspaces backed by Kubernetes CPU and NVIDIA GPU compute pools, persistent storage volumes, and shared simulation datasets.
+
+## For Data Scientists & ML Engineers
+
+<DocCards
+  items={[
+    {
+      title: 'User Quickstart & FAQ',
+      to: '/docs/operational-workflows/jupyterhub/user-quickstart-faq',
+      icon: 'guide',
+      tag: 'Step 1 · Quickstart',
+      meta: '5 min read',
+      description:
+        'Launch CPU or NVIDIA GPU JupyterLab workspaces, persist custom Conda environments, and run parameterized notebooks.',
+    },
+    {
+      title: 'Python Parquet Analytics',
+      to: '/docs/operational-workflows/jupyterhub/python-parquet-analytics-guide',
+      icon: 'terminal',
+      tag: 'Step 2 · Analytics',
+      meta: '15 min read',
+      description:
+        'Query partitioned simulation Parquet datasets out-of-core with DuckDB and PyArrow and export confidence-interval plots.',
+    },
+    {
+      title: 'RAG Embedding Pipeline',
+      to: '/docs/operational-workflows/jupyterhub/rag-embedding-pipeline-tutorial',
+      icon: 'terminal',
+      tag: 'Step 3 · Vector Search',
+      meta: '20 min read',
+      description:
+        'Chunk llms-full.txt semantically, generate GPU vector embeddings, and benchmark top-k cosine retrieval with FAISS.',
+    },
+    {
+      title: 'Troubleshooting Workspaces',
+      to: '/docs/operational-workflows/jupyterhub/troubleshooting-workspaces',
+      icon: 'security',
+      tag: 'Diagnostics · Recovery',
+      meta: 'Self-Service',
+      description:
+        'Diagnose Pending GPU pod scheduling timeouts, OOMKilled kernel crashes, full PVCs, and Safe Mode recovery.',
+    },
+  ]}
+/>
+
+## For Platform Administrators
+
+<DocCards
+  items={[
+    {
+      title: 'Admin Provisioning Runbook',
+      to: '/docs/operational-workflows/jupyterhub/ai-workspace-runbook',
+      icon: 'workflow',
+      tag: 'Cluster Ops · Helm',
+      meta: '20 min read',
+      description:
+        'Configure Helm GPU resource profiles, enforce namespace PVC quotas, and validate multi-tenant spawner rollouts.',
+    },
+    {
+      title: 'Cloud-Native M&S Workloads',
+      to: '/docs/operational-workflows/cloud-native-simulation-workloads',
+      icon: 'workflow',
+      tag: 'Compute & Storage · S3',
+      meta: '20 min read',
+      description:
+        'Scale distributed Kubernetes simulation batches and stream partitioned Parquet datasets into shared JupyterHub storage.',
+    },
+  ]}
+/>

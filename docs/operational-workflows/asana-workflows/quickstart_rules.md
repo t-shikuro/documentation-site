@@ -9,7 +9,6 @@ status: approved
 last_reviewed: 2026-12-11
 ---
 import asana_rules from '../../../static/img/asana_rules.gif';
-import DocCardList from '@theme/DocCardList';
 
 # Quick Start Guide: Creating Rules in Asana
 
@@ -38,13 +37,13 @@ Rules can evaluate and modify standard task attributes—including **Sections**,
   <figcaption><strong>Figure 1.</strong> Navigating to the Customize panel and configuring a custom rule in Asana.</figcaption>
 </figure>
 
-1. Open your target project in Asana and click **Customize** in the top-right toolbar.
-2. Scroll to the **Rules** section and click **+ Add rule**.
+1. Open your target project in Asana and select **Customize** in the top-right toolbar.
+2. Scroll to the **Rules** section and select **+ Add rule**.
 3. Select **Create custom rule** to open the rule builder.
-4. Click **+ Add trigger** and select the event that starts your automation (for example, *Custom field `Status` changed*).
-5. *(Optional)* Click **+ Add condition** to restrict the rule to specific criteria (for example, *`Status` is set to `Review`*).
-6. Click **+ Add action** and choose the automated outcome (for example, *Move task to the `Review` section* and *Assign to Creative Lead*).
-7. Enter a clear, descriptive rule name in the top-left field (for example, `Route Ready Drafts to Review`), then click **Publish rule** (or **Save**).
+4. Select **+ Add trigger** and choose the event that starts your automation (for example, *Custom field `Status` changed*).
+5. *(Optional)* Select **+ Add condition** to restrict the rule to specific criteria (for example, *`Status` is set to `Review`*).
+6. Select **+ Add action** and choose the automated outcome (for example, *Move task to the `Review` section* and *Assign to Creative Lead*).
+7. Enter a clear, descriptive rule name in the top-left field (for example, `Route Ready Drafts to Review`), then select **Publish rule** (or **Save**).
 
 ---
 
@@ -62,4 +61,6 @@ Name rules using a consistent **`[Stage] → [Outcome]`** pattern (for example, 
 
 ---
 
-<DocCardList />
+## Next Steps
+
+* **See It in Action:** Continue to [A Simple Example of a Workflow](./example_wfl.md) to walk through a complete end-to-end automated content production pipeline.

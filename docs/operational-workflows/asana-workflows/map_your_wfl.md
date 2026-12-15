@@ -11,7 +11,6 @@ last_reviewed: 2026-12-11
 import addsection from '../../../static/img/addsection.png';
 import addfield from '../../../static/img/addfield.png';
 import overview from '../../../static/img/overview.png';
-import DocCardList from '@theme/DocCardList';
 
 # Map Out a Workflow in 5 Simple Steps
 
@@ -23,18 +22,18 @@ This guide assumes basic familiarity with navigating Asana projects, creating ta
 
 ## Step 1: Create a Project
 
-1. Click **+ Create** in the top-left navigation bar and select **Project** from the drop-down menu.
+1. Select **+ Create** in the top-left navigation bar and choose **Project** from the drop-down menu.
 2. Choose one of the three project setup options:
    * **Blank project** (recommended when building a custom workflow from scratch)
    * **Use a template**
    * **Import spreadsheet**
-3. Enter your project name, select your preferred default view, and click **Create project**.
+3. Enter your project name, choose your preferred default view, and select **Create project**.
 
 ---
 
 ## Step 2: List and Sequence Your Tasks
 
-1. Click **+ Add new** (or press `Tab + Q`) to create your initial project tasks.
+1. Select **+ Add new** (or press `Tab+Q`) to create your initial project tasks.
 2. Arrange tasks in the chronological order your team executes them.
 3. Break complex deliverables into smaller subtasks so each handoff point is clearly visible.
 
@@ -42,7 +41,7 @@ This guide assumes basic familiarity with navigating Asana projects, creating ta
 
 ## Step 3: Define Workflow Sections
 
-1. Open the **Workflow** tab at the top of your project view and click **+ Add section**.
+1. Open the **Workflow** tab at the top of your project view and select **+ Add section**.
 2. Identify the decision gates or review stages that transition tasks from intake to completion.
 3. Replace the default `Untitled section` label with a clear stage name (such as `Initiation`, `Production`, `Review`, or `Done`) as shown in **Figure 1**.
 4. Repeat this process until every major stage of your workflow has a dedicated section.
@@ -59,7 +58,7 @@ This guide assumes basic familiarity with navigating Asana projects, creating ta
 Custom fields act as structured triggers for Asana automation rules.
 
 1. Switch to the **List** tab to view all sections created in **Step 3**.
-2. Click **Add field** at the right edge of the task table to create a custom field column (for example, `Status`, `Priority`, or `Team`) as shown in **Figure 2**.
+2. Select **Add field** at the right edge of the task table to create a custom field column (for example, `Status`, `Priority`, or `Team`) as shown in **Figure 2**.
 
 <figure>
   <img src={addfield} alt="Asana List view showing the Add field button to create a custom Status column" />
@@ -70,7 +69,7 @@ Custom fields act as structured triggers for Asana automation rules.
 
 ## Step 5: Document Stage Rules in the Project Overview (Optional)
 
-1. Open the **Overview** tab and click inside the **Project description** box.
+1. Open the **Overview** tab and select the **Project description** box.
 2. Document the exact triggers, owners, and actions that move tasks from one section to the next (**Figure 3**).
 3. Use this written outline as your team's Standard Operating Procedure (SOP) before configuring automated rules.
 
@@ -81,4 +80,6 @@ Custom fields act as structured triggers for Asana automation rules.
 
 ---
 
-<DocCardList />
+## Next Steps
+
+* **Automate Stage Handoffs:** Continue to [Quick Start Guide: Creating Rules in Asana](./quickstart_rules.md) to turn your documented handoff rules into automated `Trigger → Action` workflows.

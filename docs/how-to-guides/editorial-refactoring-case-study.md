@@ -95,4 +95,4 @@ Here is the refactored procedure published to the **ShinCore Operational Workflo
 
 * **Faster Execution Under Pressure:** Separating prerequisites, numbered steps, and verification checks eliminates back-and-forth reading during live maintenance windows.
 * **Reduced Operational Risk:** Moving the `systemctl reload` requirement into a top-level `:::warning` banner prevents accidental service restarts.
-* **Automated Style Compliance:** Enforcing ShinCore's controlled vocabulary (*allowlist*, *MFA*, *TLS 1.3*, *select*) ensures the procedure passes CI/CD **Vale** linting checks and stays searchable across the portal.
+* **Automated Style Compliance:** Enforcing [ShinCore's controlled vocabulary](/docs/reference/style-guide#4-controlled-vocabulary-preferred-vs-avoided-terms) (*allowlist*, *MFA*, *TLS 1.3*, *select*) ensures the procedure passes CI/CD **Vale** linting checks and stays searchable across the portal.

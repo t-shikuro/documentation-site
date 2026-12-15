@@ -94,7 +94,7 @@ Here is the refactored procedure published to the **ShinCore Operational Workflo
 
 * **Faster Execution Under Pressure:** Separating prerequisites, numbered steps, and verification checks eliminates back-and-forth reading during live maintenance windows.
 * **Reduced Operational Risk:** Moving the `systemctl reload` requirement into a top-level `:::warning` banner prevents accidental service restarts.
-* **Automated Style Compliance:** Enforcing ShinCore's controlled vocabulary (*allowlist*, *MFA*, *TLS 1.3*, *select*) ensures the procedure passes CI/CD **Vale** linting checks and stays searchable across the portal.
+* **Automated Style Compliance:** Enforcing [ShinCore's controlled vocabulary](/docs/reference/style-guide#4-controlled-vocabulary-preferred-vs-avoided-terms) (*allowlist*, *MFA*, *TLS 1.3*, *select*) ensures the procedure passes CI/CD **Vale** linting checks and stays searchable across the portal.
 
 ---
 
@@ -956,7 +956,7 @@ Metadata: doc_type: how-to-guide | system_scope: network-operations | status: ap
 
 Security engineers and network administrators use **Nmap** (Network Mapper) to inventory active hosts, verify open ports, and detect unauthorized services across internal subnets. Running consistent, well-scoped scans ensures accurate asset visibility without disrupting production traffic or triggering false-positive intrusion alerts.
 
-This guide walks you through running three standard discovery scans within the **ShinCore Technologies** environment and exporting structured reports for governance review.
+This guide walks you through running three standard discovery scans within the **ShinCore Technologies** environment and exporting structured reports for governance review. For full flag, timing-template, and NSE script tables, see the [Nmap Command & Flag Quick Reference](/docs/reference/nmap-cli-reference).
 
 :::warning Authorization Required
 Only execute Nmap scans against subnets listed in your approved change ticket and logged in `#sec-maintenance-log`. Unannounced scanning across production segments will trigger `SEV-3` or `SEV-2` SIEM alerts and automated host quarantine.
@@ -1273,7 +1273,7 @@ All documentation on this site is built using a **Docs-as-Code** workflow to sho
 
 ---
 
-# Workflow Basics
+# Understanding Workflow Basics
 
 Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/asana-workflows/basics
 
@@ -1332,6 +1332,10 @@ Fixed-deadline projects follow a linear schedule tied to a non-negotiable launch
 
 ---
 
+## Next Steps
+
+* **Design Your First Process:** Continue to [Map Out a Workflow in 5 Simple Steps](./map_your_wfl.md) to translate a team handoff into an Asana project board.
+
 ---
 
 # A Simple Example of a Workflow
@@ -1364,7 +1368,10 @@ This walkthrough demonstrates how a **Project Manager (PM)** and **Content / Cre
 In this workflow, Asana moves tasks between sections and assigns reviewers automatically whenever the **Status** custom field changes.
 :::
 
-<img src={corepro} alt="Asana workflow diagram showing automated task transitions across Initiation, Production, Review, Approval, Evaluation, and Revisions stages" />
+<figure>
+  <img src={corepro} alt="Asana workflow diagram showing automated task transitions across Initiation, Production, Review, Approval, Evaluation, and Revisions stages" />
+    <figcaption><strong>Figure 1.</strong> Automated task transitions across Initiation, Production, Review, Approval, Evaluation, and Revisions stages.</figcaption>
+</figure>
 
 ---
 
@@ -1461,6 +1468,15 @@ The workflow begins when a PM scopes a new deliverable.
   2. **Automation:** Asana moves the task into the **Revisions** section, generates a revision subtask assigned to the specialist, and notifies the **CL**.
   3. Once revisions finish, the task re-enters **Stage 3: Review**.
 
+  
+
+---
+
+## Next Steps
+
+* **Review Automation Rules:** Revisit [Quick Start Guide: Creating Rules in Asana](./quickstart_rules.md) to configure the exact `Status` field triggers used in Stages 1–5.
+* **Return to Overview:** Browse all guides in [Asana Workflows](./index.mdx).
+
 ---
 
 # Asana Workflows
@@ -1495,18 +1511,18 @@ This guide assumes basic familiarity with navigating Asana projects, creating ta
 
 ## Step 1: Create a Project
 
-1. Click **+ Create** in the top-left navigation bar and select **Project** from the drop-down menu.
+1. Select **+ Create** in the top-left navigation bar and choose **Project** from the drop-down menu.
 2. Choose one of the three project setup options:
    * **Blank project** (recommended when building a custom workflow from scratch)
    * **Use a template**
    * **Import spreadsheet**
-3. Enter your project name, select your preferred default view, and click **Create project**.
+3. Enter your project name, choose your preferred default view, and select **Create project**.
 
 ---
 
 ## Step 2: List and Sequence Your Tasks
 
-1. Click **+ Add new** (or press `Tab + Q`) to create your initial project tasks.
+1. Select **+ Add new** (or press `Tab+Q`) to create your initial project tasks.
 2. Arrange tasks in the chronological order your team executes them.
 3. Break complex deliverables into smaller subtasks so each handoff point is clearly visible.
 
@@ -1514,7 +1530,7 @@ This guide assumes basic familiarity with navigating Asana projects, creating ta
 
 ## Step 3: Define Workflow Sections
 
-1. Open the **Workflow** tab at the top of your project view and click **+ Add section**.
+1. Open the **Workflow** tab at the top of your project view and select **+ Add section**.
 2. Identify the decision gates or review stages that transition tasks from intake to completion.
 3. Replace the default `Untitled section` label with a clear stage name (such as `Initiation`, `Production`, `Review`, or `Done`) as shown in **Figure 1**.
 4. Repeat this process until every major stage of your workflow has a dedicated section.
@@ -1531,7 +1547,7 @@ This guide assumes basic familiarity with navigating Asana projects, creating ta
 Custom fields act as structured triggers for Asana automation rules.
 
 1. Switch to the **List** tab to view all sections created in **Step 3**.
-2. Click **Add field** at the right edge of the task table to create a custom field column (for example, `Status`, `Priority`, or `Team`) as shown in **Figure 2**.
+2. Select **Add field** at the right edge of the task table to create a custom field column (for example, `Status`, `Priority`, or `Team`) as shown in **Figure 2**.
 
 <figure>
   <img src={addfield} alt="Asana List view showing the Add field button to create a custom Status column" />
@@ -1542,7 +1558,7 @@ Custom fields act as structured triggers for Asana automation rules.
 
 ## Step 5: Document Stage Rules in the Project Overview (Optional)
 
-1. Open the **Overview** tab and click inside the **Project description** box.
+1. Open the **Overview** tab and select the **Project description** box.
 2. Document the exact triggers, owners, and actions that move tasks from one section to the next (**Figure 3**).
 3. Use this written outline as your team's Standard Operating Procedure (SOP) before configuring automated rules.
 
@@ -1552,6 +1568,10 @@ Custom fields act as structured triggers for Asana automation rules.
 </figure>
 
 ---
+
+## Next Steps
+
+* **Automate Stage Handoffs:** Continue to [Quick Start Guide: Creating Rules in Asana](./quickstart_rules.md) to turn your documented handoff rules into automated `Trigger → Action` workflows.
 
 ---
 
@@ -1590,13 +1610,13 @@ Rules can evaluate and modify standard task attributes—including **Sections**,
   <figcaption><strong>Figure 1.</strong> Navigating to the Customize panel and configuring a custom rule in Asana.</figcaption>
 </figure>
 
-1. Open your target project in Asana and click **Customize** in the top-right toolbar.
-2. Scroll to the **Rules** section and click **+ Add rule**.
+1. Open your target project in Asana and select **Customize** in the top-right toolbar.
+2. Scroll to the **Rules** section and select **+ Add rule**.
 3. Select **Create custom rule** to open the rule builder.
-4. Click **+ Add trigger** and select the event that starts your automation (for example, *Custom field `Status` changed*).
-5. *(Optional)* Click **+ Add condition** to restrict the rule to specific criteria (for example, *`Status` is set to `Review`*).
-6. Click **+ Add action** and choose the automated outcome (for example, *Move task to the `Review` section* and *Assign to Creative Lead*).
-7. Enter a clear, descriptive rule name in the top-left field (for example, `Route Ready Drafts to Review`), then click **Publish rule** (or **Save**).
+4. Select **+ Add trigger** and choose the event that starts your automation (for example, *Custom field `Status` changed*).
+5. *(Optional)* Select **+ Add condition** to restrict the rule to specific criteria (for example, *`Status` is set to `Review`*).
+6. Select **+ Add action** and choose the automated outcome (for example, *Move task to the `Review` section* and *Assign to Creative Lead*).
+7. Enter a clear, descriptive rule name in the top-left field (for example, `Route Ready Drafts to Review`), then select **Publish rule** (or **Save**).
 
 ---
 
@@ -1613,6 +1633,10 @@ Name rules using a consistent **`[Stage] → [Outcome]`** pattern (for example, 
 :::
 
 ---
+
+## Next Steps
+
+* **See It in Action:** Continue to [A Simple Example of a Workflow](./example_wfl.md) to walk through a complete end-to-end automated content production pipeline.
 
 ---
 
@@ -1663,7 +1687,7 @@ Confirm all hardware, security credentials, and diagnostic tools are ready befor
 
 ### Security & Network Access
 *   Your operator workstation SSH key is registered on the field bastion **allowlist**.
-*   You have authenticated to the bastion host using phishing-resistant **MFA**.
+*   You have authenticated to the bastion host using phishing-resistant **MFA** (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
 *   You hold a site-specific provisioning token stored in **ShinCore Vault** (`secret/edge/provisioning`).
 
 ---
@@ -1742,8 +1766,8 @@ Confirm the node transmits encrypted detections to the central **ShinCore Threat
 1. Query the telemetry endpoint for the node's initial heartbeat alert (see the [ShinCore REST API Reference](/docs/reference/shincore-rest-api-reference)):
 
    ```bash
-   curl -sS -X GET "https://sensors.shincore.internal/v1/nodes/edge-node-01" \
-     -H "Authorization: Bearer \${SHINCORE_API_TOKEN}" \
+   curl -sS -X GET "https://sensors.shincore.internal/v1/nodes/EDGE-PERIM-07" \
+     -H "Authorization: Bearer ${SHINCORE_API_TOKEN}" \
      -H "Accept: application/json"
    ```
 
@@ -2017,7 +2041,7 @@ Before isolating an affected Linux endpoint, gather baseline triage artifacts so
 
 ---
 
-## Step 4: Execute Initial Containment (`SEV-1` & `SEV-2`)
+## Step 4: Execute Initial Containment (SEV-1 & SEV-2)
 
 If the incident is classified as **SEV-1** or **SEV-2**, isolate the affected asset from lateral network paths while preserving administrative access for forensics.
 
@@ -2079,6 +2103,24 @@ Metadata: doc_type: overview | system_scope: operational-workflows | status: app
 # Operational Workflows
 
 Standard operating procedures (SOPs), incident runbooks, and repeatable handoff checklists designed for operational consistency across ShinCore Technologies.
+
+---
+
+# JupyterHub AI Workspaces
+
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub
+
+Metadata: doc_type: overview | system_scope: ai-infrastructure | status: approved | last_reviewed: 2026-12-13
+
+> End-to-end user quickstarts, Python Parquet analytics, GPU RAG vector embedding pipelines, admin provisioning runbooks, and workspace troubleshooting guides for ShinCore JupyterHub.
+
+# JupyterHub AI Workspaces
+
+On-demand, containerized **JupyterLab** workspaces backed by Kubernetes CPU and NVIDIA GPU compute pools, persistent storage volumes, and shared simulation datasets.
+
+## For Data Scientists & ML Engineers
+
+## For Platform Administrators
 
 ---
 
@@ -2246,6 +2288,247 @@ When a user forces a server restart while a previous pod is still terminating, K
    ```
 
 3. Instruct the user to select **Start My Server** in JupyterHub; the new pod attaches the volume cleanly within **15 seconds**.
+
+---
+
+# Analyzing Simulation & Telemetry Parquet Datasets in Python
+
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/python-parquet-analytics-guide
+
+Metadata: doc_type: how-to-guide | system_scope: ai-infrastructure | status: approved | last_reviewed: 2026-12-13
+
+> Practical Python data science guide for querying partitioned Parquet datasets, preventing out-of-memory errors, and visualizing simulation metrics in ShinCore JupyterHub.
+
+# Analyzing Simulation & Telemetry Parquet Datasets in Python
+
+| Guide Metadata | Details |
+| :--- | :--- |
+| **Document ID** | `GUIDE-DS-PY-002` |
+| **Target Environment** | ShinCore JupyterHub (`Python 3.11`, `pandas`, `pyarrow`, `duckdb`) |
+| **Audience** | Data Scientists, Simulation Analysts, ML Engineers |
+| **Estimated Time** | 15 minutes |
+| **Last Reviewed** | December 13, 2026 |
+
+Distributed **ShinCore Simulation** batches and telemetry collectors write partitioned **Apache Parquet** datasets to `/home/jovyan/shared-data/`. This guide shows you how to query multi-gigabyte Parquet partitions efficiently in Python, prevent kernel memory exhaustion (`OOMKilled`), and export summary statistics.
+
+---
+
+## 1. Prerequisites
+
+Before running the examples below, confirm that:
+
+1. You have launched a **Standard Data Science (`16 GB RAM`)** or **AI & Embedding Compute (`32 GB RAM`)** workspace in [ShinCore JupyterHub](./user-quickstart-faq.md).
+2. Your Conda environment includes `pandas`, `pyarrow`, `duckdb`, and `matplotlib`:
+
+   ```bash
+   conda install -n nlp-project pandas pyarrow duckdb matplotlib -y
+   ```
+
+3. Your target simulation batch directory is mounted read-only at `/home/jovyan/shared-data/sim-artifacts/orbital-link-monte-carlo-v4/`.
+
+---
+
+## 2. Inspect Schema & Partition Metadata Without Loading Data
+
+Loading an entire multi-trial Parquet dataset into RAM at once can exceed container memory limits. Inspect column schemas and row counts from file metadata first using `pyarrow.parquet`.
+
+```python
+
+dataset_path = "/home/jovyan/shared-data/sim-artifacts/orbital-link-monte-carlo-v4/"
+dataset = pq.ParquetDataset(dataset_path)
+
+print("Schema:")
+print(dataset.schema)
+print(f"Total partition files: {len(dataset.fragments)}")
+```
+
+---
+
+## 3. Query Partitioned Datasets Out-of-Core with DuckDB
+
+Use **DuckDB** to push column projections and `WHERE` filters down to the Parquet reader—processing millions of rows in seconds while keeping memory usage under `500 MB`.
+
+```python
+
+query = """
+SELECT
+    trial_id,
+    COUNT(*) AS sample_count,
+    AVG(snr_db) AS mean_snr_db,
+    PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY latency_ms) AS p95_latency_ms
+FROM read_parquet('/home/jovyan/shared-data/sim-artifacts/orbital-link-monte-carlo-v4/*.parquet')
+WHERE link_state = 'ACTIVE'
+GROUP BY trial_id
+ORDER BY p95_latency_ms DESC
+LIMIT 20;
+"""
+
+summary_df = duckdb.sql(query).df()
+display(summary_df.head(10))
+```
+
+:::tip Avoid Full-Table `pd.read_parquet()` Calls on Large Batches
+Always pass explicit `columns=[...]` and `filters=[...]` arguments when using `pandas.read_parquet()`, or aggregate first in DuckDB before converting to a pandas DataFrame. For memory recovery steps, see [Troubleshooting JupyterHub Workspace & Kernel Errors](./troubleshooting-workspaces.md#2-kernel-died-unexpectedly-oomkilled).
+:::
+
+---
+
+## 4. Compute Confidence Intervals & Export Plots
+
+Once aggregated into `summary_df`, compute cross-trial confidence intervals and save high-resolution artifacts inside `/home/jovyan/work/` so they persist across server restarts.
+
+```python
+
+mean_val = summary_df["mean_snr_db"].mean()
+std_err = summary_df["mean_snr_db"].sem()
+ci_95 = 1.96 * std_err
+
+print(f"Ensemble Mean SNR: {mean_val:.2f} dB (±{ci_95:.2f} dB, 95% CI)")
+
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.hist(summary_df["p95_latency_ms"], bins=20, edgecolor="black")
+ax.set_title("Distribution of P95 Link Latency Across Monte Carlo Trials")
+ax.set_xlabel("P95 Latency (ms)")
+ax.set_ylabel("Trial Count")
+fig.tight_layout()
+fig.savefig("/home/jovyan/work/p95_latency_distribution.png", dpi=150)
+```
+
+---
+
+## 5. Next Steps
+
+* **Automate Reproducible Notebook Runs:** Parameterize and execute this analysis headlessly using `papermill` (see [User Quickstart & FAQ](./user-quickstart-faq.md#run-parameterized-notebooks-via-cli-papermill)).
+* **Build GPU Embedding Pipelines:** Continue to [Building a RAG Vector Embedding Pipeline in Python](./rag-embedding-pipeline-tutorial.md) to index ShinCore's `llms-full.txt` corpus.
+
+---
+
+# Building a RAG Vector Embedding Pipeline in Python
+
+Source: https://t-shikuro.github.io/documentation-site/docs/operational-workflows/jupyterhub/rag-embedding-pipeline-tutorial
+
+Metadata: doc_type: how-to-guide | system_scope: ai-infrastructure | status: approved | last_reviewed: 2026-12-13
+
+> Hands-on Python data science tutorial for chunking llms-full.txt, generating GPU-accelerated vector embeddings, and benchmarking semantic retrieval in JupyterHub.
+
+# Building a RAG Vector Embedding Pipeline in Python
+
+| Guide Metadata | Details |
+| :--- | :--- |
+| **Document ID** | `GUIDE-DS-AI-004` |
+| **Target Environment** | ShinCore JupyterHub (`AI & Embedding Compute` — `1x NVIDIA T4 GPU`) |
+| **Audience** | AI/ML Engineers, Data Scientists, Search Relevance Engineers |
+| **Estimated Time** | 20 minutes |
+| **Last Reviewed** | December 13, 2026 |
+
+ShinCore publishes a clean, Markdown-formatted corpus (`/llms-full.txt`) at build time so internal AI systems can ground answers in verified documentation. This tutorial walks you through parsing semantic chunks from `llms-full.txt`, generating dense vector embeddings on a JupyterHub GPU node, and running cosine-similarity retrieval queries in Python.
+
+---
+
+## 1. Prerequisites
+
+1. Launch an **AI & Embedding Compute (`8 vCPU, 32 GB RAM, 1x NVIDIA T4`)** workspace in [ShinCore JupyterHub](./user-quickstart-faq.md).
+2. Confirm CUDA GPU availability in your workspace terminal:
+
+   ```bash
+   nvidia-smi
+   ```
+
+3. Install the embedding and vector search dependencies in your persistent Conda environment:
+
+   ```bash
+   pip install sentence-transformers faiss-cpu numpy
+   ```
+
+---
+
+## 2. Parse Semantic Chunks from `llms-full.txt`
+
+Because ShinCore enforces structured `H2` section boundaries and YAML metadata headers (see [AI & RAG Content Architecture](/docs/security-governance/structuring-docs-for-rag-ai-retrieval)), you can split `llms-full.txt` along document delimiters without losing source provenance.
+
+```python
+
+from pathlib import Path
+
+corpus_text = Path("/home/jovyan/shared-data/corpora/llms-full.txt").read_text(encoding="utf-8")
+
+# Split corpus by top-level document banners
+raw_docs = [doc.strip() for doc in corpus_text.split("\n---\n# ") if doc.strip()]
+
+chunks = []
+for doc in raw_docs:
+    lines = doc.splitlines()
+    title = lines[0].lstrip("# ").strip()
+    source_line = next((l for l in lines if l.startswith("Source:")), "Source: unknown")
+    source_url = source_line.replace("Source:", "").strip()
+
+    # Split each document by H2 sections to preserve semantic context
+    sections = re.split(r"\n(?=## )", doc)
+    for sec in sections:
+        clean_sec = sec.strip()
+        if len(clean_sec) >= 120:
+            chunks.append({
+                "title": title,
+                "source_url": source_url,
+                "text": clean_sec[:2000],
+            })
+
+print(f"Extracted {len(chunks)} semantic chunks across {len(raw_docs)} documents.")
+```
+
+---
+
+## 3. Generate Normalized Vector Embeddings on GPU
+
+Encode each semantic chunk using `BAAI/bge-small-en-v1.5` with L2 normalization enabled so inner-product search equals cosine similarity.
+
+```python
+
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("BAAI/bge-small-en-v1.5", device="cuda")
+
+texts = [c["text"] for c in chunks]
+embeddings = model.encode(
+    texts,
+    batch_size=32,
+    normalize_embeddings=True,
+    show_progress_bar=True,
+)
+embeddings = np.asarray(embeddings, dtype="float32")
+print(f"Embedding matrix shape: {embeddings.shape}")
+```
+
+---
+
+## 4. Index with FAISS & Run Semantic Retrieval Queries
+
+Build an in-memory `IndexFlatIP` index and query top-`k` chunks with source attribution:
+
+```python
+
+dim = embeddings.shape[1]
+index = faiss.IndexFlatIP(dim)
+index.add(embeddings)
+
+def search_docs(query: str, top_k: int = 3):
+    q_vec = model.encode([query], normalize_embeddings=True).astype("float32")
+    scores, indices = index.search(q_vec, top_k)
+
+    for rank, (score, idx) in enumerate(zip(scores[0], indices[0]), start=1):
+        hit = chunks[idx]
+        print(f"[{rank}] Score: {score:.3f} | {hit['title']} ({hit['source_url']})")
+        print(f"    Preview: {hit['text'][:140].replace(chr(10), ' ')}...\n")
+
+search_docs("How do I quarantine a compromised host via REST API?")
+```
+
+---
+
+## 5. Next Steps
+
+* **Inspect Retrieval Architecture Standards:** Review [AI & RAG Content Architecture](/docs/security-governance/structuring-docs-for-rag-ai-retrieval) for metadata filtering and chunk-sizing benchmarks.
+* **Automate Evaluation Runs:** Parameterize `top_k` and embedding model benchmarks using `papermill` (see [User Quickstart & FAQ](./user-quickstart-faq.md#run-parameterized-notebooks-via-cli-papermill)).
 
 ---
 
@@ -3450,7 +3733,7 @@ This policy applies to:
 
 1. **Continuous Asset Discovery:** Information Security and IT Operations must maintain an automated, centralized Configuration Management Database (CMDB) tracking all hardware, virtual machines, containers, cloud resources, and installed software.
 2. **Required Inventory Attributes:** Each inventory record must capture unique asset ID, hostname/IP, owner, environment tier (Production, Staging, Development), operating system and software version, and data classification level.
-3. **Unauthorized Asset Quarantine:** Automated network access controls isolate unrecognized devices or unmanaged cloud instances into a restricted quarantine VLAN within **15 minutes** of detection.
+3. **Unauthorized Asset Quarantine:** Automated network access controls isolate unrecognized devices or unmanaged cloud instances into a restricted quarantine VLAN within **15 minutes** of detection, following the containment workflow in the [Security Incident Triage & Escalation Runbook](/docs/operational-workflows/incident-triage-escalation-runbook#step-4-execute-initial-containment-sev-1--sev-2) and the [ShinCore REST API Reference](/docs/reference/shincore-rest-api-reference#4-quarantine-a-compromised-host).
 
 ### 3.5 Software Usage & User-Installed Software (`CM-10`, `CM-11`)
 
@@ -3480,6 +3763,8 @@ This policy applies to:
 
 ## 6. Related Standards & Procedures
 
+* `POL-SEC-AC-001`: [Enterprise Access Control Policy](/docs/security-governance/access-control-policy)
+* `POL-SEC-IR-002`: [Enterprise Incident Response Policy](/docs/security-governance/incident-response-policy)
 * `STD-SEC-CM-001`: *Enterprise Hardening Standards (Linux, Windows, and Cloud)*
 * `SOP-SEC-CM-002`: *Production Change Control & Rollback Procedure*
 * `SOP-SEC-VM-001`: *Critical Vulnerability & Emergency Patching Procedure*
@@ -4083,9 +4368,9 @@ The assessment combined automated configuration auditing, authenticated vulnerab
 * **Observation:** Network cipher inspection confirmed that while TLS 1.2 and TLS 1.3 are preferred, the ingress load balancer still accepts handshake negotiation over deprecated **TLS 1.1**, exposing telemetry streams to known protocol downgrade weaknesses.
 * **Business Impact:** Potential interception or tampering of in-transit operational telemetry if a client is forced onto a legacy cipher suite.
 * **Recommended Remediation:**
-  1. Update the ingress TLS policy to enforce a minimum protocol version of **TLS 1.2** (with TLS 1.3 prioritized).
+  1. Update the ingress TLS policy to enforce a minimum protocol version of **TLS 1.2** (with TLS 1.3 prioritized) per the [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#4-cryptographic-key--tls-certificate-lifecycle).
   2. Audit downstream telemetry agents to confirm compatibility before enforcing the change in production.
-  3. Validate cipher enforcement using `nmap --script ssl-enum-ciphers -p 8443 tel-gw-01.shincore.internal`.
+  3. Validate cipher enforcement using `nmap --script ssl-enum-ciphers -p 8443 tel-gw-01.shincore.internal` (see [Running Nmap Discovery Scans](/docs/how-to-guides/running-nmap-network-discovery#step-3-audit-tls-protocols-and-cipher-suites)).
 
 ---
 
@@ -4106,7 +4391,7 @@ The assessment combined automated configuration auditing, authenticated vulnerab
 * **Observation:** The general developer IAM group (`grp-eng-dev`) holds read permissions across staging audit log archives, which occasionally contain sanitized production user identifiers.
 * **Business Impact:** Violates the principle of least privilege (`NIST AC-6`) and creates unnecessary data exposure across engineering teams.
 * **Recommended Remediation:**
-  1. Restrict bucket read access exclusively to `grp-sec-ops` and `grp-platform-admin`.
+  1. Restrict bucket read access exclusively to `grp-sec-ops` and `grp-platform-admin` in accordance with least-privilege requirements (`NIST AC-6`) in the [Enterprise Access Control Policy](/docs/security-governance/access-control-policy).
   2. Enable automated object-level access logging to alert on unauthorized query attempts.
 
 ---

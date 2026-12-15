@@ -48,7 +48,7 @@ Confirm all hardware, security credentials, and diagnostic tools are ready befor
 
 ### Security & Network Access
 *   Your operator workstation SSH key is registered on the field bastion **allowlist**.
-*   You have authenticated to the bastion host using phishing-resistant **MFA**.
+*   You have authenticated to the bastion host using phishing-resistant **MFA** (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
 *   You hold a site-specific provisioning token stored in **ShinCore Vault** (`secret/edge/provisioning`).
 
 ---
@@ -127,8 +127,8 @@ Confirm the node transmits encrypted detections to the central **ShinCore Threat
 1. Query the telemetry endpoint for the node's initial heartbeat alert (see the [ShinCore REST API Reference](/docs/reference/shincore-rest-api-reference)):
 
    ```bash
-   curl -sS -X GET "https://sensors.shincore.internal/v1/nodes/edge-node-01" \
-     -H "Authorization: Bearer \${SHINCORE_API_TOKEN}" \
+   curl -sS -X GET "https://sensors.shincore.internal/v1/nodes/EDGE-PERIM-07" \
+     -H "Authorization: Bearer ${SHINCORE_API_TOKEN}" \
      -H "Accept: application/json"
    ```
 

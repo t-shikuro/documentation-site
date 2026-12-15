@@ -11,7 +11,6 @@ last_reviewed: 2026-12-11
 import corepro from '../../../static/img/corepro.png';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import DocCardList from '@theme/DocCardList';
 
 # A Simple Example of a Workflow
 
@@ -35,7 +34,10 @@ This walkthrough demonstrates how a **Project Manager (PM)** and **Content / Cre
 In this workflow, Asana moves tasks between sections and assigns reviewers automatically whenever the **Status** custom field changes.
 :::
 
-<img src={corepro} alt="Asana workflow diagram showing automated task transitions across Initiation, Production, Review, Approval, Evaluation, and Revisions stages" />
+<figure>
+  <img src={corepro} alt="Asana workflow diagram showing automated task transitions across Initiation, Production, Review, Approval, Evaluation, and Revisions stages" />
+    <figcaption><strong>Figure 1.</strong> Automated task transitions across Initiation, Production, Review, Approval, Evaluation, and Revisions stages.</figcaption>
+</figure>
 
 ---
 
@@ -141,3 +143,10 @@ The workflow begins when a PM scopes a new deliverable.
 
   </TabItem>
 </Tabs>
+
+---
+
+## Next Steps
+
+* **Review Automation Rules:** Revisit [Quick Start Guide: Creating Rules in Asana](./quickstart_rules.md) to configure the exact `Status` field triggers used in Stages 1–5.
+* **Return to Overview:** Browse all guides in [Asana Workflows](./index.mdx).

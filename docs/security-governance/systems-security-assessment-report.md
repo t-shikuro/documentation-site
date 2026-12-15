@@ -94,9 +94,9 @@ The assessment combined automated configuration auditing, authenticated vulnerab
 * **Observation:** Network cipher inspection confirmed that while TLS 1.2 and TLS 1.3 are preferred, the ingress load balancer still accepts handshake negotiation over deprecated **TLS 1.1**, exposing telemetry streams to known protocol downgrade weaknesses.
 * **Business Impact:** Potential interception or tampering of in-transit operational telemetry if a client is forced onto a legacy cipher suite.
 * **Recommended Remediation:**
-  1. Update the ingress TLS policy to enforce a minimum protocol version of **TLS 1.2** (with TLS 1.3 prioritized).
+  1. Update the ingress TLS policy to enforce a minimum protocol version of **TLS 1.2** (with TLS 1.3 prioritized) per the [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#4-cryptographic-key--tls-certificate-lifecycle).
   2. Audit downstream telemetry agents to confirm compatibility before enforcing the change in production.
-  3. Validate cipher enforcement using `nmap --script ssl-enum-ciphers -p 8443 tel-gw-01.shincore.internal`.
+  3. Validate cipher enforcement using `nmap --script ssl-enum-ciphers -p 8443 tel-gw-01.shincore.internal` (see [Running Nmap Discovery Scans](/docs/how-to-guides/running-nmap-network-discovery#step-3-audit-tls-protocols-and-cipher-suites)).
 
 ---
 
@@ -117,7 +117,7 @@ The assessment combined automated configuration auditing, authenticated vulnerab
 * **Observation:** The general developer IAM group (`grp-eng-dev`) holds read permissions across staging audit log archives, which occasionally contain sanitized production user identifiers.
 * **Business Impact:** Violates the principle of least privilege (`NIST AC-6`) and creates unnecessary data exposure across engineering teams.
 * **Recommended Remediation:**
-  1. Restrict bucket read access exclusively to `grp-sec-ops` and `grp-platform-admin`.
+  1. Restrict bucket read access exclusively to `grp-sec-ops` and `grp-platform-admin` in accordance with least-privilege requirements (`NIST AC-6`) in the [Enterprise Access Control Policy](/docs/security-governance/access-control-policy).
   2. Enable automated object-level access logging to alert on unauthorized query attempts.
 
 ---

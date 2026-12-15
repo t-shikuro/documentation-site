@@ -21,14 +21,14 @@ const SCENES = [
     headline: 'Python Link Validation & Single-Source Builds',
     subtext:
       'Zero-dependency Python CLI utilities validate YAML frontmatter and internal anchors on every build while compiling single-source Markdown into a print-ready PDF resume.',
-    code: '$ python3 scripts/validate_docs.py && npm run build:resume\n✓ Structural Validation Passed (0 broken links) | PDF Compiled',
+    code: '$ python3 scripts/validate_docs.py --docs-dir docs && npm run build:resume\n✓ Structural Validation Passed (0 broken links) | PDF Compiled',
   },
-    {
+  {
     kicker: 'Interactive OpenAPI 3.1 & AI/RAG Readiness',
     headline: 'Live API Sandbox & Machine-Readable Corpora',
     subtext:
       'Test live REST endpoints in the browser via our OpenAPI 3.1 API Playground, or ingest stripped-Markdown /llms.txt and /llms-full.txt corpora built automatically for AI coding agents.',
-    code: '$ node scripts/generate-llms-txt.js\n✓ Generated static/llms.txt & static/llms-full.txt (35 documents)',
+    code: '$ node scripts/generate-llms-txt.js\n✓ Generated static/llms.txt & static/llms-full.txt (42 documents)',
   },
   {
     kicker: 'Explore the Portfolio',
