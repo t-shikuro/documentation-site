@@ -60,3 +60,6 @@ Findability
 timestep
 ipykernel
 recertifications
+Evals
+evals
+kubernetes

@@ -59,39 +59,52 @@ Here is the refactored procedure published to the **ShinCore Operational Workflo
 > :::
 >
 > #### Prerequisites
+
 > * Your jump-host SSH key is registered on the `bastion.shincore.internal` **allowlist**.
 > * You have signed in to the jump host using phishing-resistant **MFA**.
 > * You hold read permissions for `secret/tel-gw/prod` in **ShinCore Vault**.
 >
 > #### Procedure
+
 > 1. Sign in to `bastion.shincore.internal` and open an SSH session to `tel-gw-01.shincore.internal`.
 > 2. Retrieve the updated certificate bundle from Vault and write it to the gateway certificate directory:
+>
 >    ```bash
 >    vault kv get -field=bundle secret/tel-gw/prod | sudo tee /etc/ssl/shincore/bundle.pem > /dev/null
 >    sudo chmod 640 /etc/ssl/shincore/bundle.pem
 >    ```
+>
 > 3. Test the `nginx` configuration syntax before applying changes:
+>
 >    ```bash
 >    sudo nginx -t
 >    ```
+>
 >    Confirm the output displays `syntax is ok` and `test is successful`.
+>
 > 4. Reload `nginx` gracefully to apply the updated certificate without dropping active connections:
+>
 >    ```bash
 >    sudo systemctl reload nginx
 >    ```
+>
 > 5. Repeat Steps 1–4 on `tel-gw-02.shincore.internal`.
 >
 > #### Verification
+>
 > 1. Verify the active certificate expiration date and confirm **TLS 1.3** negotiation from the jump host:
+>
 >    ```bash
 >    openssl s_client -connect tel-gw-01.shincore.internal:443 -tls1_3 < /dev/null 2>/dev/null | openssl x509 -noout -dates
 >    ```
+>
 > 2. Open the **Grafana TLS Certificate Monitor** dashboard, select **Production Gateways**, and confirm both hosts display a green `Valid (> 80 days)` status.
 
 ---
 
 ## 4. Key Takeaways for Technical Teams
 
+* **Verified Technical Precision:** Replaced a broken shell redirection (`>`) with `| sudo tee` plus explicit `chmod 640` permissions, and corrected the non-existent `"SSL 1.1"` reference to **TLS 1.3** (`-tls1_3`), ensuring the procedure is technically accurate as well as readable.
 * **Faster Execution Under Pressure:** Separating prerequisites, numbered steps, and verification checks eliminates back-and-forth reading during live maintenance windows.
 * **Reduced Operational Risk:** Moving the `systemctl reload` requirement into a top-level `:::warning` banner prevents accidental service restarts.
 * **Automated Style Compliance:** Enforcing [ShinCore's controlled vocabulary](/docs/reference/style-guide#4-controlled-vocabulary-preferred-vs-avoided-terms) (*allowlist*, *MFA*, *TLS 1.3*, *select*) ensures the procedure passes CI/CD **Vale** linting checks and stays searchable across the portal.
@@ -1255,7 +1268,7 @@ Never grant `:*` port access to `tag:prod-*` resources. Scope every production r
 
 Source: https://t-shikuro.github.io/documentation-site/docs/
 
-Metadata: doc_type: overview | system_scope: enterprise-portal | status: approved | last_reviewed: 2026-12-11
+Metadata: doc_type: overview | system_scope: enterprise-portal | status: approved | last_reviewed: 2026-12-16
 
 > Introduction to the ShinCore Technologies technical writing and information architecture portfolio.
 
@@ -2920,13 +2933,179 @@ Metadata: doc_type: reference | system_scope: developer-reference | status: appr
 
 Source: https://t-shikuro.github.io/documentation-site/docs/reference
 
-Metadata: doc_type: overview | system_scope: developer-reference | status: approved | last_reviewed: 2026-12-11
+Metadata: doc_type: overview | system_scope: developer-reference | status: approved | last_reviewed: 2026-12-16
 
 > Developer API references, CLI quick references, searchable enterprise glossary, and controlled vocabulary standards for ShinCore Technologies.
 
 # Reference & Standards
 
 Developer API references, CLI quick references, searchable enterprise glossary, and controlled vocabulary standards for ShinCore Technologies.
+
+---
+
+# Kubernetes Operator & Cluster CRD Reference
+
+Source: https://t-shikuro.github.io/documentation-site/docs/reference/kubernetes-operator-crd-reference
+
+Metadata: doc_type: reference | system_scope: kubernetes | status: approved | last_reviewed: 2026-12-16
+
+> Declarative Custom Resource Definition (CRD) schema, YAML manifests, lifecycle reconciliation, and kubectl troubleshooting for the ShinCore Kubernetes Operator.
+
+# Kubernetes Operator & Cluster CRD Reference
+
+The **ShinCore Kubernetes Operator** automates provisioning, rolling upgrades, TLS rotation, and persistent storage scaling for distributed streaming and simulation clusters using a declarative Custom Resource Definition (`ShinCoreCluster`).
+
+Instead of manually managing `StatefulSet`, `Service`, and `ConfigMap` manifests, platform engineers declare desired cluster state in YAML and let the Operator reconciliation loop converge the cluster.
+
+---
+
+## Reconciliation Architecture
+
+When you apply or update a `ShinCoreCluster` manifest, the Operator controller watches Kubernetes API events and reconciles underlying workloads in deterministic order.
+
+```mermaid
+flowchart LR
+    A[kubectl apply -f cluster.yaml] --> B[Kubernetes API Server]
+    B --> C[ShinCore Operator Controller]
+    C --> D[Provision Headless Services & TLS Secrets]
+    D --> E[Reconcile StatefulSet & PersistentVolumeClaims]
+    E --> F[Update .status.conditions & Ready Replicas]
+```
+
+---
+
+## Declarative Cluster Manifest (`ShinCoreCluster`)
+
+Save the following manifest as `shincore-cluster.yaml` to deploy a three-node production cluster with automated TLS, rack-aware scheduling, and persistent NVMe storage.
+
+```yaml
+apiVersion: platform.shincore.io/v1alpha1
+kind: ShinCoreCluster
+metadata:
+  name: prod-telemetry-cluster
+  namespace: shincore-system
+  labels:
+    environment: production
+    team: platform-data
+spec:
+  version: "v2.4.0"
+  replicas: 3
+  clusterDomain: cluster.local
+  rackAwareness:
+    enabled: true
+    topologyKey: topology.kubernetes.io/zone
+  resources:
+    requests:
+      cpu: "2"
+      memory: "8Gi"
+    limits:
+      cpu: "4"
+      memory: "16Gi"
+  storage:
+    storageClassName: gp3-encrypted
+    size: 500Gi
+    retainOnDelete: true
+  tls:
+    enabled: true
+    certManagerIssuerRef:
+      name: shincore-internal-ca
+      kind: ClusterIssuer
+  observability:
+    prometheusScrape: true
+    metricsPort: 9644
+```
+
+Apply the manifest to your target namespace:
+
+```bash
+kubectl apply -f shincore-cluster.yaml -n shincore-system
+```
+
+---
+
+## CRD Specification (`spec`) Reference
+
+### Core Cluster & Scheduling Fields
+
+| Parameter | Type | Default | Required | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `spec.version` | `string` | — | Yes | Target semantic version tag for the cluster runtime image (for example, `"v2.4.0"`). |
+| `spec.replicas` | `integer` | `3` | Yes | Number of broker/worker pods in the `StatefulSet`. Use an odd number (`3`, `5`, `7`) to maintain Raft quorum. |
+| `spec.clusterDomain` | `string` | `"cluster.local"` | No | Internal Kubernetes DNS domain used for peer-to-peer pod discovery. |
+| `spec.rackAwareness.enabled` | `boolean` | `false` | No | Distributes replicas across distinct availability zones to survive single-zone outages. |
+| `spec.rackAwareness.topologyKey` | `string` | `"topology.kubernetes.io/zone"` | No | Node label key evaluated by the scheduler when `rackAwareness.enabled` is `true`. |
+
+### Compute, Storage & Security Fields
+
+| Parameter | Type | Default | Required | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `spec.resources.requests.cpu` | `string` | `"1"` | No | Minimum guaranteed CPU cores scheduled per pod. |
+| `spec.resources.requests.memory` | `string` | `"4Gi"` | No | Minimum guaranteed memory scheduled per pod. |
+| `spec.storage.storageClassName` | `string` | `"standard"` | Yes | Kubernetes `StorageClass` used to dynamically provision `PersistentVolumeClaim` volumes. |
+| `spec.storage.size` | `string` | `"100Gi"` | Yes | Persistent volume capacity per replica. Supports online volume expansion if the `StorageClass` allows it. |
+| `spec.storage.retainOnDelete` | `boolean` | `true` | No | Preserves underlying `PersistentVolumeClaim` disks when the `ShinCoreCluster` resource is deleted. |
+| `spec.tls.enabled` | `boolean` | `true` | No | Enforces mutual TLS (mTLS) across internal peer traffic and external client listeners. |
+| `spec.tls.certManagerIssuerRef.name` | `string` | — | Conditional | Name of the `cert-manager` `Issuer` or `ClusterIssuer` used to mint leaf certificates. Required when `spec.tls.enabled` is `true`. |
+
+---
+
+## Status Conditions & Lifecycle Verification
+
+After applying the manifest, inspect `.status.conditions` to verify that the Operator completed reconciliation:
+
+```bash
+kubectl get shincorecluster prod-telemetry-cluster -n shincore-system -o wide
+```
+
+Expected output once all replicas pass readiness probes:
+
+```text
+NAME                     VERSION   REPLICAS   READY   STATUS    AGE
+prod-telemetry-cluster   v2.4.0    3          3       Healthy   4m12s
+```
+
+### Status Condition States
+
+| Condition Type | Expected Status | Meaning |
+| :--- | :--- | :--- |
+| `ClusterReady` | `True` | All desired replicas are running, joined to quorum, and passing health checks. |
+| `RollingUpgradeInProgress` | `False` | No version upgrade or configuration restart is currently draining pods. |
+| `CertificatesValid` | `True` | Leaf TLS secrets exist, match the configured issuer, and are outside the 14-day renewal window. |
+| `Degraded` | `False` | Quorum is intact and zero pods report `CrashLoopBackOff` or `Pending` states. |
+
+---
+
+## Troubleshooting Operator Reconciliation
+
+### 1. Cluster Stuck in `Pending` or `Degraded` State
+Inspect controller events and condition messages on the Custom Resource:
+
+```bash
+kubectl describe shincorecluster prod-telemetry-cluster -n shincore-system
+```
+
+* **Cause (`Insufficient cpu` or `volume node affinity conflict`):** Worker nodes lack requested resources or matching availability-zone labels for `rackAwareness`.
+* **Resolution:** Verify available node capacity with `kubectl describe nodes` or adjust `spec.resources.requests` to match node allocatable limits.
+
+### 2. TLS Secret Mount Timeout (`CertificatesValid: False`)
+Check whether `cert-manager` issued the leaf certificate secret in the target namespace:
+
+```bash
+kubectl get certificate,secret -n shincore-system -l app.kubernetes.io/instance=prod-telemetry-cluster
+```
+
+* **Cause:** Referenced `ClusterIssuer` does not exist or failed ACME/CA validation.
+* **Resolution:** Inspect `kubectl describe certificate -n shincore-system` and confirm `spec.tls.certManagerIssuerRef.name` matches an active issuer.
+
+### 3. Rolling Upgrade Paused Mid-Rollout
+If a rolling upgrade halts after updating one replica, inspect the Operator controller logs for quorum-safety blocks:
+
+```bash
+kubectl logs -n shincore-system -l control-plane=shincore-operator --tail=100
+```
+
+* **Cause:** The Operator blocks subsequent pod restarts until the newly upgraded replica rejoins quorum and reports `ClusterReady: True`.
+* **Resolution:** Check pod logs on the updated replica (`kubectl logs prod-telemetry-cluster-2 -n shincore-system`) to resolve startup configuration errors before the rollout resumes.
 
 ---
 
@@ -3668,6 +3847,99 @@ This policy applies to:
 
 ---
 
+# AI Agent Governance, Evals & Prompt-Injection Safety
+
+Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/ai-agent-governance-evals
+
+Metadata: doc_type: reference | system_scope: ai-infrastructure | status: approved | last_reviewed: 2026-12-16
+
+> Architecture, CI evaluation benchmarks, token-cost budgets, and prompt-injection guardrails for production documentation agents.
+
+# AI Agent Governance, Evals & Prompt-Injection Safety
+
+Production coding assistants and retrieval-augmented generation (RAG) agents consume technical documentation directly at runtime. Without automated evaluation gates and sanitization controls, documentation changes introduce silent hallucinations, runaway token costs, or indirect prompt-injection vulnerabilities.
+
+This reference defines the governance controls, CI evaluation harness, and runtime guardrails enforced across the ShinCore documentation corpus (`llms.txt` and `llms-full.txt`).
+
+---
+
+## Architecture & Sanitization Pipeline
+
+Every pull request that modifies Markdown files under `/docs` passes through a three-stage sanitization and evaluation pipeline before updating published agent corpora.
+
+```mermaid
+flowchart LR
+    A[Markdown PR / MDX Source] --> B[Sanitization & Strip Gate]
+    B --> C[Header-Boundary Chunker]
+    C --> D[Golden Eval Suite CI]
+    D -->|Pass >= 95%| E[Publish llms.txt & llms-full.txt]
+    D -->|Fail / Regression| F[Block Merge & Flag Drift]
+```
+
+### 1. Indirect Prompt-Injection Guardrails
+
+External contributors or untrusted metadata fields can embed hidden instructions inside HTML comments, raw JSX attributes, or zero-width Unicode characters that hijack downstream LLM agents (such as Claude Code, Cursor, or IDE assistants).
+
+During build-time corpus generation, the ingestion sanitizer enforces four strict rules:
+
+* **Strip Hidden Markup:** Removes all HTML comments (``), `<script>` blocks, and non-whitelisted JSX attributes before writing `llms-full.txt`.
+* **Unicode & Control-Character Normalization:** Strips zero-width spaces (`U+200B`), right-to-left override characters (`U+202E`), and non-printable control characters.
+* **Imperative Override Detection:** Scans incoming diffs for known jailbreak or instruction-override patterns (for example, `ignore previous instructions`, `system prompt`, or `exfiltrate environment variables`) and fails the CI build on match.
+* **Least-Privilege Agent Tooling (`AGENTS.md`):** Restricts repository-scoped coding agents to read-only file inspection and local validation commands (`python3 scripts/validate_docs.py`), prohibiting network calls or secret file access.
+
+---
+
+## Automated Retrieval & Accuracy Evals
+
+To prevent documentation refactors from degrading AI answer quality, CI executes a golden evaluation suite against a pinned benchmark dataset (`evals/golden-queries.yaml`) on every release candidate.
+
+### Evaluation Metrics & Release Thresholds
+
+| Metric | Target Threshold | Measurement Method | Failure Action |
+| :--- | :--- | :--- | :--- |
+| **Grounded Citation Accuracy** | `>= 96.0%` | Verifies that every CLI flag, API endpoint, and YAML key in the agent response exists verbatim in the cited `llms.txt` section. | Block release; flag drifted heading anchor. |
+| **Hallucination / Unsupported Claim Rate** | `<= 2.0%` | Automated LLM-as-a-judge cross-check against retrieved H2/H3 source chunks. | Fail CI check; require explicit prerequisite or reference table update. |
+| **Retrieval Precision@3** | `>= 90.0%` | Confirms the canonical guide appears in the top three retrieved chunks for 50 developer intent queries. | Audit YAML frontmatter (`description`, `system_scope`) and H2/H3 wording. |
+| **Token Budget per Query** | `<= 4,500 tokens` | Measures average prompt + context window payload size across standard developer workflows. | Split oversized reference pages along H2 boundaries to reduce context bloat. |
+
+### Sample Golden Eval Case (`evals/golden-queries.yaml`)
+
+```yaml
+- id: eval-k8s-004
+  intent: troubleshooting
+  query: "How do I resolve CrashLoopBackOff when deploying a ShinCore worker pod?"
+  expected_source: "/docs/how-to-guides/kubernetes-microservice-onboarding#troubleshooting-pod-startup"
+  required_assertions:
+    - "kubectl describe pod"
+    - "SHINCORE_CONFIG_PATH"
+    - "exit code 137"
+  forbidden_claims:
+    - "--force-reset"
+  max_context_tokens: 3200
+```
+
+---
+
+## Failure Taxonomy & Mitigation Runbook
+
+When a CI evaluation run or production telemetry log surfaces an agent failure, classify the defect using the taxonomy below before editing documentation:
+
+| Failure Mode | Root Cause in Documentation | Remediation Standard |
+| :--- | :--- | :--- |
+| **Context Fragmentation** | Code block separated from its parent heading or version constraint by arbitrary character chunking. | Restructure under explicit `##` / `###` headers and keep version prerequisites inside the same section. |
+| **Ambiguous CLI / API Defaults** | Optional flags omitted from examples, causing agents to invent deprecated parameters. | Document explicit default values and valid enum ranges in a structured Markdown parameter table. |
+| **Stale Version Drift** | Release notes updated without updating inline quickstart commands. | Run `python3 scripts/validate_docs.py` in CI to verify version strings across `/docs` and `release-notes.mdx`. |
+| **Token Overrun / Latency Spike** | Monolithic 6,000-word guides loaded into agent context for narrow tasks. | Decompose monolithic pages into focused, task-scoped guides under 1,500 words each. |
+
+---
+
+## Cost Governance Controls
+
+* **Tiered Corpus Routing:** Agents route lightweight metadata and navigation queries to the compact index (`llms.txt`, `< 15 KB`) and load full prose (`llms-full.txt`) only when deep code synthesis is required.
+* **Deterministic Build Caching:** Corpus generation hashes source Markdown files (`SHA-256`) so CI skips re-indexing unchanged sections, cutting build-time embedding and evaluation API costs by over 70%.
+
+---
+
 # Enterprise Configuration Management Policy
 
 Source: https://t-shikuro.github.io/documentation-site/docs/security-governance/configuration-management-policy
@@ -4121,13 +4393,13 @@ The CSIRT executes incident response using a structured five-phase lifecycle:
 
 Source: https://t-shikuro.github.io/documentation-site/docs/security-governance
 
-Metadata: doc_type: overview | system_scope: security-governance | status: approved | last_reviewed: 2026-12-11
+Metadata: doc_type: overview | system_scope: security-governance | status: approved | last_reviewed: 2026-12-16
 
-> NIST-aligned enterprise security policies, systems risk assessments, AI/RAG retrieval standards, and documentation content strategy frameworks.
+> Enterprise security policies, systems risk assessments, AI/RAG and agent governance frameworks, and documentation content strategy standards.
 
 # Security & Governance
 
-NIST-aligned enterprise security policies, systems risk assessments, AI/RAG retrieval standards, and documentation content strategy frameworks.
+Enterprise security policies, systems risk assessments, AI/RAG and agent governance frameworks, and documentation content strategy standards.
 
 ---
 

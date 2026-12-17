@@ -124,7 +124,7 @@ function PortfolioOverview() {
             <h3>AI / RAG Readiness &amp; Governance</h3>
             <p>
               Semantic H2/H3 chunking standards, build-time <code>llms.txt</code> / <code>llms-full.txt</code> AI corpora, and
-              NIST SP 800-53 / 800-63B security policies backed by automated CI validation gates.
+              CI-enforced AI agent evals, guardrails, and enterprise security policies.
             </p>
           </Link>
 

@@ -60,39 +60,52 @@ Here is the refactored procedure published to the **ShinCore Operational Workflo
 > :::
 >
 > #### Prerequisites
+
 > * Your jump-host SSH key is registered on the `bastion.shincore.internal` **allowlist**.
 > * You have signed in to the jump host using phishing-resistant **MFA**.
 > * You hold read permissions for `secret/tel-gw/prod` in **ShinCore Vault**.
 >
 > #### Procedure
+
 > 1. Sign in to `bastion.shincore.internal` and open an SSH session to `tel-gw-01.shincore.internal`.
 > 2. Retrieve the updated certificate bundle from Vault and write it to the gateway certificate directory:
+>
 >    ```bash
 >    vault kv get -field=bundle secret/tel-gw/prod | sudo tee /etc/ssl/shincore/bundle.pem > /dev/null
 >    sudo chmod 640 /etc/ssl/shincore/bundle.pem
 >    ```
+>
 > 3. Test the `nginx` configuration syntax before applying changes:
+>
 >    ```bash
 >    sudo nginx -t
 >    ```
+>
 >    Confirm the output displays `syntax is ok` and `test is successful`.
+>
 > 4. Reload `nginx` gracefully to apply the updated certificate without dropping active connections:
+>
 >    ```bash
 >    sudo systemctl reload nginx
 >    ```
+>
 > 5. Repeat Steps 1–4 on `tel-gw-02.shincore.internal`.
 >
 > #### Verification
+>
 > 1. Verify the active certificate expiration date and confirm **TLS 1.3** negotiation from the jump host:
+>
 >    ```bash
 >    openssl s_client -connect tel-gw-01.shincore.internal:443 -tls1_3 < /dev/null 2>/dev/null | openssl x509 -noout -dates
 >    ```
+>
 > 2. Open the **Grafana TLS Certificate Monitor** dashboard, select **Production Gateways**, and confirm both hosts display a green `Valid (> 80 days)` status.
 
 ---
 
 ## 4. Key Takeaways for Technical Teams
 
+* **Verified Technical Precision:** Replaced a broken shell redirection (`>`) with `| sudo tee` plus explicit `chmod 640` permissions, and corrected the non-existent `"SSL 1.1"` reference to **TLS 1.3** (`-tls1_3`), ensuring the procedure is technically accurate as well as readable.
 * **Faster Execution Under Pressure:** Separating prerequisites, numbered steps, and verification checks eliminates back-and-forth reading during live maintenance windows.
 * **Reduced Operational Risk:** Moving the `systemctl reload` requirement into a top-level `:::warning` banner prevents accidental service restarts.
 * **Automated Style Compliance:** Enforcing [ShinCore's controlled vocabulary](/docs/reference/style-guide#4-controlled-vocabulary-preferred-vs-avoided-terms) (*allowlist*, *MFA*, *TLS 1.3*, *select*) ensures the procedure passes CI/CD **Vale** linting checks and stays searchable across the portal.
