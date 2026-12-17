@@ -2,7 +2,7 @@
  * DocItem/Content/index.js (Swizzled Wrapper)
  * Wraps Docusaurus's default doc content view to render:
  * - Diátaxis / user-intent mode badge from frontmatter (`doc_type`)
- * - Developer & AI quick-action toolbar (`Copy as Markdown`, `Raw .md`, `Copy AI Prompt`, `llms.txt`, `llms-full.txt`)
+ * - Developer & AI quick-action toolbar (`Copy as Markdown`, `Copy AI Prompt`, `llms.txt`)
  * - Top and bottom role-based `<JourneyStepper />` navigation bars
  */
 import React, { useState } from 'react';
@@ -164,21 +164,6 @@ export default function ContentWrapper(props) {
             {copiedMd ? '✓ Copied Markdown' : 'Copy as Markdown'}
           </button>
 
-          <a
-            href={rawMdUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              border: '1px solid var(--ifm-color-emphasis-300)',
-              borderRadius: '6px',
-              padding: '2px 10px',
-              color: 'var(--ifm-color-emphasis-800)',
-              textDecoration: 'none',
-            }}
-          >
-            Raw .md ↗
-          </a>
-
           <button
             type="button"
             onClick={handleCopyPrompt}
@@ -208,21 +193,6 @@ export default function ContentWrapper(props) {
             }}
           >
             llms.txt ↗
-          </a>
-
-          <a
-            href={llmsFullUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              border: '1px solid var(--ifm-color-emphasis-300)',
-              borderRadius: '6px',
-              padding: '2px 10px',
-              color: 'var(--ifm-color-emphasis-800)',
-              textDecoration: 'none',
-            }}
-          >
-            llms-full.txt ↗
           </a>
         </div>
       </div>
