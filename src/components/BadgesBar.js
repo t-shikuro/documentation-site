@@ -1,3 +1,8 @@
+/**
+ * BadgesBar.js
+ * Full-width architectural ribbon beneath the navbar highlighting ShinCore's core
+ * Docs-as-Code, static-site, CI/CD governance, and AI/RAG capabilities set to one line max.
+ */
 import React from 'react';
 
 const PILLARS = [
@@ -22,8 +27,8 @@ export default function BadgesBar() {
         display: 'flex',
         justifyContent: 'center',
         flexWrap: 'wrap',
-        gap: '0.45rem',
-        padding: '0.75rem 1rem',
+        gap: '6px',
+        padding: '10px 12px',
         backgroundColor: 'rgba(15, 23, 42, 0.85)',
         borderBottom: '1px solid rgba(56, 189, 248, 0.2)',
       }}
@@ -33,10 +38,10 @@ export default function BadgesBar() {
         <span
           key={label}
           style={{
-            fontSize: '0.74rem',
+            fontSize: '11.5px',
             fontWeight: 600,
-            letterSpacing: '0.02em',
-            padding: '0.25rem 0.62rem',
+            letterSpacing: '0.015em',
+            padding: '4px 9px',
             borderRadius: '9999px',
             backgroundColor: highlight
               ? 'rgba(45, 212, 191, 0.14)'

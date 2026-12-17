@@ -42,7 +42,7 @@
 
 ## Reference
 
-- [Docs-as-Code CLI Automation Reference](https://t-shikuro.github.io/documentation-site/docs/reference/docs-as-code-cli-reference): Command syntax, CLI flags, exit codes, and CI/CD usage examples for ShinCore's doc_migrator.py, validate_docs.py, and generate-llms-txt.js automation utilities.
+- [Docs-as-Code CLI Automation Reference](https://t-shikuro.github.io/documentation-site/docs/reference/docs-as-code-cli-reference): Command syntax, CLI flags, exit codes, and CI/CD usage examples for ShinCore's documentation migration, validation, and corpus generation utilities.
 - [Glossary](https://t-shikuro.github.io/documentation-site/docs/reference/glossary): Searchable definitions for technical writing, information architecture, and security operations.
 - [Reference & Standards](https://t-shikuro.github.io/documentation-site/docs/reference): Developer API references, CLI quick references, searchable enterprise glossary, and controlled vocabulary standards for ShinCore Technologies.
 - [Kubernetes Operator & Cluster CRD Reference](https://t-shikuro.github.io/documentation-site/docs/reference/kubernetes-operator-crd-reference): Declarative Custom Resource Definition (CRD) schema, YAML manifests, lifecycle reconciliation, and kubectl troubleshooting for the ShinCore Kubernetes Operator.

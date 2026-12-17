@@ -1,3 +1,8 @@
+/**
+ * DocCards.js
+ * Renders a responsive grid of category/guide navigation cards with inline SVG icons,
+ * domain tags, and estimated reading times pulled from @site/src/data/readTimes.json.
+ */
 import React from 'react';
 import Link from '@docusaurus/Link';
 import styles from './DocCards.module.css';

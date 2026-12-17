@@ -663,14 +663,6 @@ img {
   font-size: inherit;
 }
 
-/* Code blocks */
-pre[class*='language-'] > code {
-  background-color: #333333 !important;
-  color: #ffffff !important;
-  padding: 1rem;
-  border-radius: 5px;
-}
-
 /* Reusable portfolio buttons */
 .portfolio-button {
   display: inline-block;

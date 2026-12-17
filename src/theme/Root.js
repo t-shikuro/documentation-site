@@ -1,3 +1,8 @@
+/**
+ * Root.js (Global SPA Wrapper)
+ * Tracks client-side route transitions, search bar usage, resume PDF downloads,
+ * API Playground launches, and outbound link clicks via privacy-first GoatCounter telemetry.
+ */
 import React, { useEffect } from 'react';
 import { useLocation } from '@docusaurus/router';
 

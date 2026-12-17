@@ -57,6 +57,8 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
+          showLastUpdateTime: true,
+          showLastUpdateAuthor: false,  
         },
         blog: {
           routeBasePath: '/blog',
@@ -220,6 +222,7 @@ const config = {
           items: [
             { label: 'llms.txt (AI Corpus Index)', to: 'pathname:///llms.txt' },
             { label: 'llms-full.txt (Full RAG Context)', to: 'pathname:///llms-full.txt' },
+            { label: 'docs-index.json (Structured JSON Corpus)', to: 'pathname:///docs-index.json' },
             { label: 'OpenAPI 3.1 Spec (YAML)', to: 'pathname:///api/shincore-openapi.yaml' },
           ],
         },
@@ -236,8 +239,10 @@ const config = {
     },
 
     prism: {
+      theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
       defaultLanguage: 'javascript',
+      additionalLanguages: ['bash', 'json', 'yaml', 'python', 'hcl', 'docker'],
     },
   },
 };

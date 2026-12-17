@@ -6,7 +6,7 @@ ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Copy dependency manifests first to cache npm install layers
 COPY package*.json ./
-RUN npm ci && npm install --no-save yaml-loader @types/node
+RUN npm ci
 
 # Copy the rest of the repository
 COPY . .

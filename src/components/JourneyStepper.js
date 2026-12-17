@@ -1,3 +1,8 @@
+/**
+ * JourneyStepper.js
+ * Persistent multi-step progress tracker rendered at the top and bottom of docs pages
+ * when a reader enters via a role-based onboarding journey, preserving step state across navigation.
+ */
 import React from 'react';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';

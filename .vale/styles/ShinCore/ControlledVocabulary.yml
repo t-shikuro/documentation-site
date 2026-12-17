@@ -1,13 +1,26 @@
 extends: substitution
 message: "Use '%s' instead of '%s' per the ShinCore Controlled Vocabulary."
 level: error
-ignorecase: true
+ignorecase: false
+nonword: true
 swap:
-  whitelist: allowlist
-  blacklist: blocklist
-  2FA: MFA
-  two-factor authentication: Multi-Factor Authentication (MFA)
-  docs as code: Docs-as-Code
-  click on: select
-  log in to: sign in to
-  log out of: sign out of
+  # Inclusive & UI Terminology
+  '\b[Ww]hitelist\b': allowlist
+  '\b[Bb]lacklist\b': blocklist
+  '\b2[Ff][Aa]\b': MFA
+  '\b[Tt]wo-[Ff]actor [Aa]uthentication\b': Multi-Factor Authentication (MFA)
+  '(?<![./-])\b([Dd]ocs as [Cc]ode|docs-as-code)\b(?![.-])': Docs-as-Code
+  '\b[Cc]lick on\b': select
+  '\b[Ll]og in to\b': sign in to
+  '\b[Ll]og out of\b': sign out of
+
+  # Technical & Platform Capitalization (prose words only, ignoring .ext and /paths)
+  '(?<![./-])\bkubernetes\b(?![.-])': Kubernetes
+  '(?<![./-])\bdocusaurus\b(?![.-])': Docusaurus
+  '(?<![./-])\bgithub\b(?![.-])': GitHub
+  '(?<![./-])\bgitlab\b(?![.-])': GitLab
+  '(?<![./-])\b[Jj]avascript\b(?![.-])': JavaScript
+  '(?<![./-])\b(openapi|OpenApi)\b(?![.-])': OpenAPI
+  '(?<![./-])\b(oauth|Oauth)\b(?![.-])': OAuth
+  '(?<![./-])\byaml\b(?![.-])': YAML
+  '(?<![./-])\bjson\b(?![.-])': JSON

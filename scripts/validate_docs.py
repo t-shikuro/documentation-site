@@ -1,3 +1,5 @@
+# Zero-dependency CLI gate that audits Markdown and MDX files for required YAML
+# frontmatter fields, valid internal routes, and matching heading anchors in CI.
 #!/usr/bin/env python3
 """
 ShinCore Docs-as-Code Structural & Link Validator

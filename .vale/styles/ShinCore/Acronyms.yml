@@ -3,36 +3,54 @@ message: "'%s' has no definition on this page. Spell out the full term on first 
 level: warning
 ignorecase: false
 first: '\b([A-Z]{3,5})\b'
-second: '(?:\b[A-Z][a-z]+ ){2,5}\(([A-Z]{3,5})\)'
+second: '(?:\b[A-Za-z][A-Za-z0-9-]*\s+){2,6}\(([A-Z]{3,5})\)'   # to prevent false warnings when the acronym is spelled out
 exceptions:
-  - UTF
-  - UTC
-  - STD
-  - SOP
-  - SEC
-  - POL
-  - SMS
-  - SSO
-  - SHA
-  - ECDSA
-  - RSA
-  - HMAC
-  - CBC
-  - GCM
   - AES
   - API
+  - AWS
+  - CBC
+  - CEO
   - CLI
   - CPU
+  - CSS
+  - CSV
   - DNS
+  - ECDSA
+  - FAQ
+  - GCM
+  - GPU
+  - HMAC
   - HTML
   - HTTP
   - HTTPS
   - JSON
+  - JWT
+  - LLM
+  - MDX
   - MFA
+  - PDF
+  - POL
+  - RAM
   - REST
+  - RSA
   - SDK
-  - SSH
-  - URL
-  - YAML
-  - CEO
+  - SEC
   - SEV
+  - SHA
+  - SMS
+  - SOP
+  - SQL
+  - SSH
+  - SSL
+  - SSO
+  - STD
+  - TCP
+  - TLS
+  - UDP
+  - URL
+  - USB
+  - UTC
+  - UTF
+  - VPN
+  - XML
+  - YAML

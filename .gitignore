@@ -25,3 +25,4 @@ node_modules*:Zone.Identifier
 static/resume/*.pdf
 *Zone.Identifier
 *:Zone.Identifier
+/static/docs/

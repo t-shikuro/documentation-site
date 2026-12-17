@@ -1,3 +1,5 @@
+# Zero-dependency CLI utility for bulk literal or regex text replacements across
+# docs and config files, supporting dry-run previews and frontmatter protection.
 #!/usr/bin/env python3
 """
 ShinCore Docs-as-Code Bulk Refactoring CLI

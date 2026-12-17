@@ -1,3 +1,8 @@
+/**
+ * generate-llms-txt.js
+ * Strips JSX/MDX boilerplate at build time to output `/llms.txt` (structured index)
+ * and `/llms-full.txt` (complete plain-text corpus) for LLM and RAG ingestion.
+ */
 const fs = require('fs');
 const path = require('path');
 

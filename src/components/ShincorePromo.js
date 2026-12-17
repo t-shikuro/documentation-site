@@ -1,10 +1,15 @@
+/**
+ * ShincorePromo.js
+ * Interactive 5-scene terminal showcase cycling through ShinCore's core architecture,
+ * Vale CI linting, Python CLI checks, API sandbox, and AI corpus generation.
+ */
 import React, { useState, useEffect } from 'react';
 import styles from './ShincorePromo.module.css';
 
 const SCENES = [
   {
     kicker: 'Enterprise Systems & Technical Documentation',
-    headline: 'ShinCore Technologies',
+    headline: 'Interactive Architecture Tour',
     subtext:
       'A simulated enterprise environment showcasing user-intent information architecture, structured content, and Docs-as-Code engineering. Every guide, runbook, and reference is built to streamline complex workflows and reduce cognitive load.',
     code: '$ shincore-cli status --env=enterprise\n✓ Information Architecture & Docs-as-Code Pipelines: ACTIVE',

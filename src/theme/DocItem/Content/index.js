@@ -1,3 +1,10 @@
+/**
+ * DocItem/Content/index.js (Swizzled Wrapper)
+ * Wraps Docusaurus's default doc content view to render:
+ * - Diátaxis / user-intent mode badge from frontmatter (`doc_type`)
+ * - Developer & AI quick-action toolbar (`Copy as Markdown`, `Raw .md`, `Copy AI Prompt`, `llms.txt`, `llms-full.txt`)
+ * - Top and bottom role-based `<JourneyStepper />` navigation bars
+ */
 import React, { useState } from 'react';
 import Content from '@theme-original/DocItem/Content';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -50,10 +57,15 @@ const DOC_TYPE_STYLES = {
 };
 
 export default function ContentWrapper(props) {
-  const [copied, setCopied] = useState(false);
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [copiedMd, setCopiedMd] = useState(false);
   const llmsTxtUrl = useBaseUrl('/llms.txt');
   const llmsFullUrl = useBaseUrl('/llms-full.txt');
-  const { frontMatter } = useDoc();
+  const { frontMatter, metadata } = useDoc();
+
+  // Compute raw .md route matching export-agent-formats.js
+  const cleanPermalink = metadata.permalink.replace(/\/$/, '');
+  const rawMdUrl = `${cleanPermalink}.md`;
 
   const rawType = frontMatter?.doc_type;
   const badgeConfig = rawType
@@ -68,8 +80,30 @@ export default function ContentWrapper(props) {
   const handleCopyPrompt = () => {
     const promptText = `Read the ShinCore documentation corpus at ${window.location.origin}${llmsFullUrl} and answer questions about: ${window.location.href}`;
     navigator.clipboard.writeText(promptText);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopiedPrompt(true);
+    setTimeout(() => setCopiedPrompt(false), 2000);
+  };
+
+  const handleCopyMarkdown = async () => {
+    try {
+      const res = await fetch(rawMdUrl);
+      const mdText = res.ok
+        ? await res.text()
+        : `# ${metadata.title}\n\n${document.querySelector('.theme-doc-markdown')?.innerText || ''}`;
+
+      await navigator.clipboard.writeText(mdText);
+      setCopiedMd(true);
+      if (typeof window !== 'undefined' && window.goatcounter?.count) {
+        window.goatcounter.count({
+          path: `copy-markdown:${metadata.id}`,
+          title: 'Copy as Markdown',
+          event: true,
+        });
+      }
+      setTimeout(() => setCopiedMd(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy markdown:', err);
+    }
   };
 
   return (
@@ -111,12 +145,40 @@ export default function ContentWrapper(props) {
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
-            gap: '0.5rem',
+            gap: '0.45rem',
           }}
         >
-          <span style={{ color: 'var(--ifm-color-emphasis-600)', marginRight: '0.25rem' }}>
-            AI / RAG Ready:
-          </span>
+          <button
+            type="button"
+            onClick={handleCopyMarkdown}
+            style={{
+              background: 'rgba(56, 189, 248, 0.1)',
+              border: '1px solid rgba(56, 189, 248, 0.35)',
+              color: '#38bdf8',
+              borderRadius: '6px',
+              padding: '2px 10px',
+              cursor: 'pointer',
+              fontWeight: 500,
+            }}
+          >
+            {copiedMd ? '✓ Copied Markdown' : 'Copy as Markdown'}
+          </button>
+
+          <a
+            href={rawMdUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              border: '1px solid var(--ifm-color-emphasis-300)',
+              borderRadius: '6px',
+              padding: '2px 10px',
+              color: 'var(--ifm-color-emphasis-800)',
+              textDecoration: 'none',
+            }}
+          >
+            Raw .md ↗
+          </a>
+
           <button
             type="button"
             onClick={handleCopyPrompt}
@@ -130,8 +192,9 @@ export default function ContentWrapper(props) {
               fontWeight: 500,
             }}
           >
-            {copied ? '✓ Copied AI Prompt' : 'Copy AI Prompt'}
+            {copiedPrompt ? '✓ Copied AI Prompt' : 'Copy AI Prompt'}
           </button>
+
           <a
             href={llmsTxtUrl}
             target="_blank"
@@ -146,6 +209,7 @@ export default function ContentWrapper(props) {
           >
             llms.txt ↗
           </a>
+
           <a
             href={llmsFullUrl}
             target="_blank"

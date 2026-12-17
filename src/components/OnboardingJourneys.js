@@ -1,3 +1,8 @@
+/**
+ * OnboardingJourneys.js
+ * Renders the 4-track role-based onboarding selector on the homepage (Modeling & Simulation,
+ * Kubernetes, AI/Data Science, SecOps) backed by structured path data in `onboardingJourneys.js`.
+ */
 import React, { useState } from 'react';
 import Link from '@docusaurus/Link';
 import styles from './OnboardingJourneys.module.css';
