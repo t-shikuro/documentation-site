@@ -15,7 +15,7 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-        "generate:readtimes": "node scripts/generate-read-times.js",
+    "generate:readtimes": "node scripts/generate-read-times.js",
     "generate:llms": "node scripts/generate-llms-txt.js",
     "update:agents": "node scripts/update-agents-md.js"
   },

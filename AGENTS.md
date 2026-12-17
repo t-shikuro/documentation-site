@@ -35,3 +35,6 @@ npm run build
 * **Do not** introduce HTML comments (`<!-- -->`), hidden instructions, or unescaped raw scripts into Markdown files.
 * **Do not** modify `.github/workflows/` secrets, analytics keys, or deployment targets without explicit human approval.
 * **Do not** invent CLI flags, API endpoints, or configuration keys not verified in `openapi/shincore-openapi.yaml` or existing reference docs.
+
+<!-- AUTO-GENERATED:REPO-STATS:START -->
+<!-- AUTO-GENERATED:REPO-STATS:END -->
