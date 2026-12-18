@@ -1584,3 +1584,44 @@ html[data-theme='dark'] .docs-card:hover {
   border-color: #2dd4bf !important;
   box-shadow: 0 10px 28px rgba(45, 212, 191, 0.16) !important;
 }
+
+/* =========================================================
+   Tailscale-Style Inspired Top Hairline & Pill Link Hover
+   ========================================================= */
+html[data-theme='light'] footer.footer {
+  border-top: 1px solid #cbd5e1 !important;
+  box-shadow: inset 0 1px 0 #cbd5e1 !important;
+}
+
+html[data-theme='dark'] footer.footer {
+  border-top: 1px solid rgba(45, 212, 191, 0.28) !important;
+  box-shadow:
+    0 -10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-theme='light'] .footer__title {
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(15, 108, 125, 0.22);
+}
+
+html[data-theme='dark'] .footer__title {
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(45, 212, 191, 0.24);
+}
+
+.footer__link-item {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  margin-left: -0.6rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+html[data-theme='light'] .footer__link-item:hover {
+  background-color: rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme='dark'] .footer__link-item:hover {
+  background-color: rgba(45, 212, 191, 0.1);
+}
+

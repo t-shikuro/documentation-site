@@ -1,3 +1,14 @@
+- version: "2.1.0"
+  date: "2026-12-17"
+  added:
+    - "Added build-time raw Markdown endpoints (`/docs/<slug>.md` and `index.md`) alongside a structured `/docs-index.json` manifest (`scripts/export-agent-formats.js`) for AI agents and search indexing."
+    - "Upgraded the per-page developer toolbar (`src/theme/DocItem/Content/index.js`) with icon-enhanced `Copy as Markdown` and self-contained `Copy AI Prompt` buttons wired to GoatCounter telemetry."
+    - "Added a theme-adaptive page helpfulness widget (`Was this page helpful?` in `src/theme/DocItem/Footer/index.js`) logging per-page Yes/No feedback events to GoatCounter."
+    - "Published `AGENTS.md` at the repository root to govern AI coding assistants with explicit build gates, frontmatter schemas, and Vale style guardrails."
+  changed:
+    - "Unified the site's primary CTA palette (`#0f766e` to `#14b8a6` teal-emerald), right-pane Table of Contents scroll-spy highlight, and dual-theme footer styling across Light and Dark modes."
+    - "Added `bash`, `json`, `yaml`, `python`, `hcl`, and `docker` Prism syntax highlighting (`docusaurus.config.js`) and full Git commit history (`fetch-depth: 0`) for accurate production page timestamps."
+    - "Expanded `ControlledVocabulary.yml` with technical platform capitalization rules (`Kubernetes`, `Docusaurus`, `GitHub`, `OpenAPI`, `OAuth`, `YAML`, `JSON`) while excluding file paths and frontmatter slugs."
 - version: "2.0.0"
   date: "2026-12-18"
   added:

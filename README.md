@@ -13,7 +13,7 @@ An enterprise technical writing and information architecture portfolio built wit
 * **User-Intent Information Architecture & Dark-Mode DX:** Content is organized by user task and operational mode across lowercase kebab-case directories (`how-to-guides`, `operational-workflows`, `reference`, `security-governance`) rather than internal team structures, paired with a dark-mode default UI (`colorMode.defaultMode: 'dark'`) tailored for developer ergonomics.
 * **Role-Based Onboarding Journeys & Guided Steppers:** Features a 4-track interactive homepage selector (`OnboardingJourneys.js`) and sticky per-page progress navigation (`JourneyStepper.js`) guiding Modeling & Simulation, Kubernetes, AI/Data Science, and SecOps engineers from initial setup to production workflows.
 * **Spec-Driven REST API & Interactive API Playground:** Includes a machine-readable OpenAPI `3.1.0` specification (`static/api/shincore-openapi.yaml`), multi-language endpoint documentation (`cURL`, `Python`, `JavaScript`) using synchronized Docusaurus `<Tabs>`, a 5-minute developer quickstart with HTTP troubleshooting tables, and an interactive **API Playground** (`/api-explorer` via `@scalar/docusaurus`) backed by a live Postman sandbox mock server.
-* **Build-Time AI & RAG Readiness (`llms.txt` & `llms-full.txt`):** Runs `scripts/generate-llms-txt.js` during every build to strip MDX imports and JSX boilerplate, generating a structured Markdown index (`/llms.txt`) and complete plain-text documentation corpus (`/llms-full.txt`) for AI coding assistants and RAG retrieval pipelines.
+* **Agent-Ready Documentation & Build-Time AI Corpora (`llms.txt`, `docs-index.json`, Raw `.md` & `AGENTS.md`):** Runs `scripts/generate-llms-txt.js` and `scripts/export-agent-formats.js` at build time to publish `/llms.txt`, `/llms-full.txt`, a structured `/docs-index.json` manifest (with headings, routes, and frontmatter metadata), and clean raw `.md` endpoints for every doc route—paired with a root `AGENTS.md` instruction file governing AI coding assistants.
 * **Automated Prose & Vocabulary Governance (`Vale` CI/CD):** Every push and pull request runs `errata-ai/vale-action` against custom `.vale/styles/ShinCore/` rules, enforcing active voice, sentence-length limits (`<= 30 words`), controlled vocabulary (*allowlist*, *blocklist*, *MFA*, *TLS 1.3*), and domain-specific spelling before deployment.
 * **Zero-Dependency Python CLI Tooling (`scripts/`):**
   * **Structural & Link Validator (`scripts/validate_docs.py`):** Runs in CI/CD to enforce mandatory YAML frontmatter metadata (`title`, `description`) and verify relative paths, Docusaurus `/docs/` routes, JSX `<Link>` targets, and `#heading` anchor slugs.
@@ -22,7 +22,7 @@ An enterprise technical writing and information architecture portfolio built wit
   * **Automated Release Notes (`src/data/releases.yaml`):** Parsed at build time via `yaml-loader` to render a versioned, accessible changelog at `/release-notes` without duplicating JSX.
   * **Interactive Enterprise Glossary (`src/data/glossary_terms.json`):** Powers a full A–Z searchable reference with `#term-` deep-link anchors, acronym-first search ranking, and single-row domain category filters.
   * **Single-Source Resume & CI PDF Build (`src/data/resume.md`):** Renders directly as a web page at `/resume` and compiles automatically into a downloadable PDF (`static/resume/Ted_Shin_Resume.pdf`) via `md-to-pdf` during GitHub Actions builds.
-* **Version-Controlled Diagrams & Privacy-First Telemetry:** Embeds theme-aware Light/Dark `Mermaid.js` architecture diagrams and escalation flowcharts directly in Markdown, alongside cookieless SPA route and conversion tracking (`src/theme/Root.js` + GoatCounter) for PDF downloads, API Playground launches, and outbound links.
+* **Version-Controlled Diagrams & Privacy-First Telemetry:** Embeds theme-aware Light/Dark `Mermaid.js` architecture diagrams and escalation flowcharts directly in Markdown, alongside cookieless SPA route, conversion, and page-level feedback tracking (`src/theme/Root.js`, `DocItem/Content/index.js`, and `DocItem/Footer/index.js` + GoatCounter) for Copy-as-Markdown, self-contained AI prompts, helpfulness votes, PDF downloads, and API Playground launches.
 
 ---
 
@@ -69,6 +69,7 @@ documentation-site/
 ├── scripts/
 │   ├── doc_migrator.py               # Zero-dependency Python CLI for dry-run-safe bulk Markdown/config refactoring
 │   ├── validate_docs.py              # Zero-dependency Python CLI for YAML frontmatter, link, & heading anchor validation
+│   ├── export-agent-formats.js       # Build-time exporter generating static/docs-index.json & raw .md routes
 │   ├── generate-read-times.js        # Automated reading-time estimator generating src/data/readTimes.json
 │   └── generate-llms-txt.js          # Build-time generator compiling static/llms.txt and static/llms-full.txt
 ├── src/
@@ -78,12 +79,16 @@ documentation-site/
 │   ├── pages/                        # Custom React landing page, Release Notes view, Resume view, & Contact page
 │   └── theme/
 │       ├── Root.js                   # Client-side router, search-bar telemetry, & conversion tracking for GoatCounter
-│       └── DocItem/Content/index.js  # Per-page AI/RAG quick-action bar (Copy AI Prompt, llms.txt, llms-full.txt)
+│       └── DocItem/
+│           ├── Content/index.js      # Per-page action toolbar (Copy as Markdown, self-contained AI Prompt, llms.txt)
+│           └── Footer/index.js       # Page-level helpfulness feedback widget wired to GoatCounter telemetry
 ├── static/
 │   ├── api/shincore-openapi.yaml     # Machine-readable OpenAPI 3.1.0 specification
 │   ├── img/                          # Brand assets, SVG badges, & social preview cards
+│   ├── docs-index.json               # Build-time structured JSON corpus manifest for AI agents & search indexing
 │   ├── llms.txt & llms-full.txt      # Auto-generated AI/RAG knowledge index and full plain-text corpus
 │   └── resume/                       # CI-compiled downloadable PDF resume output directory
+├── AGENTS.md                         # Open-standard AI coding agent instructions, build gates, & style guardrails
 ├── docker-compose.yml                # Containerized local Docusaurus development environment
 ├── docusaurus.config.js              # Site configuration, Scalar API playground, Mermaid, & custom Webpack plugins
 └── LICENSE                           # All Rights Reserved portfolio license

@@ -229,7 +229,7 @@ const config = {
         {
           title: 'Connect',
           items: [
-            { label: 'Contact Me', to: '/contact' },
+            { label: 'Resume & Bio', to: '/resume' },
             { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ted-s-723a2b95/' },
             { label: 'GitHub Repository', href: 'https://github.com/t-shikuro/documentation-site' },
             { label: 'CI / Build Status', href: 'https://github.com/t-shikuro/documentation-site/actions' },
