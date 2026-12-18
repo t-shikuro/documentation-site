@@ -9,9 +9,10 @@ info:
     and revoke exposed service tokens programmatically.
 
     ### Getting Started
-    * **Interactive Sandbox:** Select **Interactive Portfolio Sandbox** in the server dropdown and click **Test Request** on any endpoint to execute live mock calls without local setup.
+    * **Interactive Schema Explorer:** Inspect request parameters, JSON response payloads, and auto-generated code snippets across `cURL`, Python, JavaScript, and Go directly in the browser.
     * **Step-by-Step Walkthrough:** Follow the [API Quickstart Guide](/documentation-site/docs/how-to-guides/quickstart-threat-telemetry-api) for end-to-end `cURL` examples and error recovery steps.
     * **Rate Limits:** Read endpoints (`GET`) allow **120 requests/minute**; mutation endpoints (`POST`) allow **30 requests/minute**. Exceeding either tier returns `429 Too Many Requests` with a `Retry-After` header.
+
   contact:
     name: ShinCore Documentation Architecture
     url: https://t-shikuro.github.io/documentation-site/
@@ -50,7 +51,6 @@ paths:
         2. Cross-reference the returned `host_id` and `rule_name` against the [Security Incident Triage Runbook](/documentation-site/docs/operational-workflows/incident-triage-escalation-runbook).
         3. Call `POST /hosts/{host_id}/quarantine` to contain confirmed malicious endpoints while preserving forensic SSH access.
 
-        > **Sandbox Tip:** Enter any placeholder Bearer token (such as `shincore_demo_token`) and select **Test Request** to inspect a live `200 OK` JSON response.
       operationId: listSecurityAlerts
       parameters:
         - name: severity
@@ -208,7 +208,7 @@ components:
       bearerFormat: JWT
       description: Scoped OAuth 2.0 Bearer token retrieved from `vault.shincore.internal` (24-hour TTL).
 
-    schemas:
+  schemas:
     SecurityAlert:
       type: object
       required:

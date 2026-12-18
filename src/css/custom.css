@@ -1625,3 +1625,21 @@ html[data-theme='dark'] .footer__link-item:hover {
   background-color: rgba(45, 212, 191, 0.1);
 }
 
+/* =========================================================
+   Transparent Centered Footer Shield Watermark
+   ========================================================= */
+.footer__logo {
+  width: 48px !important;
+  height: 48px !important;
+  opacity: 0.8;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal !important;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer__logo:hover {
+  opacity: 1;
+  transform: scale(1.04);
+}

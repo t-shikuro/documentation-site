@@ -87,6 +87,7 @@ const config = {
           darkMode: true,
           showSidebar: true,
           hideModels: false,
+          hideTestRequestButton: true,
           defaultOpenAllTags: true,
         },
       },
@@ -206,6 +207,15 @@ const config = {
     },
 
     footer: {
+      style: 'dark',
+      logo: {
+        alt: 'ShinCore Technologies Logo',
+        src: 'img/raw-logo.png',
+        href: '/',
+        width: 48,
+        height: 48,
+      },
+
       links: [
         {
           title: 'Documentation',
