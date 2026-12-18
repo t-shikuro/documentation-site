@@ -77,20 +77,56 @@ export default function ContentWrapper(props) {
       }
     : null;
 
-  const handleCopyPrompt = () => {
-    const promptText = `Read the ShinCore documentation corpus at ${window.location.origin}${llmsFullUrl} and answer questions about: ${window.location.href}`;
-    navigator.clipboard.writeText(promptText);
-    setCopiedPrompt(true);
-    setTimeout(() => setCopiedPrompt(false), 2000);
+    // embeds the raw Markdown of the current page inside the prompt alongside the llms.txt index URL and ensure index routes serve clean Markdown rather hitting the DOM fallback.
+      const fetchPageMarkdown = async () => {
+    const candidates = [rawMdUrl, `${cleanPermalink}/index.md`];
+    for (const url of candidates) {
+      const res = await fetch(url);
+      if (res.ok) {
+        const text = await res.text();
+        if (!text.trimStart().startsWith('<!DOCTYPE') && !text.trimStart().startsWith('<html')) {
+          return text.trim();
+        }
+      }
+    }
+    const domText = document.querySelector('.theme-doc-markdown')?.innerText || '';
+    return `# ${metadata.title}\n\n${domText}`.trim();
+  };
+
+  const handleCopyPrompt = async () => {
+    try {
+      const pageMd = await fetchPageMarkdown();
+      const promptText = [
+        `You are a technical assistant for ShinCore Technologies.`,
+        `Full documentation index: ${window.location.origin}${llmsTxtUrl}`,
+        `Full RAG corpus: ${window.location.origin}${llmsFullUrl}`,
+        `Current page (${window.location.href}):`,
+        ``,
+        `---`,
+        pageMd,
+        `---`,
+        ``,
+        `Answer my questions using the ShinCore documentation above and cite specific commands, flags, or policy IDs.`,
+      ].join('\n');
+
+      await navigator.clipboard.writeText(promptText);
+      setCopiedPrompt(true);
+      if (typeof window !== 'undefined' && window.goatcounter?.count) {
+        window.goatcounter.count({
+          path: `copy-ai-prompt:${metadata.id}`,
+          title: 'Copy AI Prompt',
+          event: true,
+        });
+      }
+      setTimeout(() => setCopiedPrompt(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy AI prompt:', err);
+    }
   };
 
   const handleCopyMarkdown = async () => {
     try {
-      const res = await fetch(rawMdUrl);
-      const mdText = res.ok
-        ? await res.text()
-        : `# ${metadata.title}\n\n${document.querySelector('.theme-doc-markdown')?.innerText || ''}`;
-
+      const mdText = await fetchPageMarkdown();
       await navigator.clipboard.writeText(mdText);
       setCopiedMd(true);
       if (typeof window !== 'undefined' && window.goatcounter?.count) {
@@ -105,8 +141,8 @@ export default function ContentWrapper(props) {
       console.error('Failed to copy markdown:', err);
     }
   };
-
-  return (
+  
+    return (
     <>
       <div
         style={{
@@ -140,7 +176,7 @@ export default function ContentWrapper(props) {
           </span>
         )}
 
-        <div
+                <div
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -151,46 +187,31 @@ export default function ContentWrapper(props) {
           <button
             type="button"
             onClick={handleCopyMarkdown}
-            style={{
-              background: 'rgba(56, 189, 248, 0.1)',
-              border: '1px solid rgba(56, 189, 248, 0.35)',
-              color: '#38bdf8',
-              borderRadius: '6px',
-              padding: '2px 10px',
-              cursor: 'pointer',
-              fontWeight: 500,
-            }}
+            className={`doc-action-btn ${copiedMd ? 'doc-action-btn--copied' : ''}`}
           >
-            {copiedMd ? '✓ Copied Markdown' : 'Copy as Markdown'}
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            {copiedMd ? 'Copied Markdown' : 'Copy as Markdown'}
           </button>
 
           <button
             type="button"
             onClick={handleCopyPrompt}
-            style={{
-              background: 'rgba(45, 212, 191, 0.1)',
-              border: '1px solid rgba(45, 212, 191, 0.35)',
-              color: '#2dd4bf',
-              borderRadius: '6px',
-              padding: '2px 10px',
-              cursor: 'pointer',
-              fontWeight: 500,
-            }}
+            className={`doc-action-btn ${copiedPrompt ? 'doc-action-btn--copied' : ''}`}
           >
-            {copiedPrompt ? '✓ Copied AI Prompt' : 'Copy AI Prompt'}
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
+            </svg>
+            {copiedPrompt ? 'Copied AI Prompt' : 'Copy AI Prompt'}
           </button>
 
           <a
             href={llmsTxtUrl}
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              border: '1px solid var(--ifm-color-emphasis-300)',
-              borderRadius: '6px',
-              padding: '2px 10px',
-              color: 'var(--ifm-color-emphasis-800)',
-              textDecoration: 'none',
-            }}
+            className="doc-action-btn"
           >
             llms.txt ↗
           </a>
@@ -203,3 +224,4 @@ export default function ContentWrapper(props) {
     </>
   );
 }
+

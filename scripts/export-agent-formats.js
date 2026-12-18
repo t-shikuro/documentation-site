@@ -74,16 +74,31 @@ function run() {
     const titleHeader = meta.title && !body.startsWith('# ') ? `# ${meta.title}\n\n` : '';
     const cleanMarkdown = `${titleHeader}${body}\n`;
 
-    // 1. Always mirror to static/docs/<slug>.md so both dev server and build serve raw .md URLs
+        // 1. Always mirror to static/docs/<slug>.md so both dev server and build serve raw .md URLs
     const staticMdTarget = path.join(STATIC_DIR, 'docs', `${slugPath}.md`);
     fs.mkdirSync(path.dirname(staticMdTarget), { recursive: true });
     fs.writeFileSync(staticMdTarget, cleanMarkdown, 'utf8');
+
+    // If source is an index file (e.g., docs/index.mdx or docs/how-to-guides/index.mdx),
+    // also write <dir>/index.md so `${cleanPermalink}/index.md` resolves directly
+    const isIndexFile = /(^|\/)index\.(md|mdx)$/.test(relPath);
+    if (isIndexFile) {
+      const indexTarget = path.join(STATIC_DIR, 'docs', dirPart === '.' ? 'index.md' : `${dirPart}/index.md`);
+      fs.mkdirSync(path.dirname(indexTarget), { recursive: true });
+      fs.writeFileSync(indexTarget, cleanMarkdown, 'utf8');
+    }
 
     // 2. Also mirror directly into build/docs/<slug>.md if build/ exists
     if (fs.existsSync(BUILD_DIR)) {
       const buildMdTarget = path.join(BUILD_DIR, 'docs', `${slugPath}.md`);
       fs.mkdirSync(path.dirname(buildMdTarget), { recursive: true });
       fs.writeFileSync(buildMdTarget, cleanMarkdown, 'utf8');
+
+      if (isIndexFile) {
+        const buildIndexTarget = path.join(BUILD_DIR, 'docs', dirPart === '.' ? 'index.md' : `${dirPart}/index.md`);
+        fs.mkdirSync(path.dirname(buildIndexTarget), { recursive: true });
+        fs.writeFileSync(buildIndexTarget, cleanMarkdown, 'utf8');
+      }
     }
 
     indexEntries.push({
