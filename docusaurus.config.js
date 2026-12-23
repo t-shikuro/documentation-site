@@ -82,7 +82,7 @@ const config = {
         configuration: {
           // Must include baseUrl ('/documentation-site/api/shincore-openapi.yaml') so GitHub Pages resolves the static asset
           url: '/documentation-site/api/shincore-openapi.yaml',
-          theme: 'kepler',
+          theme: 'kepler',s
           layout: 'modern',
           darkMode: true,
           showSidebar: true,

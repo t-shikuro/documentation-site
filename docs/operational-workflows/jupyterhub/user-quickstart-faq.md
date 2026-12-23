@@ -28,9 +28,14 @@ last_reviewed: 2026-12-11
 
 1. Navigate to `https://jupyterhub.shincore.internal` and sign in using your **ShinCore SSO** credentials and phishing-resistant **MFA** (see [Enterprise Password & Cryptographic Key Management Policy](/docs/security-governance/enterprise-password-key-management-policy#22-multi-factor-authentication-mfa)).
 2. On the **Server Options** screen, select the compute profile that matches your workload:
-   * **Standard Data Science (`4 vCPU, 16 GB RAM`):** Recommended for exploratory data analysis, SQL/Parquet queries, and CPU-based scikit-learn models. Starts in under **15 seconds**.
-   * **AI & Embedding Compute (`8 vCPU, 32 GB RAM, 1x NVIDIA T4`):** Recommended for transformer fine-tuning, vector embedding generation, and PyTorch GPU workloads. May take up to **3 minutes** if the cluster scales a new GPU node.
+   * **Standard Data Science (`4 vCPU`, `16 GB RAM`):** Recommended for exploratory data analysis, SQL/Parquet queries, and CPU-based scikit-learn models. Starts in under **15 seconds**.
+   * **AI & Embedding Compute (`8 vCPU`, `32 GB RAM`, `1x NVIDIA T4`):** Recommended for transformer fine-tuning, vector embedding generation, and PyTorch GPU workloads. May take up to **3 minutes** if the cluster scales a new GPU node.
+
+   ![Profile picker showing CPU and GPU cards](/img/jupyterhub/server-options.jpg)
+
 3. Select **Start** to provision your workspace. Once JupyterLab loads, open a **Terminal** or **Python 3 (ipykernel)** notebook from the Launcher tab.
+
+   ![Workspace Launcher showing notebook and shell tiles](/img/jupyterhub/launcher-view.jpg)
 
 ---
 
@@ -42,13 +47,18 @@ Your workspace mounts a dedicated **50 GiB** Persistent Volume Claim (PVC) at `/
 Files written outside `/home/jovyan` (such as `/tmp` or system `/opt` directories) reside on the ephemeral container filesystem and are permanently erased whenever your server stops or restarts.
 :::
 
+![JupyterLab workspace storage boundaries comparing the persistent 50 GiB PVC at /home/jovyan, read-only /home/jovyan/shared-data, and ephemeral /tmp and /opt paths](/img/jupyterhub/workspace-storage-boundaries.jpg)
+
 ### Install Persistent Python Packages
+
 Packages installed with standard `pip install` into the system environment reset when your workspace restarts. To persist custom libraries across sessions, create a dedicated Conda environment inside `/home/jovyan`:
 
 ```bash
 conda create --prefix /home/jovyan/.conda/envs/nlp-project python=3.11 ipykernel -y
 /home/jovyan/.conda/envs/nlp-project/bin/python -m ipykernel install --user --name nlp-project --display-name "Python (nlp-project)"
 ```
+
+![JupyterLab Launcher Notebook section showing the highlighted Python (nlp-project) custom Conda kernel tile alongside Python 3 (ipykernel) and Bash](/img/jupyterhub/custom-conda-kernel.jpg)
 
 Refresh your browser tab—**Python (nlp-project)** now appears as a selectable kernel in the JupyterLab Launcher.
 
@@ -85,8 +95,12 @@ Your JupyterLab server continues running background training jobs and notebook c
 ### Will stopping my server delete my notebooks or data?
 No. Selecting **File -> Hub Control Panel -> Stop My Server** terminates only the compute container while preserving your `/home/jovyan` persistent volume intact. When you start your server again, all files and custom Conda environments inside `/home/jovyan` remain available.
 
+![ShinCore JupyterHub Control Panel highlighting the Stop My Server button with a numbered coral-red callout and noting that /home/jovyan persists on stop](/img/jupyterhub/hub-control-panel-stop.jpg)
+
 ### How do I switch from a CPU profile to a GPU profile?
 You cannot resize compute resources on an active pod. Stop your current server from **File -> Hub Control Panel -> Stop My Server**, return to the **Server Options** menu, and start a new workspace using the **AI & Embedding Compute** profile.
 
 ### Where can I get help if my workspace fails to start or my kernel crashes?
 Review the [Troubleshooting JupyterHub Workspace & Kernel Errors](./troubleshooting-workspaces.md) guide for step-by-step resolutions to `Pending` GPU timeouts, `OOMKilled` kernel restarts, and full storage volumes.
+
+![Quick triage reference card comparing Pending GPU Spawn Timeout, OOMKilled Kernel Restart, and Disk Full PVC Quota Reached with root causes and fixes](/img/jupyterhub/workspace-error-triage.jpg)

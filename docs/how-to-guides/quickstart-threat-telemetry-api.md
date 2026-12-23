@@ -16,7 +16,7 @@ last_reviewed: 2026-12-11
 | **Document ID** | `GUIDE-API-001` |
 | **Target Audience** | Security Engineers, Security Orchestration, Automation, and Response (SOAR) Developers, Platform Integrators |
 | **Estimated Time** | 5 Minutes |
-| **OpenAPI Specification** | [Download `shincore-openapi.yaml` (v1.8.0)](pathname:///api/shincore-openapi.yaml) |
+| **OpenAPI Specification** | [Download `shincore-openapi.yaml` (v1.9.0)](pathname:///api/shincore-openapi.yaml) |
 
 ---
 

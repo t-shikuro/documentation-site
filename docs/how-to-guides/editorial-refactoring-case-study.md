@@ -21,15 +21,17 @@ This case study demonstrates how **ShinCore Technologies** audits and refactors 
 
 Before rewriting the draft, the technical writer evaluates the source text across five quality dimensions:
 
+<!-- vale off -->
+
 | Quality Dimension | Raw Draft Issue | Refactoring Action |
 | :--- | :--- | :--- |
 | **Structure & Chunking** | Single 180-word wall of text combining background, prerequisites, commands, and rollback steps. | Separate into scannable sections: **Prerequisites**, numbered **Procedure**, and **Verification**. |
 | **Voice & Clarity** | Heavy passive voice (*"should be verified"*, *"is executed by"*), obscuring who performs each action. | Rewrite every step in direct, imperative **active voice** (*"Run"*, *"Verify"*, *"Confirm"*). |
 | **Safety & Risk Visibility** | Critical production impact warning is buried at the end of a long paragraph. | Surface high-risk consequences at the top using a Docusaurus `:::warning` admonition. |
-<!-- vale off -->
 | **Controlled Vocabulary** | Uses non-standard terms (*"whitelist"*, *"2FA"*, *"SSL"*, *"click on"*). | Enforce ShinCore Controlled Vocabulary (**allowlist**, **MFA**, **TLS 1.3**, **select**). |
-<!-- vale on -->
 | **Command Formatting** | Inline commands mixed into prose without copyable code blocks or expected output. | Isolate commands in fenced `bash` blocks with annotated flags and verification checks. |
+
+<!-- vale on -->
 
 ---
 
@@ -60,13 +62,13 @@ Here is the refactored procedure published to the **ShinCore Operational Workflo
 > :::
 >
 > #### Prerequisites
-
+>
 > * Your jump-host SSH key is registered on the `bastion.shincore.internal` **allowlist**.
 > * You have signed in to the jump host using phishing-resistant **MFA**.
 > * You hold read permissions for `secret/tel-gw/prod` in **ShinCore Vault**.
 >
 > #### Procedure
-
+>
 > 1. Sign in to `bastion.shincore.internal` and open an SSH session to `tel-gw-01.shincore.internal`.
 > 2. Retrieve the updated certificate bundle from Vault and write it to the gateway certificate directory:
 >
@@ -83,13 +85,16 @@ Here is the refactored procedure published to the **ShinCore Operational Workflo
 >
 >    Confirm the output displays `syntax is ok` and `test is successful`.
 >
+>    ![Dark-slate SSH terminal on tel-gw-01 showing sudo nginx -t confirmation lines](/img/how-to-guides/tls-rotation-nginx-test.jpg)
+>
+>
 > 4. Reload `nginx` gracefully to apply the updated certificate without dropping active connections:
 >
 >    ```bash
 >    sudo systemctl reload nginx
 >    ```
 >
-> 5. Repeat Steps 1–4 on `tel-gw-02.shincore.internal`.
+> 5. Repeat Steps 1 to 4 on `tel-gw-02.shincore.internal`.
 >
 > #### Verification
 >
@@ -100,6 +105,8 @@ Here is the refactored procedure published to the **ShinCore Operational Workflo
 >    ```
 >
 > 2. Open the **Grafana TLS Certificate Monitor** dashboard, select **Production Gateways**, and confirm both hosts display a green `Valid (> 80 days)` status.
+>
+>    ![ShinCore Grafana TLS Certificate Monitor dashboard with numbered coral-red callouts on the Production Gateways dropdown and both Valid (> 80 days) status badges](/img/how-to-guides/grafana-tls-monitor.jpg)
 
 ---
 
@@ -109,4 +116,3 @@ Here is the refactored procedure published to the **ShinCore Operational Workflo
 * **Faster Execution Under Pressure:** Separating prerequisites, numbered steps, and verification checks eliminates back-and-forth reading during live maintenance windows.
 * **Reduced Operational Risk:** Moving the `systemctl reload` requirement into a top-level `:::warning` banner prevents accidental service restarts.
 * **Automated Style Compliance:** Enforcing [controlled vocabulary guidelines](../reference/style-guide.md#4-controlled-vocabulary-preferred-vs-avoided-terms) (*allowlist*, *MFA*, *TLS 1.3*, *select*) ensures the procedure passes CI/CD **Vale** linting checks and stays searchable across the portal.
-
