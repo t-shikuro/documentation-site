@@ -756,6 +756,8 @@ Use the CLI starter template to generate a working model project and execute a s
 
    Confirm the terminal outputs `✓ Trial 0 completed in 3.4s -> ./output/trial_0000.parquet`.
 
+   ![Dark-slate terminal session showing `shincore-cli` workspace quota verification, local single-seed smoke test output, and explicit `1.0.0` semantic version tag publishing](/img/how-to-guides/modeler-cli-smoke-test.jpg)
+
 ---
 
 ## 4. Publish Your Model Image and Run a Cluster Batch
@@ -1827,13 +1829,7 @@ The **ShinCore Distributed Simulation Engine** executes physics-based and Monte 
 
 ## 1. Distributed Simulation Execution Pipeline
 
-```mermaid
-flowchart LR
-    MANIFEST["<b>1. Scenario Manifest</b><br/>scenario-batch.yaml"] --> ORCH["<b>2. Orchestrator</b><br/>Argo Workflows"]
-    ORCH --> WORKERS["<b>3. Worker Pods</b><br/>10–250 Parallel Seeds"]
-    WORKERS --> STORE["<b>4. Object Store</b><br/>Parquet / HDF5"]
-    STORE --> ANALYTICS["<b>5. Analytics</b><br/>JupyterHub / Grafana"]
-```
+![Five-stage pipeline from scenario manifest to parallel worker pods and storage](/img/operational-workflows/distributed-sim-pipeline.jpg)
 
 Each simulation batch decomposes a parameterized scenario into independent random-seed trials, distributing compute across isolated worker containers and writing partitioned Parquet results to object storage upon completion.
 
@@ -1952,6 +1948,8 @@ Once all **500** trials reach `Succeeded` status, verify that the aggregated Par
    ✓ Verified 500 / 500 Parquet partitions (SHA-256 checksums matched)
    ✓ Wrote summary manifest: s3://shincore-sim-artifacts/orbital-link-v4/_manifest.json
    ```
+  
+   ![Terminal showing live trial progress and verified partition checksums](/img/operational-workflows/sim-batch-monitor-verify.jpg)
 
 2. Load the output dataset directly inside **ShinCore JupyterHub** (`/home/jovyan/shared-data/sim-artifacts/orbital-link-v4/`) to run statistical aggregation and confidence-interval plots.
 
@@ -2362,6 +2360,8 @@ print(f"Total partition files: {len(dataset.fragments)}")
 
 ## 3. Query Partitioned Datasets Out-of-Core with DuckDB
 
+![Out-of-core Parquet analytics comparison contrasting a naive full RAM load against bounded `DuckDB` and `PyArrow` scanning over `/home/jovyan/shared-data`](/img/jupyterhub/parquet-duckdb-memory.jpg)
+
 Use **DuckDB** to push column projections and `WHERE` filters down to the Parquet reader—processing millions of rows in seconds while keeping memory usage under `500 MB`.
 
 ```python
@@ -2409,6 +2409,8 @@ ax.set_ylabel("Trial Count")
 fig.tight_layout()
 fig.savefig("/home/jovyan/work/p95_latency_distribution.png", dpi=150)
 ```
+
+![Histogram of P95 link latency in milliseconds across Monte Carlo trials saved to `/home/jovyan/work/p95_latency_distribution.png`](/img/jupyterhub/p95-latency-distribution.jpg)
 
 ---
 
@@ -2461,6 +2463,8 @@ ShinCore publishes a clean, Markdown-formatted corpus (`/llms-full.txt`) at buil
 ## 2. Parse Semantic Chunks from `llms-full.txt`
 
 Because ShinCore enforces structured `H2` section boundaries and YAML metadata headers (see [AI & RAG Content Architecture](/docs/security-governance/structuring-docs-for-rag-ai-retrieval)), you can split `llms-full.txt` along document delimiters without losing source provenance.
+
+![Four-stage retrieval pipeline moving from `/llms-full.txt` H2 section chunks to L2-normalized `BAAI/bge-small-en-v1.5` 384-d embeddings](/img/jupyterhub/faiss-retrieval-pipeline.jpg)
 
 ```python
 
@@ -4456,16 +4460,9 @@ This standard defines mandatory authoring and information-architecture rules tha
 
 ## 2. How Documentation Structure Impacts RAG Accuracy
 
-```mermaid
-flowchart LR
-    MD["Structured Markdown +<br/>YAML Frontmatter"] --> CHUNK["Header-Aware Chunker<br/>(H2 / H3 Semantic Splits)"]
-    CHUNK --> META["Metadata Enrichment<br/>(doc_id, severity, system_scope)"]
-    META --> VEC["Vector Index<br/>(Hybrid Semantic + Keyword)"]
-    VEC --> RETRIEVE["Top-K Filtered Retrieval<br/>(Excludes Deprecated Docs)"]
-    RETRIEVE --> LLM["Grounded AI Response<br/>(Cited Runbook & CLI Steps)"]
-```
+![Six-stage diagram showing how `YAML` frontmatter, H2 and H3 semantic chunking, `doc_type` and `system_scope` metadata enrichment, hybrid vector indexing, `status: deprecated` filtering, and grounded runbook citations shape RAG accuracy](/img/security-governance/rag-structure-accuracy.jpg)
 
-When a documentation file relies on ambiguous pronouns, unlabelled tables, or buried caveats, a vector chunker separates the warning from the command—causing an AI assistant to recommend unsafe production steps.
+When a documentation file relies on ambiguous pronouns, unlabelled tables, or buried caveats, a chunking pipeline separates the warning from the command—causing an AI assistant to recommend unsafe production steps.
 
 ---
 

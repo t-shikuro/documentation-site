@@ -1656,7 +1656,11 @@ html[data-theme='dark'] .footer__link-item:hover {
 }
 
 /* settings for specific image height adjusted */
-.theme-doc-markdown p > img[src*='workspace-storage-boundaries'] {
+.theme-doc-markdown p > img[src*='workspace-storage-boundaries'],
+.theme-doc-markdown p > img[src*='parquet-duckdb-memory'],
+.theme-doc-markdown p > img[src*='faiss-retrieval-pipeline'],
+.theme-doc-markdown li p > img[src*='tls-rotation-nginx-test'],
+.theme-doc-markdown li p > img[src*='grafana-tls-monitor'] {
   width: auto;
   max-width: 100%;
   max-height: 700px;

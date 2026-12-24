@@ -45,6 +45,8 @@ ShinCore publishes a clean, Markdown-formatted corpus (`/llms-full.txt`) at buil
 
 Because ShinCore enforces structured `H2` section boundaries and YAML metadata headers (see [AI & RAG Content Architecture](/docs/security-governance/structuring-docs-for-rag-ai-retrieval)), you can split `llms-full.txt` along document delimiters without losing source provenance.
 
+![Four-stage retrieval pipeline moving from `/llms-full.txt` H2 section chunks to L2-normalized `BAAI/bge-small-en-v1.5` 384-d embeddings](/img/jupyterhub/faiss-retrieval-pipeline.jpg)
+
 ```python
 import re
 from pathlib import Path

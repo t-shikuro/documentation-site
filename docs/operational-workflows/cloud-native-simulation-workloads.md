@@ -26,13 +26,7 @@ The **ShinCore Distributed Simulation Engine** executes physics-based and Monte 
 
 ## 1. Distributed Simulation Execution Pipeline
 
-```mermaid
-flowchart LR
-    MANIFEST["<b>1. Scenario Manifest</b><br/>scenario-batch.yaml"] --> ORCH["<b>2. Orchestrator</b><br/>Argo Workflows"]
-    ORCH --> WORKERS["<b>3. Worker Pods</b><br/>10–250 Parallel Seeds"]
-    WORKERS --> STORE["<b>4. Object Store</b><br/>Parquet / HDF5"]
-    STORE --> ANALYTICS["<b>5. Analytics</b><br/>JupyterHub / Grafana"]
-```
+![Five-stage pipeline from scenario manifest to parallel worker pods and storage](/img/operational-workflows/distributed-sim-pipeline.jpg)
 
 Each simulation batch decomposes a parameterized scenario into independent random-seed trials, distributing compute across isolated worker containers and writing partitioned Parquet results to object storage upon completion.
 
@@ -151,6 +145,8 @@ Once all **500** trials reach `Succeeded` status, verify that the aggregated Par
    ✓ Verified 500 / 500 Parquet partitions (SHA-256 checksums matched)
    ✓ Wrote summary manifest: s3://shincore-sim-artifacts/orbital-link-v4/_manifest.json
    ```
+  
+   ![Terminal showing live trial progress and verified partition checksums](/img/operational-workflows/sim-batch-monitor-verify.jpg)
 
 2. Load the output dataset directly inside **ShinCore JupyterHub** (`/home/jovyan/shared-data/sim-artifacts/orbital-link-v4/`) to run statistical aggregation and confidence-interval plots.
 

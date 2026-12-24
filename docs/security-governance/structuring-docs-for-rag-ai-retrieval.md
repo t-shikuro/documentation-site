@@ -37,16 +37,9 @@ This standard defines mandatory authoring and information-architecture rules tha
 
 ## 2. How Documentation Structure Impacts RAG Accuracy
 
-```mermaid
-flowchart LR
-    MD["Structured Markdown +<br/>YAML Frontmatter"] --> CHUNK["Header-Aware Chunker<br/>(H2 / H3 Semantic Splits)"]
-    CHUNK --> META["Metadata Enrichment<br/>(doc_id, severity, system_scope)"]
-    META --> VEC["Vector Index<br/>(Hybrid Semantic + Keyword)"]
-    VEC --> RETRIEVE["Top-K Filtered Retrieval<br/>(Excludes Deprecated Docs)"]
-    RETRIEVE --> LLM["Grounded AI Response<br/>(Cited Runbook & CLI Steps)"]
-```
+![Six-stage diagram showing how `YAML` frontmatter, H2 and H3 semantic chunking, `doc_type` and `system_scope` metadata enrichment, hybrid vector indexing, `status: deprecated` filtering, and grounded runbook citations shape RAG accuracy](/img/security-governance/rag-structure-accuracy.jpg)
 
-When a documentation file relies on ambiguous pronouns, unlabelled tables, or buried caveats, a vector chunker separates the warning from the command—causing an AI assistant to recommend unsafe production steps.
+When a documentation file relies on ambiguous pronouns, unlabelled tables, or buried caveats, a chunking pipeline separates the warning from the command—causing an AI assistant to recommend unsafe production steps.
 
 ---
 
