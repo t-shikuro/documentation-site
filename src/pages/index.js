@@ -5,7 +5,7 @@ import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
 import React from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import ShincorePromo from '@site/src/components/ShincorePromo';
+// import ShincorePromo from '@site/src/components/ShincorePromo';
 import BadgesBar from '@site/src/components/BadgesBar';
 import OnboardingJourneys from '@site/src/components/OnboardingJourneys';
 import DocsDiffViewer from '@site/src/components/DocsDiffViewer';
@@ -19,21 +19,20 @@ function HomepageHeader() {
       <div className={clsx('container', styles.heroContainer)}>
         <div className={styles.heroContent}>
           <p className={styles.eyebrow}>
-            Ted Shin's Documentation Portfolio
+            TED SHIN, SENIOR TECHNICAL WRITER
           </p>
 
           <Heading as="h1" className={styles.heroTitle}>
-            {siteConfig.title}
+            Technical Writing &amp; Docs-as-Code Portfolio
           </Heading>
 
           <p className={styles.heroSubtitle}>
-            Cloud-Native Platform, AI Infrastructure &amp; Technical Documentation
+            User-intent information architecture, developer onboarding, and operational runbooks
           </p>
 
           <p className={styles.heroDescription}>
-            A simulated enterprise platform showcasing user-intent information architecture, developer onboarding, and Docs-as-Code pipelines—complete with live OpenAPI 3.1 sandboxes and agent-ready <code>llms.txt</code> corpora.
+            Because prior production work sits in classified environments, all guides, OpenAPI 3.1 sandboxes, editorial diffs, and <code>llms.txt</code> corpora use ShinCore Technologies as a simulated enterprise platform.
           </p>
-
 
           <div className={styles.heroLinks}>
             <Link className={styles.primaryButton} to="/docs/">
@@ -166,7 +165,7 @@ export default function Home() {
       <BadgesBar />
       <HomepageHeader />
       <main>
-        <ShincorePromo />
+        {/* <ShincorePromo /> */}
         <OnboardingJourneys />
         <div className="container">
           <DocsDiffViewer />
