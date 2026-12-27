@@ -8,6 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import ShincorePromo from '@site/src/components/ShincorePromo';
 import BadgesBar from '@site/src/components/BadgesBar';
 import OnboardingJourneys from '@site/src/components/OnboardingJourneys';
+import DocsDiffViewer from '@site/src/components/DocsDiffViewer';
 import styles from './index.module.css';
 
 function HomepageHeader() {
@@ -167,9 +168,11 @@ export default function Home() {
       <main>
         <ShincorePromo />
         <OnboardingJourneys />
+        <div className="container">
+          <DocsDiffViewer />
+        </div>
         <PortfolioOverview />
       </main>
     </Layout>
   );
 }
-
