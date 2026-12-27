@@ -28,12 +28,7 @@ De-energize the primary `48V` Direct Current (DC) power bus before connecting or
 
 ShinCore **Sentinel-X4** edge nodes combine Electro-Optical / Infrared (EO/IR) cameras, LiDAR scanners, and onboard edge compute to detect perimeter anomalies autonomously. Field operators follow a four-phase sequence to bring each node online safely.
 
-```mermaid
-flowchart LR
-    A["Phase 1: Hardware &<br/>Safety Inspection"] --> B["Phase 2: Power &<br/>Zero-Trust Provisioning"]
-    B --> C["Phase 3: Watchdog &<br/>Geofence Calibration"]
-    C --> D["Phase 4: Telemetry &<br/>Containment Verification"]
-```
+![Four-phase sensor mounting, compute enrollment, watchdog calibration, and telemetry check](/img/operational-workflows/edge-sensor-deployment-lifecycle.jpg)
 
 ---
 

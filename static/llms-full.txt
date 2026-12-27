@@ -399,10 +399,12 @@ ShinCore decouples recurring release notes from React layout code so writers can
 
 ## Step 4: Review Automated Quality Gates
 
+![Three automated checks covering prose linting, metadata validation, and builds](/img/how-to-guides/docs-quality-gates.jpg)
+
 Every pull request and push to `main` runs three automated checks in `.github/workflows/deploy.yml` before publishing to GitHub Pages:
 
 * **Prose & Controlled Vocabulary Linting (Vale):** Scans all files in `docs/` against `.vale/styles/ShinCore/ControlledVocabulary.yml` (blocking deprecated terms such as `whitelist` or `2FA`) and `AvoidPassiveVoice.yml` (highlighting passive phrasing).
-* **Metadata & Internal Link Validation (`scripts/validate_docs.py`):** Runs a zero-dependency Python CLI check verifying standardized 9-field RAG YAML frontmatter (`title`, `description`, `doc_type`, `system_scope`, `status`, `last_reviewed`), relative links, `/docs/` routes, JSX `` targets, and `#heading` anchor slugs.
+* **Metadata & Internal Link Validation (`scripts/validate_docs.py`):** Runs a zero-dependency Python CLI check verifying standardized 6-field RAG YAML frontmatter (`title`, `description`, `doc_type`, `system_scope`, `status`, `last_reviewed`), relative links, `/docs/` routes, JSX `` targets, and `#heading` anchor slugs.
 * **Production Build & Single-Source Artifacts (`npm run build`):** Regenerates reading-time badges and `llms.txt` / `llms-full.txt` AI retrieval corpora, and builds all MDX components and Mermaid diagrams (`onBrokenLinks: 'throw'`).
 
 :::tip Skip Intentional Anti-Pattern Examples in Vale
@@ -473,14 +475,7 @@ This guide walks application developers through bootstrapping a new microservice
 
 ## 1. Platform Deployment Workflow
 
-```mermaid
-flowchart LR
-    DEV["Developer Workstation<br/>(shincore-cli + Docker)"] -->|1. Merge Request| GITLAB["GitLab Repository<br/>(CI Lint, Build & Scan)"]
-    GITLAB -->|2. Push Signed Image| REG["ShinCore Container Registry<br/>(registry.shincore.internal)"]
-    GITLAB -->|3. Update Image Tag| GITOPS["GitOps Environment Repo<br/>(values-stage.yaml)"]
-    GITOPS -->|4. Auto-Sync| ARGO["ArgoCD Controller<br/>(k8s-apps-stage-01)"]
-    ARGO --> POD["Running Microservice Pod<br/>(TLS 1.3 Mesh + Metrics)"]
-```
+![Six-stage release flow from workstation build through automated registry reconciliation](/img/how-to-guides/kubernetes-microservice-onboarding.jpg)
 
 All services deploy declaratively through **GitOps**: developers push application changes to GitLab, CI builds and signs the container image, and **ArgoCD** reconciles the target namespace automatically.
 
@@ -756,7 +751,7 @@ Use the CLI starter template to generate a working model project and execute a s
 
    Confirm the terminal outputs `✓ Trial 0 completed in 3.4s -> ./output/trial_0000.parquet`.
 
-   ![Dark-slate terminal session showing `shincore-cli` workspace quota verification, local single-seed smoke test output, and explicit `1.0.0` semantic version tag publishing](/img/how-to-guides/modeler-cli-smoke-test.jpg)
+   ![Simulation CLI quota check and local test](/img/how-to-guides/modeler-cli-smoke-test.jpg)
 
 ---
 
@@ -853,6 +848,8 @@ Want to execute live mock requests directly in your browser? Open the **[Interac
 ## 1. Overview
 
 This guide shows you how to authenticate with the **ShinCore Security Operations API (`v1`)** and query open `SEV-1` alerts. You will also isolate a compromised host programmatically. For complete schema definitions, see the [ShinCore REST API Reference](/docs/reference/shincore-rest-api-reference).
+
+![Three-stage token setup, alert query, and host quarantine request flow](/img/how-to-guides/threat-telemetry-api-flow.jpg)
 
 ### Prerequisites
 
@@ -979,6 +976,8 @@ This guide walks you through running three standard discovery scans within the *
 :::warning Authorization Required
 Only execute Nmap scans against subnets listed in your approved change ticket and logged in `#sec-maintenance-log`. Unannounced scanning across production segments will trigger `SEV-3` or `SEV-2` SIEM alerts and automated host quarantine.
 :::
+
+![Four-stage network discovery, service scan, cipher audit, and cleanup flow](/img/how-to-guides/nmap-discovery-workflow.jpg)
 
 ## Prerequisites
 
@@ -1109,15 +1108,7 @@ Traditional perimeter VPNs route all remote traffic through centralized bastion 
 
 ## 1. How Identity-Based Mesh Routing Works
 
-```mermaid
-flowchart LR
-    DEV["Developer Laptop<br/>(group:platform-eng)"] <-->|Encrypted WireGuard Tunnel| K8S["Kubernetes API Gateway<br/>(tag:k8s-stage)"]
-    DEV -.->|Blocked by Default Deny| DB["Production Telemetry Store<br/>(tag:prod-db)"]
-    ML["JupyterHub GPU Worker<br/>(tag:ml-worker)"] <-->|Port 443 / TLS 1.3| STORE["Parquet Feature Store<br/>(tag:feature-store)"]
-    CTRL["Mesh Control Plane<br/>(SSO + Key Exchange)"] -.->|Distributes Signed ACLs & Public Keys| DEV
-    CTRL -.->|Distributes Signed ACLs & Public Keys| K8S
-    CTRL -.->|Distributes Signed ACLs & Public Keys| ML
-```
+![Control plane key distribution and identity-based encrypted peer routing rules](/img/how-to-guides/zero-trust-mesh-routing.jpg)
 
 Unlike legacy subnet routing, every node authenticates through **ShinCore SSO** and receives a cryptographic node identity:
 
@@ -1284,7 +1275,7 @@ Thank you for taking the time to visit this portfolio. As I continue to refine m
 Use the navigation sidebar—or the quick links below—to explore writing samples and user-focused reference pages that reflect my work as a Senior Technical Writer.
 
 :::info About This Portfolio & Sample Scope
-All documentation on this site is built using a **Docs-as-Code** workflow to showcase clear, findable information architecture across technical and operational audiences. To respect non-disclosure agreements and security clearance requirements from prior roles, no proprietary or classified materials appear here—instead, each sample uses simulated **ShinCore Technologies** scenarios to demonstrate the exact structure, clarity, and editorial standards I apply to live production documentation.
+All documentation on this site is built using a **Docs-as-Code** workflow to showcase clear, findable information architecture across technical and operational audiences. To respect non-disclosure agreements and security clearance requirements from prior roles, no proprietary or classified materials appear here. Instead, each sample uses simulated **ShinCore Technologies** scenarios to demonstrate the exact structure, clarity, and editorial standards I apply to live production documentation.
 :::
 
 ## Quick Navigation
@@ -1308,6 +1299,8 @@ These guides assume basic familiarity with navigating Asana workspaces, creating
 ## What Is a Workflow?
 
 A **workflow** defines a repeatable sequence of stages, ownership handoffs, and automated actions that move work from intake to completion. In **ShinCore Technologies**, project leads use Asana workflows to eliminate manual status tracking, enforce quality reviews, and keep cross-functional deliverables on schedule.
+
+![Four-stage flow connecting intake forms, stage sections, fields, and rules](/img/operational-workflows/asana-workflow-architecture.jpg)
 
 ---
 
@@ -1388,7 +1381,7 @@ In this workflow, Asana moves tasks between sections and assigns reviewers autom
 
 <figure>
   <img src={corepro} alt="Asana workflow diagram showing automated task transitions across Initiation, Production, Review, Approval, Evaluation, and Revisions stages" />
-    <figcaption><strong>Figure 1.</strong> Automated task transitions across Initiation, Production, Review, Approval, Evaluation, and Revisions stages.</figcaption>
+    <figcaption><strong>Figure 1.</strong> Asana board sections mapped to simplified guide stages (Task Start & Scope Definition to Initiation, Production, Inspection to Review, Validation to Approval, Submitted for Customer Evaluation to Evaluation, Modifications Requested to Revisions, and Done).</figcaption>
 </figure>
 
 ---
@@ -1685,12 +1678,7 @@ De-energize the primary `48V` Direct Current (DC) power bus before connecting or
 
 ShinCore **Sentinel-X4** edge nodes combine Electro-Optical / Infrared (EO/IR) cameras, LiDAR scanners, and onboard edge compute to detect perimeter anomalies autonomously. Field operators follow a four-phase sequence to bring each node online safely.
 
-```mermaid
-flowchart LR
-    A["Phase 1: Hardware &<br/>Safety Inspection"] --> B["Phase 2: Power &<br/>Zero-Trust Provisioning"]
-    B --> C["Phase 3: Watchdog &<br/>Geofence Calibration"]
-    C --> D["Phase 4: Telemetry &<br/>Containment Verification"]
-```
+![Four-phase sensor mounting, compute enrollment, watchdog calibration, and telemetry check](/img/operational-workflows/edge-sensor-deployment-lifecycle.jpg)
 
 ---
 
@@ -2017,19 +2005,7 @@ Assign a severity level (`SEV-1` through `SEV-4`) based on business impact, data
 
 ### Escalation Decision Flowchart
 
-```mermaid
-flowchart TD
-    A["<b>SIEM Alert Triggered</b>"] --> B(["Validate Alert: True Positive?"])
-    B -- "No" --> C["Document & Close as Benign Positive"]
-    B -- "Yes" --> D(["Assess Blast Radius & Data Exposure"])
-    D -- "Active Breach / Domain Compromise" --> E["<b>SEV-1: Critical</b><br/>Page IC + CISO (15m)"]
-    D -- "Production Malware / Priv Creds" --> F["<b>SEV-2: High</b><br/>Escalate to Tier 2 Lead (30m)"]
-    D -- "Contained EDR / Policy Violation" --> G["<b>SEV-3: Medium</b><br/>Route to Tier 2 Queue (2h)"]
-    D -- "Unsuccessful Scan / Minor Drift" --> H["<b>SEV-4: Low</b><br/>Log to Backlog (24h)"]
-    E --> I["Capture Volatile Forensics & Quarantine Host"]
-    F --> I
-    I --> J["Execute SITREP Handoff & Schedule 72h RCA"]
-```
+![Incident escalation flowchart from alert validation through severity response tiers](/img/operational-workflows/incident-escalation-flowchart.jpg)
 
 ---
 
@@ -2360,7 +2336,7 @@ print(f"Total partition files: {len(dataset.fragments)}")
 
 ## 3. Query Partitioned Datasets Out-of-Core with DuckDB
 
-![Out-of-core Parquet analytics comparison contrasting a naive full RAM load against bounded `DuckDB` and `PyArrow` scanning over `/home/jovyan/shared-data`](/img/jupyterhub/parquet-duckdb-memory.jpg)
+![Out-of-core Parquet analytics comparison contrasting a naive full RAM load against bounded `DuckDB` and `PyArrow`](/img/jupyterhub/parquet-duckdb-memory.jpg)
 
 Use **DuckDB** to push column projections and `WHERE` filters down to the Parquet reader—processing millions of rows in seconds while keeping memory usage under `500 MB`.
 
@@ -2410,7 +2386,7 @@ fig.tight_layout()
 fig.savefig("/home/jovyan/work/p95_latency_distribution.png", dpi=150)
 ```
 
-![Histogram of P95 link latency in milliseconds across Monte Carlo trials saved to `/home/jovyan/work/p95_latency_distribution.png`](/img/jupyterhub/p95-latency-distribution.jpg)
+![Histogram of P95 link latency in milliseconds across Monte Carlo trials](/img/jupyterhub/p95-latency-distribution.jpg)
 
 ---
 

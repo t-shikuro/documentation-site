@@ -109,7 +109,7 @@ Use the CLI starter template to generate a working model project and execute a s
 
    Confirm the terminal outputs `✓ Trial 0 completed in 3.4s -> ./output/trial_0000.parquet`.
 
-   ![Dark-slate terminal session showing `shincore-cli` workspace quota verification, local single-seed smoke test output, and explicit `1.0.0` semantic version tag publishing](/img/how-to-guides/modeler-cli-smoke-test.jpg)
+   ![Simulation CLI quota check and local test](/img/how-to-guides/modeler-cli-smoke-test.jpg)
 
 ---
 

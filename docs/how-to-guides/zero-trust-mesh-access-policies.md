@@ -24,15 +24,7 @@ Traditional perimeter VPNs route all remote traffic through centralized bastion 
 
 ## 1. How Identity-Based Mesh Routing Works
 
-```mermaid
-flowchart LR
-    DEV["Developer Laptop<br/>(group:platform-eng)"] <-->|Encrypted WireGuard Tunnel| K8S["Kubernetes API Gateway<br/>(tag:k8s-stage)"]
-    DEV -.->|Blocked by Default Deny| DB["Production Telemetry Store<br/>(tag:prod-db)"]
-    ML["JupyterHub GPU Worker<br/>(tag:ml-worker)"] <-->|Port 443 / TLS 1.3| STORE["Parquet Feature Store<br/>(tag:feature-store)"]
-    CTRL["Mesh Control Plane<br/>(SSO + Key Exchange)"] -.->|Distributes Signed ACLs & Public Keys| DEV
-    CTRL -.->|Distributes Signed ACLs & Public Keys| K8S
-    CTRL -.->|Distributes Signed ACLs & Public Keys| ML
-```
+![Control plane key distribution and identity-based encrypted peer routing rules](/img/how-to-guides/zero-trust-mesh-routing.jpg)
 
 Unlike legacy subnet routing, every node authenticates through **ShinCore SSO** and receives a cryptographic node identity:
 

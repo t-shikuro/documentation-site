@@ -67,3 +67,7 @@ kubernetes
 Kubernetes
 Evals
 
+
+uplink
+backhaul
+LEDs

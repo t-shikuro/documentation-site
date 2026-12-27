@@ -54,19 +54,7 @@ Assign a severity level (`SEV-1` through `SEV-4`) based on business impact, data
 
 ### Escalation Decision Flowchart
 
-```mermaid
-flowchart TD
-    A["<b>SIEM Alert Triggered</b>"] --> B(["Validate Alert: True Positive?"])
-    B -- "No" --> C["Document & Close as Benign Positive"]
-    B -- "Yes" --> D(["Assess Blast Radius & Data Exposure"])
-    D -- "Active Breach / Domain Compromise" --> E["<b>SEV-1: Critical</b><br/>Page IC + CISO (15m)"]
-    D -- "Production Malware / Priv Creds" --> F["<b>SEV-2: High</b><br/>Escalate to Tier 2 Lead (30m)"]
-    D -- "Contained EDR / Policy Violation" --> G["<b>SEV-3: Medium</b><br/>Route to Tier 2 Queue (2h)"]
-    D -- "Unsuccessful Scan / Minor Drift" --> H["<b>SEV-4: Low</b><br/>Log to Backlog (24h)"]
-    E --> I["Capture Volatile Forensics & Quarantine Host"]
-    F --> I
-    I --> J["Execute SITREP Handoff & Schedule 72h RCA"]
-```
+![Incident escalation flowchart from alert validation through severity response tiers](/img/operational-workflows/incident-escalation-flowchart.jpg)
 
 ---
 

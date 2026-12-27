@@ -28,6 +28,8 @@ Want to execute live mock requests directly in your browser? Open the **[Interac
 
 This guide shows you how to authenticate with the **ShinCore Security Operations API (`v1`)** and query open `SEV-1` alerts. You will also isolate a compromised host programmatically. For complete schema definitions, see the [ShinCore REST API Reference](/docs/reference/shincore-rest-api-reference).
 
+![Three-stage token setup, alert query, and host quarantine request flow](/img/how-to-guides/threat-telemetry-api-flow.jpg)
+
 ### Prerequisites
 
 * An active ShinCore service account with `alerts:read` and `hosts:isolate` OAuth scopes.

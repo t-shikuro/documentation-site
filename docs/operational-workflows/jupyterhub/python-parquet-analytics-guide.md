@@ -58,7 +58,7 @@ print(f"Total partition files: {len(dataset.fragments)}")
 
 ## 3. Query Partitioned Datasets Out-of-Core with DuckDB
 
-![Out-of-core Parquet analytics comparison contrasting a naive full RAM load against bounded `DuckDB` and `PyArrow` scanning over `/home/jovyan/shared-data`](/img/jupyterhub/parquet-duckdb-memory.jpg)
+![Out-of-core Parquet analytics comparison contrasting a naive full RAM load against bounded `DuckDB` and `PyArrow`](/img/jupyterhub/parquet-duckdb-memory.jpg)
 
 Use **DuckDB** to push column projections and `WHERE` filters down to the Parquet reader—processing millions of rows in seconds while keeping memory usage under `500 MB`.
 
@@ -111,7 +111,7 @@ fig.tight_layout()
 fig.savefig("/home/jovyan/work/p95_latency_distribution.png", dpi=150)
 ```
 
-![Histogram of P95 link latency in milliseconds across Monte Carlo trials saved to `/home/jovyan/work/p95_latency_distribution.png`](/img/jupyterhub/p95-latency-distribution.jpg)
+![Histogram of P95 link latency in milliseconds across Monte Carlo trials](/img/jupyterhub/p95-latency-distribution.jpg)
 
 ---
 

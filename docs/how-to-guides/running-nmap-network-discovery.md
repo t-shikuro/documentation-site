@@ -19,6 +19,8 @@ This guide walks you through running three standard discovery scans within the *
 Only execute Nmap scans against subnets listed in your approved change ticket and logged in `#sec-maintenance-log`. Unannounced scanning across production segments will trigger `SEV-3` or `SEV-2` SIEM alerts and automated host quarantine.
 :::
 
+![Four-stage network discovery, service scan, cipher audit, and cleanup flow](/img/how-to-guides/nmap-discovery-workflow.jpg)
+
 ## Prerequisites
 
 Before starting a scan, confirm you have:

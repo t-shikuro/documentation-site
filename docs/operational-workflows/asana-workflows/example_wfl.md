@@ -36,7 +36,7 @@ In this workflow, Asana moves tasks between sections and assigns reviewers autom
 
 <figure>
   <img src={corepro} alt="Asana workflow diagram showing automated task transitions across Initiation, Production, Review, Approval, Evaluation, and Revisions stages" />
-    <figcaption><strong>Figure 1.</strong> Automated task transitions across Initiation, Production, Review, Approval, Evaluation, and Revisions stages.</figcaption>
+    <figcaption><strong>Figure 1.</strong> Asana board sections mapped to simplified guide stages (Task Start & Scope Definition to Initiation, Production, Inspection to Review, Validation to Approval, Submitted for Customer Evaluation to Evaluation, Modifications Requested to Revisions, and Done).</figcaption>
 </figure>
 
 ---

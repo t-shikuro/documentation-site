@@ -24,14 +24,7 @@ This guide walks application developers through bootstrapping a new microservice
 
 ## 1. Platform Deployment Workflow
 
-```mermaid
-flowchart LR
-    DEV["Developer Workstation<br/>(shincore-cli + Docker)"] -->|1. Merge Request| GITLAB["GitLab Repository<br/>(CI Lint, Build & Scan)"]
-    GITLAB -->|2. Push Signed Image| REG["ShinCore Container Registry<br/>(registry.shincore.internal)"]
-    GITLAB -->|3. Update Image Tag| GITOPS["GitOps Environment Repo<br/>(values-stage.yaml)"]
-    GITOPS -->|4. Auto-Sync| ARGO["ArgoCD Controller<br/>(k8s-apps-stage-01)"]
-    ARGO --> POD["Running Microservice Pod<br/>(TLS 1.3 Mesh + Metrics)"]
-```
+![Six-stage release flow from workstation build through automated registry reconciliation](/img/how-to-guides/kubernetes-microservice-onboarding.jpg)
 
 All services deploy declaratively through **GitOps**: developers push application changes to GitLab, CI builds and signs the container image, and **ArgoCD** reconciles the target namespace automatically.
 

@@ -102,10 +102,12 @@ ShinCore decouples recurring release notes from React layout code so writers can
 
 ## Step 4: Review Automated Quality Gates
 
+![Three automated checks covering prose linting, metadata validation, and builds](/img/how-to-guides/docs-quality-gates.jpg)
+
 Every pull request and push to `main` runs three automated checks in `.github/workflows/deploy.yml` before publishing to GitHub Pages:
 
 * **Prose & Controlled Vocabulary Linting (Vale):** Scans all files in `docs/` against `.vale/styles/ShinCore/ControlledVocabulary.yml` (blocking deprecated terms such as `whitelist` or `2FA`) and `AvoidPassiveVoice.yml` (highlighting passive phrasing).
-* **Metadata & Internal Link Validation (`scripts/validate_docs.py`):** Runs a zero-dependency Python CLI check verifying standardized 9-field RAG YAML frontmatter (`title`, `description`, `doc_type`, `system_scope`, `status`, `last_reviewed`), relative links, `/docs/` routes, JSX `<Link>` targets, and `#heading` anchor slugs.
+* **Metadata & Internal Link Validation (`scripts/validate_docs.py`):** Runs a zero-dependency Python CLI check verifying standardized 6-field RAG YAML frontmatter (`title`, `description`, `doc_type`, `system_scope`, `status`, `last_reviewed`), relative links, `/docs/` routes, JSX `<Link>` targets, and `#heading` anchor slugs.
 * **Production Build & Single-Source Artifacts (`npm run build`):** Regenerates reading-time badges and `llms.txt` / `llms-full.txt` AI retrieval corpora, and builds all MDX components and Mermaid diagrams (`onBrokenLinks: 'throw'`).
 
 :::tip Skip Intentional Anti-Pattern Examples in Vale
