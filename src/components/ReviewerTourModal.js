@@ -36,9 +36,9 @@ const TOUR_STOPS = [
     time: '12 sec',
     title: 'Merge-Request Review on Contributor Drafts',
     whatToTry:
-      'Toggle between Gateway TLS Rotation and Upload Storage Spec, then click Apply suggestion to preview the scoped fix.',
+      'Switch across the four paired MR tabs, click Apply suggestion on both inline threads, then click Ready to merge to transition the MR badge to Merged.',
     behindTheScenes:
-      'Leaves style rules to Vale in CI so human review focuses on multi-host parity, timeout units, and non-destructive recovery order.',
+      'Leaves style checks to Vale in CI so peer review focuses on atomic checkpoint moves, idempotent commit order, status: approved filtering, and dual-node TLS parity.',
     primaryLabel: 'Jump to MR Review',
     primaryHref: '#pr-review-heading',
     sourceLabel: 'Inspect PrReviewShowcase.js on GitHub',
@@ -49,9 +49,9 @@ const TOUR_STOPS = [
     time: '12 sec',
     title: 'Single-Source OpenAPI 3.1 Contract',
     whatToTry:
-      'Switch between Reference Docs, curl Example, and How OpenAPI Saved the Release on POST /v2/ingest/uploads.',
+      'Switch across all four workflow tabs and toggle Reference Docs, curl Example, and How OpenAPI Saved the Release on the right pane.',
     behindTheScenes:
-      'Updating local_path to object_key once in OpenAPI 3.1 keeps reference docs, executable examples, and 410 migration notes aligned.',
+      'Updating one OpenAPI 3.1 schema constraint (such as row_count, object_key, enum [approved], or minItems: 2) keeps docs, curl examples, and release notes aligned.',
     primaryLabel: 'Jump to OpenAPI Spec',
     primaryHref: '#openapi-ssot-heading',
     sourceLabel: 'Inspect OpenApiSourceCard.js on GitHub',
@@ -67,7 +67,7 @@ const TOUR_STOPS = [
       'Every build runs scripts/eval_retrieval.py against 236 H2 sections before Docusaurus compiles, failing the pipeline if Hit@3 drops below 100.0%.',
     primaryLabel: 'Jump to Search Scorecard',
     primaryHref: '#retrieval-eval-heading',
-    sourceLabel: 'Inspect scripts/eval_retrieval.py on GitHub',
+    sourceLabel: 'Inspect eval_retrieval.py on GitHub',
     sourceHref: `${REPO_BLOB}/scripts/eval_retrieval.py`,
   },
 ];
