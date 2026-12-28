@@ -10,6 +10,7 @@ import BadgesBar from '@site/src/components/BadgesBar';
 import OnboardingJourneys from '@site/src/components/OnboardingJourneys';
 import DocsDiffViewer from '@site/src/components/DocsDiffViewer';
 import RetrievalScorecard from '@site/src/components/RetrievalScorecard';
+import ReviewerTourModal from '@site/src/components/ReviewerTourModal';
 import styles from './index.module.css';
 
 function HomepageHeader() {
@@ -41,24 +42,14 @@ function HomepageHeader() {
             </Link>
 
             <a
-              className={styles.secondaryButton || styles.primaryButton}
+              className={styles.githubButton}
               href={useBaseUrl('https://github.com/t-shikuro/documentation-site')}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '0.75rem 1.75rem',
-                borderRadius: '9999px',
-                border: '2px solid #ffffff',
-                color: '#ffffff',
-                fontWeight: 600,
-                textDecoration: 'none',
-              }}
             >
               View on GitHub
             </a>
+              <ReviewerTourModal />
           </div>
         </div>
 
