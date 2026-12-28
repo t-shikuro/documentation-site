@@ -9,6 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import BadgesBar from '@site/src/components/BadgesBar';
 import OnboardingJourneys from '@site/src/components/OnboardingJourneys';
 import DocsDiffViewer from '@site/src/components/DocsDiffViewer';
+import RetrievalScorecard from '@site/src/components/RetrievalScorecard';
 import styles from './index.module.css';
 
 function HomepageHeader() {
@@ -169,6 +170,7 @@ export default function Home() {
         <OnboardingJourneys />
         <div className="container">
           <DocsDiffViewer />
+          <RetrievalScorecard />
         </div>
         <PortfolioOverview />
       </main>

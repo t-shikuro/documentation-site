@@ -3,13 +3,28 @@
  * Persistent multi-step progress tracker rendered at the top and bottom of docs pages
  * when a reader enters via a role-based onboarding journey, preserving step state across navigation.
  */
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
 import { JOURNEYS, TRACK_KEYS } from '@site/src/data/onboardingJourneys';
 
+const STORAGE_KEY = 'shincore_completed_journeys';
+
+function readCompleted() {
+  if (typeof window === 'undefined') {
+    return {};
+  }
+  try {
+    return JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}');
+  } catch {
+    return {};
+  }
+}
+
 export default function JourneyStepper({ position = 'top' }) {
   const location = useLocation();
+  const [completedMap, setCompletedMap] = useState({});
+
   const normalize = (p) => p.replace(/\/documentation-site/, '').replace(/\/$/, '');
   const currentPath = normalize(location.pathname);
 
@@ -26,6 +41,10 @@ export default function JourneyStepper({ position = 'top' }) {
     );
   }
 
+  useEffect(() => {
+    setCompletedMap(readCompleted());
+  }, [matchedKey]);
+
   if (!matchedKey) return null;
 
   const track = JOURNEYS[matchedKey];
@@ -34,6 +53,14 @@ export default function JourneyStepper({ position = 'top' }) {
 
   const nextStep = track.steps[currentIndex + 1] || null;
   const prevStep = currentIndex > 0 ? track.steps[currentIndex - 1] : null;
+  const isLastStep = currentIndex === track.steps.length - 1;
+  const isTrackCompleted = Boolean(completedMap[matchedKey]);
+
+  function toggleComplete() {
+    const next = { ...readCompleted(), [matchedKey]: !isTrackCompleted };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    setCompletedMap(next);
+  }
 
   return (
     <nav
@@ -104,7 +131,7 @@ export default function JourneyStepper({ position = 'top' }) {
                 textDecoration: 'none',
               }}
             >
-              ✓ Journey Complete · All Paths ↗
+              All Paths ↗
             </Link>
           )}
         </div>
@@ -120,7 +147,7 @@ export default function JourneyStepper({ position = 'top' }) {
       >
         {track.steps.map((s, idx) => {
           const isCurrent = idx === currentIndex;
-          const isCompleted = idx < currentIndex;
+          const isCompleted = idx < currentIndex || isTrackCompleted;
           return (
             <Link
               key={s.step}
@@ -159,6 +186,43 @@ export default function JourneyStepper({ position = 'top' }) {
           );
         })}
       </div>
+
+      {isLastStep ? (
+        <div
+          style={{
+            marginTop: '0.65rem',
+            paddingTop: '0.65rem',
+            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '0.5rem',
+            fontSize: '0.8rem',
+            color: '#e2e8f0',
+          }}
+        >
+          <span>
+            <strong>Final step reached.</strong> Done when: {track.exitCheck}
+          </span>
+          <button
+            type="button"
+            onClick={toggleComplete}
+            style={{
+              borderRadius: '999px',
+              border: '1px solid rgba(45, 212, 191, 0.55)',
+              background: isTrackCompleted ? '#2dd4bf' : 'rgba(45, 212, 191, 0.14)',
+              color: isTrackCompleted ? '#0f172a' : '#2dd4bf',
+              fontWeight: 700,
+              fontSize: '0.75rem',
+              padding: '0.28rem 0.75rem',
+              cursor: 'pointer',
+            }}
+          >
+            {isTrackCompleted ? 'Completed' : 'Mark journey complete'}
+          </button>
+        </div>
+      ) : null}
     </nav>
   );
 }

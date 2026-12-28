@@ -4,8 +4,8 @@ import styles from './DocsDiffViewer.module.css';
 const DEFAULT_CASES = [
   {
     id: 'modeler',
-    title: 'Modeling & Simulation',
-    context: 'Journey 01 (modeler): Distributed parameter-sweep checkpointing and run reproducibility',
+    title: 'Batch Checkpoint Runbook',
+    context: 'Distributed parameter-sweep checkpointing and run reproducibility',
     rawDraft: [
       'Subject: FW: Saving intermediate sweep checkpoints before the overnight batch',
       '',
@@ -62,8 +62,8 @@ const DEFAULT_CASES = [
   },
   {
     id: 'kubernetes',
-    title: 'Kubernetes Microservices',
-    context: 'Journey 02 (kubernetes): GitOps staging release for ingest-api and ingest-worker',
+    title: 'Upload Storage Spec',
+    context: 'GitOps staging release for ingest-api and ingest-worker',
     rawDraft: [
       'Subject: FW: Quick note on the new CSV upload endpoint before QA',
       '',
@@ -124,8 +124,8 @@ const DEFAULT_CASES = [
   },
   {
     id: 'aiDataScience',
-    title: 'AI & Data Science',
-    context: 'Journey 03 (aiDataScience): Header-aware RAG chunking and corpus indexing pipeline',
+    title: 'RAG Indexing Guide',
+    context: 'Header-aware RAG chunking and corpus indexing pipeline',
     rawDraft: [
       'Subject: FW: Updating the RAG docs indexer before Friday',
       '',
@@ -181,8 +181,8 @@ const DEFAULT_CASES = [
   },
   {
     id: 'secOps',
-    title: 'SecOps & Compliance',
-    context: 'Journey 04 (secOps): Telemetry gateway TLS rotation (tel-gw-01 and tel-gw-02)',
+    title: 'Gateway TLS Rotation',
+    context: 'Telemetry gateway TLS rotation (tel-gw-01 and tel-gw-02)',
     rawDraft: [
       'Subject: FW: Updating the internal telemetry gateway certs before Friday',
       '',

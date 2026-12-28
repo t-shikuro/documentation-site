@@ -3,14 +3,29 @@
  * Renders the 4-track role-based onboarding selector on the homepage (Modeling & Simulation,
  * Kubernetes, AI/Data Science, SecOps) backed by structured path data in `onboardingJourneys.js`.
  */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from '@docusaurus/Link';
 import styles from './OnboardingJourneys.module.css';
 import { JOURNEYS, TRACK_KEYS } from '@site/src/data/onboardingJourneys';
 
+const STORAGE_KEY = 'shincore_completed_journeys';
+
 export default function OnboardingJourneys() {
   const [activeTrack, setActiveTrack] = useState('modeler');
+  const [completedTracks, setCompletedTracks] = useState({});
   const current = JOURNEYS[activeTrack];
+
+  useEffect(() => {
+    try {
+      setCompletedTracks(
+        JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}')
+      );
+    } catch {
+      setCompletedTracks({});
+    }
+  }, [activeTrack]);
+
+  const isTrackDone = Boolean(completedTracks[activeTrack]);
 
   return (
     <section className={styles.journeySection} aria-labelledby="onboarding-journeys-heading">
@@ -42,14 +57,23 @@ export default function OnboardingJourneys() {
           </div>
         </div>
 
-        <div className={styles.trackPanel}>
+        <div
+          className={styles.trackPanel}
+          style={{
+            '--track-accent': current.accent || '#2dd4bf',
+            borderTop: '2px solid var(--track-accent)',
+          }}
+        >
           <div className={styles.trackMeta}>
-            <div>
-              <span className={styles.trackBadge}>{current.badge}</span>
-              <h3 className={styles.trackTitle}>{current.title}</h3>
-              <p className={styles.trackSubtitle}>{current.subtitle}</p>
-            </div>
-            <span className={styles.timePill}>{current.estimatedTime}</span>
+            <span>
+              <strong>Tool:</strong> {current.primaryTool}
+            </span>
+            <span>
+              <strong>Environment:</strong> {current.environment}
+            </span>
+            <span>
+              <strong>First artifact:</strong> <code>{current.firstArtifact}</code>
+            </span>
           </div>
 
           <div
@@ -73,6 +97,13 @@ export default function OnboardingJourneys() {
               </Link>
             ))}
           </div>
+
+          <p className={styles.exitCheck}>
+            <span className={styles.exitCheckLabel}>
+              {isTrackDone ? 'Completed' : 'Done when'}
+            </span>
+            <span>{current.exitCheck}</span>
+          </p>
         </div>
       </div>
     </section>

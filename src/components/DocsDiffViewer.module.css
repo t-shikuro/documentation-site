@@ -121,7 +121,6 @@
     transparent 2.2rem
   );
   box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.45);
-  transform: rotate(-0.75deg);
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 

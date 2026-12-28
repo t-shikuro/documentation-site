@@ -6,6 +6,11 @@ export const JOURNEYS = {
     subtitle:
       'Go from local workstation setup to running parallel Monte Carlo batches and analyzing Parquet telemetry in JupyterHub.',
     estimatedTime: '~35 min total path',
+    accent: '#eab308',
+    primaryTool: 'shincore-cli',
+    environment: 'Batch worker queue',
+    firstArtifact: 'seeds.yaml',
+    exitCheck: 'Verified summary.parquet row count and schema in PyArrow',
     steps: [
       {
         step: '01',
@@ -40,6 +45,11 @@ export const JOURNEYS = {
     subtitle:
       'Bootstrap a containerized microservice, configure Helm resource quotas, and deploy via GitLab CI/CD and ArgoCD.',
     estimatedTime: '~30 min total path',
+    accent: '#38bdf8',
+    primaryTool: 'kubectl + ArgoCD',
+    environment: 'k8s-apps-stage-01',
+    firstArtifact: 'helm/values-stage.yaml',
+    exitCheck: 'Immutable tag 0.1.0 synced and healthy across staging pods',
     steps: [
       {
         step: '01',
@@ -74,6 +84,11 @@ export const JOURNEYS = {
     subtitle:
       'Launch GPU-backed JupyterLab workspaces, query partitioned Parquet datasets in Python, build FAISS vector pipelines, and structure RAG corpora.',
     estimatedTime: '~45 min total path',
+    accent: '#f472b6',
+    primaryTool: 'JupyterLab + Python',
+    environment: 'GPU workspace pod',
+    firstArtifact: 'static/llms-full.txt',
+    exitCheck: 'Header-aware chunks indexed with zero deprecated leaks',
     steps: [
       {
         step: '01',
@@ -116,6 +131,11 @@ export const JOURNEYS = {
     subtitle:
       'Audit exposed network services, enforce identity-based mesh ACLs, triage critical security alerts, and automate host containment via REST APIs.',
     estimatedTime: '~35 min total path',
+    accent: '#4ade80',
+    primaryTool: 'Vault + Nmap',
+    environment: 'bastion.shincore.internal',
+    firstArtifact: 'Change ticket + ACL policy',
+    exitCheck: 'TLS 1.3 handshake verified on tel-gw-01 and tel-gw-02',
     steps: [
       {
         step: '01',
