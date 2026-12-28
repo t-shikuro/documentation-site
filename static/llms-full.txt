@@ -3250,6 +3250,7 @@ The **ShinCore Security Operations API (`v1`)** enables security engineers and a
 * **Base URL:** `https://api.shincore.internal/v1`
 * **Protocol:** HTTPS only (**TLS 1.3** required)
 * **Data Format:** `application/json` (UTF-8)
+* **API Scope:** Covers the `v1` Security Operations API (`shincore-openapi.yaml`). The homepage single-source OpenAPI card illustrates separate `v2` platform workflow contracts.
 
 ---
 

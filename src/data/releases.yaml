@@ -1,3 +1,17 @@
+- version: "2.2.0"
+  date: "2026-12-28"
+  added:
+    - "Added header-aware retrieval evaluation script (scripts/eval_retrieval.py) scoring 10 benchmark queries across 236 indexed H2 sections (Hit@3: 100.0%, MRR: 1.0) and emitting static/eval-report.json to gate CI builds."
+    - "Added interactive RetrievalScorecard, PrReviewShowcase (GitLab-style inline peer reviews with suggestion toggles and Ready to merge -> Merged state), OpenApiSourceCard (OpenAPI 3.1 single-source outputs), and a 5-stop ReviewerTourModal."
+    - "Added persisted localStorage completion tracking across OnboardingJourneys and JourneyStepper with per-track accents and exit checks."
+    - "Expanded src/data/glossary_terms.json with 12 retrieval, single-source publishing, container tagging, and gateway verification terms."
+  changed:
+    - "Aligned all four case studies (Batch Checkpoint Runbook, Upload Storage Spec, RAG Indexing Guide, and Gateway TLS Rotation) across DocsDiffViewer, PrReviewShowcase, and OpenApiSourceCard."
+    - "Switched the Post-it draft pane font in DocsDiffViewer to Indie Flower and replaced the duplicate API Playground badge in BadgesBar with OpenAPI 3.1."
+  fixed:
+    - "Standardized frontmatter status filtering to status: approved across editorial diff notes, MR threads, and OpenAPI schema examples."
+    - "Added scroll-margin-top offsets for all five homepage showcase headings and removed tracked Python bytecode under scripts/__pycache__/."
+
 - version: "2.1.0"
   date: "2026-12-20"
   added:

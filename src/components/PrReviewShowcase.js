@@ -150,6 +150,7 @@ const PR_CASES = [
 export default function PrReviewShowcase() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [appliedMap, setAppliedMap] = useState({});
+  const [merged, setMerged] = useState(false);
 
   const item = PR_CASES[activeIdx] || PR_CASES[0];
   const allApplied = item.threads.every((t) => Boolean(appliedMap[t.id]));
@@ -157,10 +158,12 @@ export default function PrReviewShowcase() {
   function handleTab(idx) {
     setActiveIdx(idx);
     setAppliedMap({});
+    setMerged(false);
   }
 
   function toggleApplied(id) {
     setAppliedMap((prev) => ({ ...prev, [id]: !prev[id] }));
+    setMerged(false);
   }
 
   return (
@@ -178,7 +181,23 @@ export default function PrReviewShowcase() {
       <div className={styles.card}>
         <div className={styles.mrHeader}>
           <div className={styles.mrTitleRow}>
-            <span className={styles.mrStateBadge}>{allApplied ? "Ready to merge" : "Open"}</span>
+            {allApplied ? (
+              <button
+                type="button"
+                className={styles.mrStateBadge}
+                style={{
+                  cursor: 'pointer',
+                  background: merged ? 'rgba(56, 189, 248, 0.22)' : undefined,
+                  borderColor: merged ? 'rgba(56, 189, 248, 0.65)' : undefined,
+                  color: merged ? '#bae6fd' : undefined,
+                }}
+                onClick={() => setMerged((prev) => !prev)}
+              >
+                {merged ? 'Merged' : 'Ready to merge'}
+              </button>
+            ) : (
+              <span className={styles.mrStateBadge}>Open</span>
+            )}
             <span className={styles.mrId}>{item.mrId}</span>
             <strong className={styles.mrTitle}>{item.mrTitle}</strong>
           </div>

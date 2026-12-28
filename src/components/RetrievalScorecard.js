@@ -25,7 +25,7 @@ export default function RetrievalScorecard() {
           CI Documentation Search Scorecard
         </h2>
         <p className={styles.lead}>
-          Generated directly by <code>scripts/eval_retrieval.py</code> on every build using header-aware section chunks, stopword removal, 3x heading weights, and <code>status: {report.statusFilter}</code> filtering. Select any metric or query below to inspect how it works.
+          Generated directly by <code>scripts/eval_retrieval.py</code> on every build using header-aware section chunks, stopword removal, 3x heading weights, and <code>status: {report.statusFilter}</code> filtering. The 10 benchmark queries test checkpoint recovery, upload storage, RAG chunking, and gateway TLS rotation alongside general platform tasks. Select any metric or query below to inspect how it works.
         </p>
       </div>
 
