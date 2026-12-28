@@ -34,12 +34,12 @@ const TOUR_STOPS = [
   {
     step: '03',
     time: '12 sec',
-    title: 'Merge-Request Coaching on Contributor Drafts',
+    title: 'Merge-Request Review on Contributor Drafts',
     whatToTry:
       'Toggle between Gateway TLS Rotation and Upload Storage Spec, then click Apply suggestion to preview the scoped fix.',
     behindTheScenes:
       'Leaves style rules to Vale in CI so human review focuses on multi-host parity, timeout units, and non-destructive recovery order.',
-    primaryLabel: 'Jump to MR Coaching',
+    primaryLabel: 'Jump to MR Review',
     primaryHref: '#pr-review-heading',
     sourceLabel: 'Inspect PrReviewShowcase.js on GitHub',
     sourceHref: `${REPO_BLOB}/src/components/PrReviewShowcase.js`,
