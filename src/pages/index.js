@@ -10,6 +10,8 @@ import BadgesBar from '@site/src/components/BadgesBar';
 import OnboardingJourneys from '@site/src/components/OnboardingJourneys';
 import DocsDiffViewer from '@site/src/components/DocsDiffViewer';
 import RetrievalScorecard from '@site/src/components/RetrievalScorecard';
+import PrReviewShowcase from '@site/src/components/PrReviewShowcase';
+import OpenApiSourceCard from '@site/src/components/OpenApiSourceCard';
 import ReviewerTourModal from '@site/src/components/ReviewerTourModal';
 import styles from './index.module.css';
 
@@ -161,6 +163,8 @@ export default function Home() {
         <OnboardingJourneys />
         <div className="container">
           <DocsDiffViewer />
+          <PrReviewShowcase />
+          <OpenApiSourceCard />
           <RetrievalScorecard />
         </div>
         <PortfolioOverview />

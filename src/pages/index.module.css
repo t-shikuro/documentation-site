@@ -666,3 +666,11 @@ html[data-theme='dark'] .relatedLinks a {
   color: #ffffff;
   text-decoration: none;
 }
+
+:global(#onboarding-journeys-heading),
+:global(#editorial-samples-heading),
+:global(#pr-review-heading),
+:global(#openapi-ssot-heading),
+:global(#retrieval-eval-heading) {
+  scroll-margin-top: 5.5rem;
+}

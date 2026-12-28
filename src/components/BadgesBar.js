@@ -11,7 +11,7 @@ const PILLARS = [
   { label: 'React & MDX', highlight: false },
   { label: 'YAML & JSON Pipelines', highlight: false },
   { label: 'Vale Style Linting', highlight: false },
-  { label: 'API Playground', highlight: true },
+  { label: 'OpenAPI 3.1', highlight: true },
   { label: 'llms.txt & RAG Ready', highlight: true },
   { label: 'AI Agent Evals & Guardrails', highlight: true },
   { label: 'Kubernetes Operator & JupyterHub', highlight: true },

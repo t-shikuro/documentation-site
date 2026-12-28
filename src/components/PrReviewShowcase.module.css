@@ -1,0 +1,193 @@
+.wrap {
+  padding: 1.5rem 0 2.25rem;
+}
+
+.header {
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #2dd4bf;
+  margin-bottom: 0.35rem;
+}
+
+.heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 0.35rem;
+}
+
+.lead {
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+  max-width: 680px;
+  font-size: 0.94rem;
+}
+
+.card {
+  background: #111827;
+  border: 1px solid rgba(45, 212, 191, 0.22);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.filePath {
+  font-size: 0.78rem;
+  color: #93c5fd;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tab {
+  background: #172033;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.28rem 0.72rem;
+  cursor: pointer;
+}
+
+.tabActive {
+  border-color: rgba(45, 212, 191, 0.55);
+  color: #2dd4bf;
+  background: rgba(45, 212, 191, 0.12);
+}
+
+.diffLine {
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(22, 163, 74, 0.14);
+  border-left: 3px solid #4ade80;
+  color: #dcfce7;
+  font-size: 0.82rem;
+  overflow-x: auto;
+}
+
+.commentBox {
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.commentText {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.suggestionCode {
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: #0f172a;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #e0f2fe;
+  font-size: 0.82rem;
+  overflow-x: auto;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.applyBtn {
+  border-radius: 999px;
+  border: 1px solid rgba(45, 212, 191, 0.6);
+  background: #2dd4bf;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.34rem 0.85rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.applyBtn:hover {
+  transform: translateY(-1px);
+  background: #5eead4;
+}
+
+.statusText {
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+html[data-theme='light'] .eyebrow {
+  color: #0d9488;
+}
+
+html[data-theme='light'] .card {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme='light'] .filePath {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: rgba(29, 78, 216, 0.2);
+}
+
+html[data-theme='light'] .tab {
+  background: #ffffff;
+  color: #334155;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme='light'] .tabActive {
+  color: #0d9488;
+  border-color: rgba(13, 148, 136, 0.45);
+  background: rgba(13, 148, 136, 0.08);
+}
+
+html[data-theme='light'] .diffLine {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+html[data-theme='light'] .commentBox {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme='light'] .commentText {
+  color: #1e293b;
+}
+
+html[data-theme='light'] .suggestionCode {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: rgba(2, 132, 199, 0.28);
+}
+
+html[data-theme='light'] .statusText {
+  color: #475569;
+}

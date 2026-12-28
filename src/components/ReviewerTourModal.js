@@ -3,10 +3,11 @@ import Link from '@docusaurus/Link';
 import styles from './ReviewerTourModal.module.css';
 
 const REPO_BLOB = ['https://github.com', 't-shikuro', 'documentation-site', 'blob', 'main'].join('/');
+
 const TOUR_STOPS = [
   {
     step: '01',
-    time: '15 sec',
+    time: '12 sec',
     title: 'Task-Based Information Architecture',
     whatToTry:
       'Switch between the four role tabs in Role-Based Onboarding Paths, open the final step of any track, and select Mark journey complete.',
@@ -19,12 +20,12 @@ const TOUR_STOPS = [
   },
   {
     step: '02',
-    time: '15 sec',
+    time: '12 sec',
     title: 'Editorial Judgment on Messy Handoffs',
     whatToTry:
       'Click through the four Post-it tabs in Before-and-After Editorial Samples and toggle the 5 numbered rationale pills under each rewrite.',
     behindTheScenes:
-      'Shows how unedited engineering handoffs get refactored into active imperative steps, explicit prerequisites, surfaced outage warnings, and Vale-checked vocabulary.',
+      'Shows how raw engineering handoffs get refactored into active imperative steps, explicit prerequisites, surfaced outage warnings, and Vale-checked vocabulary.',
     primaryLabel: 'Jump to Editorial Samples',
     primaryHref: '#editorial-samples-heading',
     sourceLabel: 'Inspect DocsDiffViewer.js on GitHub',
@@ -32,7 +33,33 @@ const TOUR_STOPS = [
   },
   {
     step: '03',
-    time: '15 sec',
+    time: '12 sec',
+    title: 'Merge-Request Coaching on Contributor Drafts',
+    whatToTry:
+      'Toggle between Gateway TLS Rotation and Upload Storage Spec, then click Apply suggestion to preview the scoped fix.',
+    behindTheScenes:
+      'Leaves style rules to Vale in CI so human review focuses on multi-host parity, timeout units, and non-destructive recovery order.',
+    primaryLabel: 'Jump to MR Coaching',
+    primaryHref: '#pr-review-heading',
+    sourceLabel: 'Inspect PrReviewShowcase.js on GitHub',
+    sourceHref: `${REPO_BLOB}/src/components/PrReviewShowcase.js`,
+  },
+  {
+    step: '04',
+    time: '12 sec',
+    title: 'Single-Source OpenAPI 3.1 Contract',
+    whatToTry:
+      'Switch between Reference Docs, curl Example, and How OpenAPI Saved the Release on POST /v2/ingest/uploads.',
+    behindTheScenes:
+      'Updating local_path to object_key once in OpenAPI 3.1 keeps reference docs, executable examples, and 410 migration notes aligned.',
+    primaryLabel: 'Jump to OpenAPI Spec',
+    primaryHref: '#openapi-ssot-heading',
+    sourceLabel: 'Inspect OpenApiSourceCard.js on GitHub',
+    sourceHref: `${REPO_BLOB}/src/components/OpenApiSourceCard.js`,
+  },
+  {
+    step: '05',
+    time: '12 sec',
     title: 'CI-Gated Retrieval & AI Corpus Pipeline',
     whatToTry:
       'Click any metric card or query pill inside CI Documentation Search Scorecard to inspect the exact H2 heading that matched.',
@@ -42,19 +69,6 @@ const TOUR_STOPS = [
     primaryHref: '#retrieval-eval-heading',
     sourceLabel: 'Inspect scripts/eval_retrieval.py on GitHub',
     sourceHref: `${REPO_BLOB}/scripts/eval_retrieval.py`,
-  },
-  {
-    step: '04',
-    time: '15 sec',
-    title: 'Single-Source API & Publishing Automation',
-    whatToTry:
-      'Open the interactive OpenAPI 3.1 playground or inspect the build-time llms-full.txt corpus generated for AI agents.',
-    behindTheScenes:
-      'GitHub Actions runs Vale prose checks, link and frontmatter validation, retrieval checks, and static publishing from one repository.',
-    primaryLabel: 'Open API Playground',
-    primaryTo: '/api-explorer',
-    sourceLabel: 'Inspect deploy.yml on GitHub',
-    sourceHref: `${REPO_BLOB}/.github/workflows/deploy.yml`,
   },
 ];
 
@@ -106,7 +120,7 @@ export default function ReviewerTourModal() {
           <div className={styles.dialog} onClick={(e) => e.stopPropagation()}>
             <div className={styles.topRow}>
               <span className={styles.eyebrow}>
-                STOP {stop.step} OF 0{TOUR_STOPS.length} ({stop.time})
+                STOP {stop.step} OF {String(TOUR_STOPS.length).padStart(2, '0')}
               </span>
               <button
                 type="button"
