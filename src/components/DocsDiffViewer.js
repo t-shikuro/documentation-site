@@ -148,8 +148,8 @@ const DEFAULT_CASES = [
       '',
       '2. Attach status, system_scope, and doc_type as structured metadata columns on every stored vector record.',
       '',
-      '3. Apply hard pre-filters (status = "active" and matching system_scope) before computing top-k similarity:',
-      '   python3 scripts/index_rag.py --input static/llms-full.txt --require-status active',
+      '3. Apply hard pre-filters (status = "approved" and matching system_scope) before computing top-k similarity:',
+      '   python3 scripts/index_rag.py --input static/llms-full.txt --require-status approved',
       '',
       '4. Rewrite orphaned pronouns ("it", "the flag above") inside source guides into explicit command and flag names.',
       '',
@@ -163,7 +163,7 @@ const DEFAULT_CASES = [
       },
       {
         label: 'Blocked stale v1 leakage',
-        detail: 'Added hard pre-filtering on status = "active" because deprecated and current guides share nearly identical phrasing and tie on vector similarity.',
+        detail: 'Added hard pre-filtering on status = "approved" because deprecated and current guides share nearly identical phrasing and tie on vector similarity.',
       },
       {
         label: 'Enforced 6-field schema',

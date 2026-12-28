@@ -354,3 +354,34 @@ html[data-theme='light'] .resolveBtn {
   color: #0f172a;
   border-color: rgba(15, 23, 42, 0.15);
 }
+
+.threadList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.diffBox .threadBox {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+}
+
+.diffFileHeader {
+  transition: background 0.15s ease;
+}
+
+.diffFileHeader:hover {
+  background: #172033;
+}
+
+.diffFileHeader:hover .threadStatus {
+  color: #2dd4bf;
+}
+
+html[data-theme='light'] .diffFileHeader:hover {
+  background: #e2e8f0;
+}
+
+html[data-theme='light'] .diffFileHeader:hover .threadStatus {
+  color: #0d9488;
+}

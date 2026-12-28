@@ -34,7 +34,7 @@ const PR_CASES = [
         suggestion:
           'Verify summary.parquet row count and expected columns with PyArrow before marking the sweep complete.',
         authorReply:
-          'Added the PyArrow row-count and column check right under the resume step.',
+          'Added the PyArrow row-count and column check right under the atomic move step.',
       },
     ],
   },
@@ -152,6 +152,7 @@ export default function PrReviewShowcase() {
   const [appliedMap, setAppliedMap] = useState({});
 
   const item = PR_CASES[activeIdx] || PR_CASES[0];
+  const allApplied = item.threads.every((t) => Boolean(appliedMap[t.id]));
 
   function handleTab(idx) {
     setActiveIdx(idx);
@@ -177,7 +178,7 @@ export default function PrReviewShowcase() {
       <div className={styles.card}>
         <div className={styles.mrHeader}>
           <div className={styles.mrTitleRow}>
-            <span className={styles.mrStateBadge}>Open</span>
+            <span className={styles.mrStateBadge}>{allApplied ? "Ready to merge" : "Open"}</span>
             <span className={styles.mrId}>{item.mrId}</span>
             <strong className={styles.mrTitle}>{item.mrTitle}</strong>
           </div>
